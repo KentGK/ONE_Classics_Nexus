@@ -4,6 +4,7 @@ using ONE_Classics_Nexus.Application.UseCases.Appraisals;
 using ONE_Classics_Nexus.Application.UseCases.Inspections;
 using ONE_Classics_Nexus.Infrastructure.Database;
 using ONE_Classics_Nexus.Infrastructure.Repositories;
+using ONE_Classics_Nexus.Infrastructure.Repositories.Appraisal;
 
 namespace ONE_Classics_Nexus.Infrastructure.DependencyInjection;
 

@@ -3,11 +3,12 @@ using System.Net.Http.Json;
 using FluentAssertions;
 using Microsoft.Extensions.Configuration;
 using ONE_Classics_Nexus.Tests.Integration.Infrastructure;
-using Xunit;
+using ONE_Classics_Nexus.API.Contracts.Vehicles;
+
 
 namespace ONE_Classics_Nexus.Tests.Integration.Vehicles;
 
-public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
+public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>    
 {
     private readonly HttpClient _client;
     private readonly TestDatabaseHelper _db;
@@ -67,7 +68,10 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         }
         finally
         {
-            await _db.DeleteVehicleByVinAsync(request.Vin);
+            if (!string.IsNullOrEmpty(request.Vin))
+            {
+                await _db.DeleteVehicleByVinAsync(request.Vin);
+            }
         }
     }
 
@@ -365,7 +369,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         problem.Status.Should().Be((int)HttpStatusCode.BadRequest);
     }
 
-    private async Task<VehicleResponse> CreateVehicleAsync(CreateVehicleRequest request)
+    private async Task<VehicleResponse> CreateVehicleAsync(ONE_Classics_Nexus.API.Contracts.Vehicles.CreateVehicleRequest request)
     {
         var response = await _client.PostAsJsonAsync("/api/vehicles", request);
 

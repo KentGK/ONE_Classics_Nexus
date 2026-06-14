@@ -1,40 +1,41 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using ONE_Classics_Nexus.Application.Abstractions.Repositories;
-using ONE_Classics_Nexus.Application.DTOs;
+using ONE_Classics_Nexus.API.ApplicationPorts;
+using ONE_Classics_Nexus.API.Contracts.Comparables;
 
 namespace ONE_Classics_Nexus.API.Controllers;
 
 [ApiController]
-[Route("api/appraisals/{appraisalId:guid}/comparables")]
 public sealed class ComparablesController : ControllerBase
 {
-    private readonly IComparableRepository _repository;
+    private readonly IComparableApiService _service;
 
-    public ComparablesController(IComparableRepository repository)
+    public ComparablesController(IComparableApiService service) => _service = service;
+
+    [HttpPost("api/appraisals/{appraisalId:guid}/comparables")]
+    [ProducesResponseType(typeof(ComparableResponse), StatusCodes.Status201Created)]
+    public async Task<ActionResult<ComparableResponse>> Create(Guid appraisalId, [FromBody] CreateComparableRequest request, CancellationToken cancellationToken)
     {
-        _repository = repository;
+        if (appraisalId == Guid.Empty) return ValidationProblem("AppraisalId is required.");
+        if (string.IsNullOrWhiteSpace(request.Make)) return ValidationProblem("Make is required.");
+        if (string.IsNullOrWhiteSpace(request.Model)) return ValidationProblem("Model is required.");
+
+        var created = await _service.CreateAsync(appraisalId, request, cancellationToken);
+        return CreatedAtAction(nameof(GetByAppraisalId), new { appraisalId }, created);
     }
 
-    [HttpPost]
-    public async Task<ActionResult<ComparableDto>> Create(
-        Guid appraisalId,
-        [FromBody] CreateComparableRequest request,
-        CancellationToken ct)
+    [HttpGet("api/appraisals/{appraisalId:guid}/comparables")]
+    [ProducesResponseType(typeof(ComparableListResponse), StatusCodes.Status200OK)]
+    public async Task<ActionResult<ComparableListResponse>> GetByAppraisalId(Guid appraisalId, CancellationToken cancellationToken)
     {
-        var created = await _repository.CreateAsync(appraisalId, request, ct);
-
-        return CreatedAtAction(
-            nameof(GetByAppraisalId),
-            new { appraisalId },
-            created);
+        var result = await _service.GetByAppraisalIdAsync(appraisalId, cancellationToken);
+        return Ok(result);
     }
 
-    [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<ComparableDto>>> GetByAppraisalId(
-        Guid appraisalId,
-        CancellationToken ct)
+    [HttpPut("api/comparables/{comparableId:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> Update(Guid comparableId, [FromBody] UpdateComparableRequest request, CancellationToken cancellationToken)
     {
-        var rows = await _repository.GetByAppraisalIdAsync(appraisalId, ct);
-        return Ok(rows);
+        var updated = await _service.UpdateAsync(comparableId, request, cancellationToken);
+        return updated ? NoContent() : NotFound();
     }
 }

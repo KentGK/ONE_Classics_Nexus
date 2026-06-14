@@ -1,98 +1,105 @@
-﻿namespace ONE_Classics_Nexus.Tests.Integration.Vehicles;
+﻿using System;
+using ONE_Classics_Nexus.Domain.Entities;
 
-public static class VehicleTestData
+namespace ONE_Classics_Nexus.Tests.Integration.Vehicles
 {
-    public static CreateVehicleRequest CreateValidRequest(string? vin = null)
+    internal static class VehicleTestData
     {
-        return new CreateVehicleRequest
+        public static Vehicle CreateNewVehicle()
         {
-            Vin = vin ?? GenerateVin(),
-            Year = 1970,
-            Make = "Chevrolet",
-            Model = "K10",
-            Trim = "Custom Deluxe",
-            BodyStyle = "Pickup",
-            Engine = "350 V8",
-            Transmission = "4-Speed Manual",
-            Drivetrain = "4x4",
-            Mileage = 85432
-        };
-    }
+            var now = DateTime.UtcNow;
 
-    public static UpdateVehicleRequest CreateValidUpdate(string vin)
-    {
-        return new UpdateVehicleRequest
+            return new Vehicle
+            {
+                VehicleId = Guid.NewGuid(),
+                VehicleTypeId = Guid.Parse("11111111-1111-1111-1111-111111111111"),
+                Vin = "TESTVIN1234567890",
+                Year = 1967,
+                Make = "Ford",
+                Model = "Mustang",
+                Trim = "GT",
+                SeriesName = "First Series",
+                BodyStyle = "Coupe",
+                Drivetrain = "RWD",
+                Engine = "V8",
+                Transmission = "Manual",
+                Mileage = 12345,
+                OdometerUnit = "miles",
+                ExteriorColor = "Red",
+                InteriorColor = "Black",
+                TitleStatus = "Clean",
+                AuthenticityProfile = "Original",
+                RestorationLevel = "Partial",
+                DocumentationLevel = "Good",
+                OverallConditionScore = 8.5m,
+                HasRedFlags = false,
+                Notes = "Integration test vehicle",
+                OwnershipNotes = "Test ownership notes",
+                CreatedAtUtc = now,
+                UpdatedAtUtc = now
+            };
+        }
+
+        public static Vehicle CreateExistingVehicle(Guid vehicleId)
         {
-            Vin = vin,
-            Year = 1971,
-            Make = "Chevrolet",
-            Model = "K10",
-            Trim = "Cheyenne",
-            BodyStyle = "Pickup",
-            Engine = "402 Big Block",
-            Transmission = "TH400 Automatic",
-            Drivetrain = "4x4",
-            Mileage = 91234
-        };
+            var v = CreateNewVehicle();
+            v.VehicleId = vehicleId;
+            return v;
+        }
+
+        public static Vehicle CreateMinimalVehicle()
+        {
+            var now = DateTime.UtcNow;
+
+            return new Vehicle
+            {
+                VehicleId = Guid.NewGuid(),
+                VehicleTypeId = Guid.NewGuid(),
+                Year = 2000,
+                Make = "Generic",
+                Model = "Model",
+                CreatedAtUtc = now,
+                UpdatedAtUtc = now
+            };
+        }
+
+        public static ONE_Classics_Nexus.API.Contracts.Vehicles.CreateVehicleRequest CreateValidRequest()
+        {
+            return new ONE_Classics_Nexus.API.Contracts.Vehicles.CreateVehicleRequest
+            {
+                Vin = GenerateVin(),
+                Year = 2020,
+                Make = "TestMake",
+                Model = "TestModel",
+                Trim = "Base",
+                BodyStyle = "Sedan",
+                Engine = "2.0L I4",
+                Transmission = "Automatic",
+                Drivetrain = "FWD",
+                Mileage = 1000
+            };
+        }
+
+        public static ONE_Classics_Nexus.API.Contracts.Vehicles.UpdateVehicleRequest CreateValidUpdate(string vin)
+        {
+            return new ONE_Classics_Nexus.API.Contracts.Vehicles.UpdateVehicleRequest
+            {
+                Vin = vin,
+                Year = 2021,
+                Make = "UpdatedMake",
+                Model = "UpdatedModel",
+                Trim = "Sport",
+                BodyStyle = "Coupe",
+                Engine = "3.0L V6",
+                Transmission = "Manual",
+                Drivetrain = "AWD",
+                Mileage = 2000
+            };
+        }
+
+        public static string GenerateVin()
+        {
+            return Guid.NewGuid().ToString("N").Substring(0, 17).ToUpper();
+        }
     }
-
-    public static string GenerateVin()
-    {
-        // Generates a simple unique 17-char VIN-safe test value.
-        var raw = Guid.NewGuid().ToString("N")[..17].ToUpperInvariant();
-        return raw.Replace("I", "1").Replace("O", "0").Replace("Q", "8");
-    }
-}
-
-public sealed class CreateVehicleRequest
-{
-    public string Vin { get; set; } = default!;
-    public int Year { get; set; }
-    public string Make { get; set; } = default!;
-    public string Model { get; set; } = default!;
-    public string? Trim { get; set; }
-    public string? BodyStyle { get; set; }
-    public string? Engine { get; set; }
-    public string? Transmission { get; set; }
-    public string? Drivetrain { get; set; }
-    public int Mileage { get; set; }
-}
-
-public sealed class UpdateVehicleRequest
-{
-    public string Vin { get; set; } = default!;
-    public int Year { get; set; }
-    public string Make { get; set; } = default!;
-    public string Model { get; set; } = default!;
-    public string? Trim { get; set; }
-    public string? BodyStyle { get; set; }
-    public string? Engine { get; set; }
-    public string? Transmission { get; set; }
-    public string? Drivetrain { get; set; }
-    public int Mileage { get; set; }
-}
-
-public sealed class VehicleResponse
-{
-    public Guid VehicleId { get; set; }
-    public string Vin { get; set; } = default!;
-    public int Year { get; set; }
-    public string Make { get; set; } = default!;
-    public string Model { get; set; } = default!;
-    public string? Trim { get; set; }
-    public string? BodyStyle { get; set; }
-    public string? Engine { get; set; }
-    public string? Transmission { get; set; }
-    public string? Drivetrain { get; set; }
-    public int Mileage { get; set; }
-    public DateTime CreatedAt { get; set; }
-}
-
-public sealed class ProblemDetailsResponse
-{
-    public string? Type { get; set; }
-    public string? Title { get; set; }
-    public int? Status { get; set; }
-    public string? Detail { get; set; }
-    public string? Instance { get; set; }
 }

@@ -1,11 +1,11 @@
-﻿using ONE_Classics_Nexus.WinForms.Models.Ui;
-using ONE_Classics_Nexus.WinForms.Services.Api;
-using System;
+﻿using System;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+using ONE_Classics_Nexus.WinForms.Services.Api;
+using ONE_Classics_Nexus.WinForms.DTOs.Vehicles;
+using ONE_Classics_Nexus.Application.Requests;
 
 namespace ONE_Classics_Nexus.WinForms.Forms.Vehicles
 {
@@ -66,22 +66,22 @@ namespace ONE_Classics_Nexus.WinForms.Forms.Vehicles
         private void BindLookupValues()
         {
             cboOdometerUnit.Items.Clear();
-            cboOdometerUnit.Items.AddRange(new object[] { "miles", "km" });
+            cboOdometerUnit.Items.AddRange(new[] { "miles", "km" });
 
             cboTitleStatus.Items.Clear();
-            cboTitleStatus.Items.AddRange(new object[]
+            cboTitleStatus.Items.AddRange(new[]
             {
                 "", "clean", "rebuilt", "salvage", "bonded", "unknown"
             });
 
             cboAuthenticityProfile.Items.Clear();
-            cboAuthenticityProfile.Items.AddRange(new object[]
+            cboAuthenticityProfile.Items.AddRange(new[]
             {
                 "", "original", "restored", "survivor", "restomod", "custom", "tribute"
             });
 
             cboRestorationLevel.Items.Clear();
-            cboRestorationLevel.Items.AddRange(new object[]
+            cboRestorationLevel.Items.AddRange(new[]
             {
                 "", "none", "partial", "older_restoration", "recent_restoration", "show_quality"
             });
@@ -175,7 +175,7 @@ namespace ONE_Classics_Nexus.WinForms.Forms.Vehicles
             }
         }
 
-        private void BindToForm(VehicleResponseDto dto)
+        private void BindToForm(VehicleResponseDtoUi dto)
         {
             txtVehicleId.Text = dto.VehicleId == Guid.Empty ? string.Empty : dto.VehicleId.ToString();
             txtVin.Text = dto.Vin ?? string.Empty;
@@ -196,15 +196,15 @@ namespace ONE_Classics_Nexus.WinForms.Forms.Vehicles
             cboTitleStatus.Text = dto.TitleStatus ?? string.Empty;
             cboAuthenticityProfile.Text = dto.AuthenticityProfile ?? string.Empty;
             cboRestorationLevel.Text = dto.RestorationLevel ?? string.Empty;
-            txtOwnershipSummary.Text = dto.OwnershipSummary ?? string.Empty;
+            txtOwnershipNotes.Text = dto.OwnershipNotes ?? string.Empty;
             txtNotes.Text = dto.Notes ?? string.Empty;
             txtCreatedAtUtc.Text = dto.CreatedAtUtc.ToString("u");
-            txtUpdatedAtUtc.Text = dto.UpdatedAtUtc.ToString("u");
+            txtUpdatedAtUtc.Text = dto.UpdatedAtUtc.HasValue ? dto.UpdatedAtUtc.Value.ToString("u") : string.Empty;
         }
 
-        private CreateVehicleRequestDto BuildCreateRequest()
+        private CreateVehicleRequest BuildCreateRequest()
         {
-            return new CreateVehicleRequestDto
+            return new CreateVehicleRequest
             {
                 Vin = txtVin.Text.Trim(),
                 Year = (int)numYear.Value,
@@ -223,14 +223,14 @@ namespace ONE_Classics_Nexus.WinForms.Forms.Vehicles
                 TitleStatus = cboTitleStatus.Text.Trim(),
                 AuthenticityProfile = cboAuthenticityProfile.Text.Trim(),
                 RestorationLevel = cboRestorationLevel.Text.Trim(),
-                OwnershipSummary = txtOwnershipSummary.Text.Trim(),
+                OwnershipNotes = txtOwnershipNotes.Text.Trim(),
                 Notes = txtNotes.Text.Trim()
             };
         }
 
-        private UpdateVehicleRequestDto BuildUpdateRequest()
+        private UpdateVehicleRequest BuildUpdateRequest()
         {
-            return new UpdateVehicleRequestDto
+            return new UpdateVehicleRequest
             {
                 Vin = txtVin.Text.Trim(),
                 Year = (int)numYear.Value,
@@ -249,7 +249,7 @@ namespace ONE_Classics_Nexus.WinForms.Forms.Vehicles
                 TitleStatus = cboTitleStatus.Text.Trim(),
                 AuthenticityProfile = cboAuthenticityProfile.Text.Trim(),
                 RestorationLevel = cboRestorationLevel.Text.Trim(),
-                OwnershipSummary = txtOwnershipSummary.Text.Trim(),
+                OwnershipNotes = txtOwnershipNotes.Text.Trim(),
                 Notes = txtNotes.Text.Trim()
             };
         }
@@ -308,7 +308,7 @@ namespace ONE_Classics_Nexus.WinForms.Forms.Vehicles
             {
                 SetBusy(true, _currentVehicleId.HasValue ? "Saving vehicle..." : "Creating vehicle...");
 
-                VehicleResponseDto saved;
+                VehicleResponseDtoUi saved;
 
                 if (_currentVehicleId.HasValue)
                 {
@@ -364,7 +364,7 @@ namespace ONE_Classics_Nexus.WinForms.Forms.Vehicles
             cboTitleStatus.SelectedIndex = 0;
             cboAuthenticityProfile.SelectedIndex = 0;
             cboRestorationLevel.SelectedIndex = 0;
-            txtOwnershipSummary.Clear();
+            txtOwnershipNotes.Clear();
             txtNotes.Clear();
             txtCreatedAtUtc.Clear();
             txtUpdatedAtUtc.Clear();

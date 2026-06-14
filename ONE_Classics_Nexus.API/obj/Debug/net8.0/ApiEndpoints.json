@@ -9,11 +9,83 @@
     "Parameters": [
       {
         "Name": "request",
-        "Type": "ONE_Classics_Nexus.Application.Requests.CreateAppraisalRequest",
+        "Type": "ONE_Classics_Nexus.API.Contracts.Appraisals.CreateAppraisalRequest",
         "IsRequired": true
       }
     ],
-    "ReturnTypes": []
+    "ReturnTypes": [
+      {
+        "Type": "ONE_Classics_Nexus.API.Contracts.Appraisals.AppraisalResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 201
+      }
+    ]
+  },
+  {
+    "ContainingType": "ONE_Classics_Nexus.API.Controllers.AppraisalsController",
+    "Method": "GetById",
+    "RelativePath": "api/appraisals/{appraisalId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "appraisalId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ONE_Classics_Nexus.API.Contracts.Appraisals.AppraisalResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 404
+      }
+    ]
+  },
+  {
+    "ContainingType": "ONE_Classics_Nexus.API.Controllers.AppraisalsController",
+    "Method": "Update",
+    "RelativePath": "api/appraisals/{appraisalId}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "appraisalId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ONE_Classics_Nexus.API.Contracts.Appraisals.UpdateAppraisalRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 204
+      }
+    ]
   },
   {
     "ContainingType": "ONE_Classics_Nexus.API.Controllers.ComparablesController",
@@ -30,19 +102,19 @@
       },
       {
         "Name": "request",
-        "Type": "ONE_Classics_Nexus.Application.DTOs.CreateComparableRequest",
+        "Type": "ONE_Classics_Nexus.API.Contracts.Comparables.CreateComparableRequest",
         "IsRequired": true
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "ONE_Classics_Nexus.Application.DTOs.ComparableDto",
+        "Type": "ONE_Classics_Nexus.API.Contracts.Comparables.ComparableResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
           "text/json"
         ],
-        "StatusCode": 200
+        "StatusCode": 201
       }
     ]
   },
@@ -62,7 +134,64 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IReadOnlyList\u00601[[ONE_Classics_Nexus.Application.DTOs.ComparableDto, ONE_Classics_Nexus.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "ONE_Classics_Nexus.API.Contracts.Comparables.ComparableListResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ONE_Classics_Nexus.API.Controllers.ReportsController",
+    "Method": "Create",
+    "RelativePath": "api/appraisals/{appraisalId}/report",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "appraisalId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ONE_Classics_Nexus.API.Contracts.Reports.CreateReportRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ONE_Classics_Nexus.API.Contracts.Reports.ReportResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 201
+      }
+    ]
+  },
+  {
+    "ContainingType": "ONE_Classics_Nexus.API.Controllers.ReportsController",
+    "Method": "GetLatest",
+    "RelativePath": "api/appraisals/{appraisalId}/report",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "appraisalId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ONE_Classics_Nexus.API.Contracts.Reports.ReportResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -84,17 +213,75 @@
         "Name": "appraisalId",
         "Type": "System.Guid",
         "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ONE_Classics_Nexus.API.Contracts.Valuation.RunValuationRequest",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": [
       {
-        "Type": "ONE_Classics_Nexus.Application.Valuation.DTOs.ValuationResultDto",
+        "Type": "ONE_Classics_Nexus.API.Contracts.Valuation.ValuationRunResponse",
         "MediaTypes": [
           "text/plain",
           "application/json",
           "text/json"
         ],
         "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ONE_Classics_Nexus.API.Controllers.ValuationController",
+    "Method": "GetRuns",
+    "RelativePath": "api/appraisals/{appraisalId}/valuation/runs",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "appraisalId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ONE_Classics_Nexus.API.Contracts.Valuation.ValuationRunListResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ONE_Classics_Nexus.API.Controllers.ComparablesController",
+    "Method": "Update",
+    "RelativePath": "api/comparables/{comparableId}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "comparableId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "ONE_Classics_Nexus.API.Contracts.Comparables.UpdateComparableRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 204
       }
     ]
   },
@@ -108,11 +295,47 @@
     "Parameters": [
       {
         "Name": "request",
-        "Type": "ONE_Classics_Nexus.Application.Requests.CreateInspectionRequest",
+        "Type": "ONE_Classics_Nexus.API.Contracts.Inspections.CreateInspectionRequest",
         "IsRequired": true
       }
     ],
-    "ReturnTypes": []
+    "ReturnTypes": [
+      {
+        "Type": "ONE_Classics_Nexus.API.Contracts.Inspections.InspectionResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 201
+      }
+    ]
+  },
+  {
+    "ContainingType": "ONE_Classics_Nexus.API.Controllers.InspectionsController",
+    "Method": "GetById",
+    "RelativePath": "api/inspections/{inspectionId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "inspectionId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ONE_Classics_Nexus.API.Contracts.Inspections.InspectionResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "ONE_Classics_Nexus.API.Controllers.InspectionsController",
@@ -129,11 +352,52 @@
       },
       {
         "Name": "request",
-        "Type": "ONE_Classics_Nexus.Application.Requests.SaveInspectionRequest",
+        "Type": "ONE_Classics_Nexus.API.Contracts.Inspections.SaveInspectionScoresRequest",
         "IsRequired": true
       }
     ],
-    "ReturnTypes": []
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 204
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 400
+      }
+    ]
+  },
+  {
+    "ContainingType": "ONE_Classics_Nexus.API.Controllers.ValuationController",
+    "Method": "GetRunDetail",
+    "RelativePath": "api/valuation/runs/{valuationRunId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "valuationRunId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ONE_Classics_Nexus.API.Contracts.Valuation.ValuationRunDetailResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "ONE_Classics_Nexus.API.Controllers.VehiclesController",
@@ -160,7 +424,7 @@
         "StatusCode": 201
       },
       {
-        "Type": "Microsoft.AspNetCore.Mvc.ValidationProblemDetails",
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -173,13 +437,13 @@
   {
     "ContainingType": "ONE_Classics_Nexus.API.Controllers.VehiclesController",
     "Method": "GetById",
-    "RelativePath": "api/vehicles/{id}",
+    "RelativePath": "api/vehicles/{vehicleId}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
+        "Name": "vehicleId",
         "Type": "System.Guid",
         "IsRequired": true
       }
@@ -208,13 +472,13 @@
   {
     "ContainingType": "ONE_Classics_Nexus.API.Controllers.VehiclesController",
     "Method": "Update",
-    "RelativePath": "api/vehicles/{id}",
+    "RelativePath": "api/vehicles/{vehicleId}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
+        "Name": "vehicleId",
         "Type": "System.Guid",
         "IsRequired": true
       },
@@ -226,13 +490,18 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "ONE_Classics_Nexus.API.Contracts.Vehicles.VehicleResponse",
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 204
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
         "MediaTypes": [
           "text/plain",
           "application/json",
           "text/json"
         ],
-        "StatusCode": 200
+        "StatusCode": 400
       },
       {
         "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
@@ -242,15 +511,6 @@
           "text/json"
         ],
         "StatusCode": 404
-      },
-      {
-        "Type": "Microsoft.AspNetCore.Mvc.ValidationProblemDetails",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 400
       }
     ]
   },

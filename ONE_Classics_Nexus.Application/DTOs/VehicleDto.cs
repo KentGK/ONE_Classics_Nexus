@@ -1,17 +1,29 @@
-﻿using System;
-
-namespace ONE_Classics_Nexus.Application.DTOs;
+﻿namespace ONE_Classics_Nexus.Application.DTOs;
 
 public sealed record VehicleDto(
     Guid VehicleId,
+    Guid VehicleTypeId,
     string Vin,
     int Year,
     string Make,
     string Model,
     string? Trim,
+    string? SeriesName,
     string? BodyStyle,
+    string? Drivetrain,
     string? Engine,
     string? Transmission,
-    string? Drivetrain,
+    int? Mileage,
+    string? OdometerUnit,
+    string? ExteriorColor,
+    string? InteriorColor,
     string? TitleStatus,
-    DateTime CreatedAtUtc);
+    string? AuthenticityProfile,
+    string? RestorationLevel,
+    string? DocumentationLevel,
+    decimal? OverallConditionScore,
+    bool HasRedFlags,
+    string? Notes,
+    string? OwnershipNotes,
+    DateTime CreatedAtUtc,
+    DateTime UpdatedAtUtc);

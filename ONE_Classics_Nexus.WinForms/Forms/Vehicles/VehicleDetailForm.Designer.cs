@@ -1,4 +1,6 @@
-﻿namespace ONE_Classics_Nexus.WinForms.Forms.Vehicles
+﻿using ONE_Classics_Nexus.Application.Requests;
+
+namespace ONE_Classics_Nexus.WinForms.Forms.Vehicles
 {
     partial class VehicleDetailForm
     {
@@ -72,8 +74,8 @@
             cboAuthenticityProfile = new ComboBox();
             lblRestorationLevel = new Label();
             cboRestorationLevel = new ComboBox();
-            lblOwnershipSummary = new Label();
-            txtOwnershipSummary = new TextBox();
+            lblOwnershipNotes = new Label();
+            txtOwnershipNotes = new TextBox();
             lblNotes = new Label();
             txtNotes = new TextBox();
             tabAudit = new TabPage();
@@ -583,8 +585,8 @@
             tblAttributes.Controls.Add(cboAuthenticityProfile, 3, 1);
             tblAttributes.Controls.Add(lblRestorationLevel, 0, 2);
             tblAttributes.Controls.Add(cboRestorationLevel, 1, 2);
-            tblAttributes.Controls.Add(lblOwnershipSummary, 0, 3);
-            tblAttributes.Controls.Add(txtOwnershipSummary, 1, 3);
+            tblAttributes.Controls.Add(lblOwnershipNotes, 0, 3);
+            tblAttributes.Controls.Add(txtOwnershipNotes, 1, 3);
             tblAttributes.Controls.Add(lblNotes, 0, 4);
             tblAttributes.Controls.Add(txtNotes, 1, 4);
             tblAttributes.Dock = DockStyle.Fill;
@@ -691,26 +693,26 @@
             cboRestorationLevel.Size = new Size(205, 28);
             cboRestorationLevel.TabIndex = 9;
             // 
-            // lblOwnershipSummary
+            // lblOwnershipNotes
             // 
-            lblOwnershipSummary.Location = new Point(3, 168);
-            lblOwnershipSummary.Name = "lblOwnershipSummary";
-            lblOwnershipSummary.Size = new Size(114, 31);
-            lblOwnershipSummary.TabIndex = 10;
-            lblOwnershipSummary.Text = "Ownership Summary";
-            lblOwnershipSummary.TextAlign = ContentAlignment.MiddleLeft;
+            lblOwnershipNotes.Location = new Point(3, 168);
+            lblOwnershipNotes.Name = "lblOwnershipNotes";
+            lblOwnershipNotes.Size = new Size(114, 31);
+            lblOwnershipNotes.TabIndex = 10;
+            lblOwnershipNotes.Text = "Ownership Notes";
+            lblOwnershipNotes.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // txtOwnershipSummary
+            // txtOwnershipNotes
             // 
-            tblAttributes.SetColumnSpan(txtOwnershipSummary, 3);
-            txtOwnershipSummary.Dock = DockStyle.Fill;
-            txtOwnershipSummary.Location = new Point(163, 172);
-            txtOwnershipSummary.Margin = new Padding(3, 4, 3, 4);
-            txtOwnershipSummary.Multiline = true;
-            txtOwnershipSummary.Name = "txtOwnershipSummary";
-            txtOwnershipSummary.ScrollBars = ScrollBars.Vertical;
-            txtOwnershipSummary.Size = new Size(1207, 125);
-            txtOwnershipSummary.TabIndex = 11;
+            tblAttributes.SetColumnSpan(txtOwnershipNotes, 3);
+            txtOwnershipNotes.Dock = DockStyle.Fill;
+            txtOwnershipNotes.Location = new Point(163, 172);
+            txtOwnershipNotes.Margin = new Padding(3, 4, 3, 4);
+            txtOwnershipNotes.Multiline = true;
+            txtOwnershipNotes.Name = "txtOwnershipNotes";
+            txtOwnershipNotes.ScrollBars = ScrollBars.Vertical;
+            txtOwnershipNotes.Size = new Size(1207, 125);
+            txtOwnershipNotes.TabIndex = 11;
             // 
             // lblNotes
             // 
@@ -930,8 +932,8 @@
         private Label lblAuthenticityProfile;
         private ComboBox cboRestorationLevel;
         private Label lblRestorationLevel;
-        private TextBox txtOwnershipSummary;
-        private Label lblOwnershipSummary;
+        private TextBox txtOwnershipNotes;
+        private Label lblOwnershipNotes;
         private TextBox txtNotes;
         private Label lblNotes;
         private TableLayoutPanel tblAudit;

@@ -23,7 +23,7 @@
         public string? DocumentationLevel { get; init; }
         public decimal? OverallConditionScore { get; init; }
         public bool HasRedFlags { get; init; }
-        public string? OwnershipSummary { get; init; }
+        public string? OwnershipNotes { get; init; }
         public string? Notes { get; init; }
     }
 }

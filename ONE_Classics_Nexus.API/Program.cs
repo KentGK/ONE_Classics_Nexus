@@ -1,5 +1,11 @@
 ﻿using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using ONE_Classics_Nexus.API;
+using ONE_Classics_Nexus.API.Contracts.Common;
+using ONE_Classics_Nexus.API.Middleware;
+using ONE_Classics_Nexus.API.ApplicationPorts;
+using ONE_Classics_Nexus.API.Controllers;
+using ONE_Classics_Nexus.API.Services;
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.Abstractions.Services;
 using ONE_Classics_Nexus.Application.Services;
@@ -7,6 +13,7 @@ using ONE_Classics_Nexus.Infrastructure;
 using ONE_Classics_Nexus.Infrastructure.Database;
 using ONE_Classics_Nexus.Infrastructure.DependencyInjection;
 using ONE_Classics_Nexus.Infrastructure.Repositories;
+using ONE_Classics_Nexus.Infrastructure.Repositories.Appraisal;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,37 +30,22 @@ builder.Services.AddValuationServices();
 // Repository / service registrations
 builder.Services.AddScoped<IDbConnectionFactory, MariaDbConnectionFactory>();
 builder.Services.AddScoped<IVehicleRepository, VehicleRepository>();
-builder.Services.AddScoped<IVehicleService, VehicleService>();
-builder.Services.AddScoped<IAppraisalRepository, AppraisalRepository>();
+builder.Services.AddScoped<IAppraisalRepository, AppraisalRepository>(); 
 builder.Services.AddScoped<IInspectionRepository, InspectionRepository>();
-
-// Uncomment when implemented
 // builder.Services.AddScoped<IComparableRepository, ComparableRepository>();
+
+// API adapter services
+builder.Services.AddScoped<IVehicleApiService, VehicleApiService>();
+builder.Services.AddScoped<IAppraisalApiService, AppraisalApiService>();
+// builder.Services.AddScoped<IInspectionApiService, InspectionApiService>();
+// builder.Services.AddScoped<IComparableApiService, ComparableApiService>();
+// builder.Services.AddScoped<IValuationApiService, ValuationApiService>();
+// builder.Services.AddScoped<IReportApiService, ReportApiService>();
 
 var app = builder.Build();
 
 // Global exception handling
-app.UseExceptionHandler(errorApp =>
-{
-    errorApp.Run(async context =>
-    {
-        var exceptionFeature = context.Features.Get<IExceptionHandlerFeature>();
-        var exception = exceptionFeature?.Error;
-
-        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
-        context.Response.ContentType = "application/problem+json";
-
-        var problem = new ProblemDetails
-        {
-            Title = "Server error",
-            Status = StatusCodes.Status500InternalServerError,
-            Detail = exception?.Message,
-            Instance = context.Request.Path
-        };
-
-        await context.Response.WriteAsJsonAsync(problem);
-    });
-});
+app.UseGlobalExceptionHandling();
 
 // HTTP pipeline
 if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Testing"))

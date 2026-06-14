@@ -1,3 +1,11 @@
+C:\Users\Klinglers\OneDrive\ONEClassics\ONE_Classics_Nexus_App\ONE_Classics_Nexus.Tests\bin\Debug\net8.0\.msCoverageSourceRootsMapping_ONE_Classics_Nexus.Tests
+C:\Users\Klinglers\OneDrive\ONEClassics\ONE_Classics_Nexus_App\ONE_Classics_Nexus.Tests\obj\Debug\net8.0\ONE_Classics_Nexus.Tests.csproj.AssemblyReference.cache
+C:\Users\Klinglers\OneDrive\ONEClassics\ONE_Classics_Nexus_App\ONE_Classics_Nexus.Tests\obj\Debug\net8.0\MvcTestingAppManifest.json
+C:\Users\Klinglers\OneDrive\ONEClassics\ONE_Classics_Nexus_App\ONE_Classics_Nexus.Tests\obj\Debug\net8.0\ONE_Classics_Nexus.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Klinglers\OneDrive\ONEClassics\ONE_Classics_Nexus_App\ONE_Classics_Nexus.Tests\obj\Debug\net8.0\ONE_Classics_Nexus.Tests.AssemblyInfoInputs.cache
+C:\Users\Klinglers\OneDrive\ONEClassics\ONE_Classics_Nexus_App\ONE_Classics_Nexus.Tests\obj\Debug\net8.0\ONE_Classics_Nexus.Tests.AssemblyInfo.cs
+C:\Users\Klinglers\OneDrive\ONEClassics\ONE_Classics_Nexus_App\ONE_Classics_Nexus.Tests\obj\Debug\net8.0\ONE_Classics_Nexus.Tests.csproj.CoreCompileInputs.cache
+C:\Users\Klinglers\OneDrive\ONEClassics\ONE_Classics_Nexus_App\ONE_Classics_Nexus.Tests\obj\Debug\net8.0\ONE_Classics_Nexus.Tests.sourcelink.json
 C:\Users\kentk\OneDrive\ONEClassics\ONE_Classics_Nexus_App\ONE_Classics_Nexus.Tests\bin\Debug\net8.0\.msCoverageSourceRootsMapping_ONE_Classics_Nexus.Tests
 C:\Users\kentk\OneDrive\ONEClassics\ONE_Classics_Nexus_App\ONE_Classics_Nexus.Tests\bin\Debug\net8.0\testhost.dll
 C:\Users\kentk\OneDrive\ONEClassics\ONE_Classics_Nexus_App\ONE_Classics_Nexus.Tests\bin\Debug\net8.0\ONE_Classics_Nexus.API.deps.json

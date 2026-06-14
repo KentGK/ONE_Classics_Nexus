@@ -97,9 +97,9 @@ public sealed class InspectionRepository : IInspectionRepository
                     InspectionId = inspection.InspectionId.ToString(),
                     SubsystemKey = score.SystemKey,   // map Phase1 → Phase2
                     Score = score.Score0To5 * 2m,     // convert 0–5 → 0–10
-                    Weight = score.Weight,
-                    IsRedFlag = score.IsRedFlag,
-                    Notes = score.Notes
+                    score.Weight,
+                    score.IsRedFlag,
+                    score.Notes
                 },
                 transaction: tx,
                 cancellationToken: ct));
@@ -243,9 +243,9 @@ public sealed class InspectionRepository : IInspectionRepository
                     InspectionId = inspectionId.ToString(),
                     SubsystemKey = score.SystemKey,
                     Score = score.Score0To5 * 2m,
-                    Weight = score.Weight,
-                    IsRedFlag = score.IsRedFlag,
-                    Notes = score.Notes
+                    score.Weight,
+                    score.IsRedFlag,
+                    score.Notes
                 },
                 transaction: tx,
                 cancellationToken: ct));
@@ -263,5 +263,112 @@ public sealed class InspectionRepository : IInspectionRepository
             cancellationToken: ct));
 
         await tx.CommitAsync(ct);
+    }
+
+    // ============================================
+    // UPDATE INSPECTION
+    // ============================================
+    public async Task<Inspection> UpdateAsync(Inspection inspection, CancellationToken ct)
+    {
+        const string updateInspectionSql = """
+        UPDATE inspections
+        SET
+            appraisal_id = @AppraisalId,
+            inspection_type = @InspectionType,
+            updated_at_utc = @UpdatedAtUtc
+        WHERE inspection_id = @InspectionId;
+        """;
+
+        const string deleteScoresSql = """
+        DELETE FROM condition_scores
+        WHERE inspection_id = @InspectionId;
+        """;
+
+        const string insertScoreSql = """
+        INSERT INTO condition_scores
+        (
+            condition_score_id,
+            appraisal_id,
+            inspection_id,
+            subsystem_key,
+            score,
+            weight,
+            is_red_flag,
+            notes,
+            created_at,
+            updated_at
+        )
+        VALUES
+        (
+            @ConditionScoreId,
+            @AppraisalId,
+            @InspectionId,
+            @SubsystemKey,
+            @Score,
+            @Weight,
+            @IsRedFlag,
+            @Notes,
+            UTC_TIMESTAMP(),
+            NULL
+        );
+        """;
+
+        await using var conn = _factory.Create();
+        await conn.OpenAsync(ct);
+        await using var tx = await conn.BeginTransactionAsync(ct);
+
+        // Update inspection
+        await conn.ExecuteAsync(new CommandDefinition(
+            updateInspectionSql,
+            new
+            {
+                InspectionId = inspection.InspectionId.ToString(),
+                AppraisalId = inspection.AppraisalId.ToString(),
+                inspection.InspectionType,
+                inspection.UpdatedAtUtc
+            },
+            transaction: tx,
+            cancellationToken: ct));
+
+        // Delete existing scores
+        await conn.ExecuteAsync(new CommandDefinition(
+            deleteScoresSql,
+            new { InspectionId = inspection.InspectionId.ToString() },
+            transaction: tx,
+            cancellationToken: ct));
+
+        // Insert new scores
+        foreach (var score in inspection.ConditionScores)
+        {
+            await conn.ExecuteAsync(new CommandDefinition(
+                insertScoreSql,
+                new
+                {
+                    ConditionScoreId = score.ConditionScoreId.ToString(),
+                    AppraisalId = inspection.AppraisalId.ToString(),
+                    InspectionId = inspection.InspectionId.ToString(),
+                    SubsystemKey = score.SystemKey,
+                    Score = score.Score0To5 * 2m,
+                    score.Weight,
+                    score.IsRedFlag,
+                    score.Notes
+                },
+                transaction: tx,
+                cancellationToken: ct));
+        }
+
+        await tx.CommitAsync(ct);
+        return inspection;
+    }
+
+    // ============================================
+    // INSERT INSPECTION BY ID (STUB IMPLEMENTATION)
+    // ============================================
+    public async Task<Inspection?> InsertAsync(Guid inspectionId, CancellationToken ct)
+    {
+        // No details provided for this method's behavior.
+        // Returning null to satisfy interface; update as needed.
+        await Task.CompletedTask;
+        return null;
     }
 }

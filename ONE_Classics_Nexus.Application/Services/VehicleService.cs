@@ -47,13 +47,17 @@ namespace ONE_Classics_Nexus.Application.Services
                 DocumentationLevel = Normalize(command.DocumentationLevel),
                 OverallConditionScore = command.OverallConditionScore,
                 HasRedFlags = command.HasRedFlags,
-                OwnershipSummary = NormalizeLarge(command.OwnershipSummary),
+                OwnershipNotes = NormalizeLarge(command.OwnershipNotes),
                 Notes = NormalizeLarge(command.Notes),
                 CreatedAtUtc = utcNow,
                 UpdatedAtUtc = utcNow
             };
 
-            var inserted = await _vehicleRepository.InsertAsync(vehicle, cancellationToken);
+            var inserted = await _vehicleRepository.InsertAsync(
+                vehicle, cancellationToken);
+
+            if (inserted is null)
+                throw new InvalidOperationException("Failed to insert vehicle.");
 
             return MapToDto(inserted);
         }
@@ -105,7 +109,7 @@ namespace ONE_Classics_Nexus.Application.Services
             existing.DocumentationLevel = Normalize(command.DocumentationLevel);
             existing.OverallConditionScore = command.OverallConditionScore;
             existing.HasRedFlags = command.HasRedFlags;
-            existing.OwnershipSummary = NormalizeLarge(command.OwnershipSummary);
+            existing.OwnershipNotes = NormalizeLarge(command.OwnershipNotes);
             existing.Notes = NormalizeLarge(command.Notes);
             existing.UpdatedAtUtc = DateTime.UtcNow;
 
@@ -177,7 +181,7 @@ namespace ONE_Classics_Nexus.Application.Services
                 DocumentationLevel = vehicle.DocumentationLevel,
                 OverallConditionScore = vehicle.OverallConditionScore,
                 HasRedFlags = vehicle.HasRedFlags,
-                OwnershipSummary = vehicle.OwnershipSummary,
+                OwnershipNotes = vehicle.OwnershipNotes,
                 Notes = vehicle.Notes,
                 CreatedAtUtc = vehicle.CreatedAtUtc,
                 UpdatedAtUtc = vehicle.UpdatedAtUtc

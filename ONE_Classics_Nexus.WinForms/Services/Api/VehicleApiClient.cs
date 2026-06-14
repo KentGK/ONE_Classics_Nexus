@@ -1,10 +1,12 @@
-﻿using System;
+﻿using ONE_Classics_Nexus.Application.Contracts.Vehicles;
+using ONE_Classics_Nexus.Application.Requests;
+using ONE_Classics_Nexus.WinForms.DTOs.Vehicles;
+using System;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using ONE_Classics_Nexus.WinForms.Models.Ui;
 
 namespace ONE_Classics_Nexus.WinForms.Services.Api
 {
@@ -17,7 +19,9 @@ namespace ONE_Classics_Nexus.WinForms.Services.Api
             _httpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
         }
 
-        public async Task<VehicleResponseDto?> GetByIdAsync(Guid vehicleId, CancellationToken cancellationToken = default)
+        public async Task<VehicleResponseDtoUi?> GetByIdAsync(
+            Guid vehicleId, 
+            CancellationToken cancellationToken = default)
         {
             using var response = await _httpClient.GetAsync($"/api/vehicles/{vehicleId}", cancellationToken);
 
@@ -26,28 +30,34 @@ namespace ONE_Classics_Nexus.WinForms.Services.Api
 
             await EnsureSuccessAsync(response, cancellationToken);
 
-            return await response.Content.ReadFromJsonAsync<VehicleResponseDto>(cancellationToken: cancellationToken);
+            return await response.Content.ReadFromJsonAsync<VehicleResponseDtoUi>(cancellationToken: cancellationToken);
         }
 
-        public async Task<VehicleResponseDto> CreateAsync(CreateVehicleRequestDto request, CancellationToken cancellationToken = default)
+        public async Task<VehicleResponseDtoUi> CreateAsync(
+            CreateVehicleRequest request, 
+            CancellationToken cancellationToken = default)
         {
             using var response = await _httpClient.PostAsJsonAsync("/api/vehicles", request, cancellationToken);
             await EnsureSuccessAsync(response, cancellationToken);
 
-            var dto = await response.Content.ReadFromJsonAsync<VehicleResponseDto>(cancellationToken: cancellationToken);
+            var dto = await response.Content.ReadFromJsonAsync<VehicleResponseDtoUi>(cancellationToken: cancellationToken);
             return dto ?? throw new InvalidOperationException("Vehicle create response was empty.");
         }
 
-        public async Task<VehicleResponseDto> UpdateAsync(Guid vehicleId, UpdateVehicleRequestDto request, CancellationToken cancellationToken = default)
+        public async Task<VehicleResponseDtoUi> UpdateAsync(
+            Guid vehicleId, 
+            UpdateVehicleRequest request, CancellationToken cancellationToken = default)
         {
             using var response = await _httpClient.PutAsJsonAsync($"/api/vehicles/{vehicleId}", request, cancellationToken);
             await EnsureSuccessAsync(response, cancellationToken);
 
-            var dto = await response.Content.ReadFromJsonAsync<VehicleResponseDto>(cancellationToken: cancellationToken);
+            var dto = await response.Content.ReadFromJsonAsync<VehicleResponseDtoUi>(cancellationToken: cancellationToken);
             return dto ?? throw new InvalidOperationException("Vehicle update response was empty.");
         }
 
-        private static async Task EnsureSuccessAsync(HttpResponseMessage response, CancellationToken cancellationToken)
+        private static async Task EnsureSuccessAsync(
+            HttpResponseMessage response, 
+            CancellationToken cancellationToken)
         {
             if (response.IsSuccessStatusCode)
                 return;

@@ -30,8 +30,125 @@
           }
         },
         "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppraisalResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppraisalResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppraisalResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/appraisals/{appraisalId}": {
+      "get": {
+        "tags": [
+          "Appraisals"
+        ],
+        "parameters": [
+          {
+            "name": "appraisalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppraisalResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppraisalResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppraisalResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Appraisals"
+        ],
+        "parameters": [
+          {
+            "name": "appraisalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAppraisalRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAppraisalRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAppraisalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -72,22 +189,22 @@
           }
         },
         "responses": {
-          "200": {
-            "description": "OK",
+          "201": {
+            "description": "Created",
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ComparableDto"
+                  "$ref": "#/components/schemas/ComparableResponse"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ComparableDto"
+                  "$ref": "#/components/schemas/ComparableResponse"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ComparableDto"
+                  "$ref": "#/components/schemas/ComparableResponse"
                 }
               }
             }
@@ -115,29 +232,62 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ComparableDto"
-                  }
+                  "$ref": "#/components/schemas/ComparableListResponse"
                 }
               },
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ComparableDto"
-                  }
+                  "$ref": "#/components/schemas/ComparableListResponse"
                 }
               },
               "text/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/ComparableDto"
-                  }
+                  "$ref": "#/components/schemas/ComparableListResponse"
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/comparables/{comparableId}": {
+      "put": {
+        "tags": [
+          "Comparables"
+        ],
+        "parameters": [
+          {
+            "name": "comparableId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateComparableRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateComparableRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateComparableRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -167,8 +317,65 @@
           }
         },
         "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inspections/{inspectionId}": {
+      "get": {
+        "tags": [
+          "Inspections"
+        ],
+        "parameters": [
+          {
+            "name": "inspectionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -193,24 +400,141 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SaveInspectionRequest"
+                "$ref": "#/components/schemas/SaveInspectionScoresRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/SaveInspectionRequest"
+                "$ref": "#/components/schemas/SaveInspectionScoresRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/SaveInspectionRequest"
+                "$ref": "#/components/schemas/SaveInspectionScoresRequest"
               }
             }
           }
         },
         "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/appraisals/{appraisalId}/report": {
+      "post": {
+        "tags": [
+          "Reports"
+        ],
+        "parameters": [
+          {
+            "name": "appraisalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReportRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReportRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "parameters": [
+          {
+            "name": "appraisalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -231,119 +555,21 @@
             }
           }
         ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValuationResultDto"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValuationResultDto"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValuationResultDto"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/vehicles/{id}": {
-      "get": {
-        "tags": [
-          "Vehicles"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/VehicleResponse"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VehicleResponse"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VehicleResponse"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "Vehicles"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateVehicleRequest"
+                "$ref": "#/components/schemas/RunValuationRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateVehicleRequest"
+                "$ref": "#/components/schemas/RunValuationRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateVehicleRequest"
+                "$ref": "#/components/schemas/RunValuationRequest"
               }
             }
           }
@@ -354,57 +580,97 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/VehicleResponse"
+                  "$ref": "#/components/schemas/ValuationRunResponse"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VehicleResponse"
+                  "$ref": "#/components/schemas/ValuationRunResponse"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VehicleResponse"
+                  "$ref": "#/components/schemas/ValuationRunResponse"
                 }
               }
             }
-          },
-          "404": {
-            "description": "Not Found",
+          }
+        }
+      }
+    },
+    "/api/appraisals/{appraisalId}/valuation/runs": {
+      "get": {
+        "tags": [
+          "Valuation"
+        ],
+        "parameters": [
+          {
+            "name": "appraisalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
+                  "$ref": "#/components/schemas/ValuationRunListResponse"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
+                  "$ref": "#/components/schemas/ValuationRunListResponse"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
+                  "$ref": "#/components/schemas/ValuationRunListResponse"
                 }
               }
             }
-          },
-          "400": {
-            "description": "Bad Request",
+          }
+        }
+      }
+    },
+    "/api/valuation/runs/{valuationRunId}": {
+      "get": {
+        "tags": [
+          "Valuation"
+        ],
+        "parameters": [
+          {
+            "name": "valuationRunId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                  "$ref": "#/components/schemas/ValuationRunDetailResponse"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                  "$ref": "#/components/schemas/ValuationRunDetailResponse"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                  "$ref": "#/components/schemas/ValuationRunDetailResponse"
                 }
               }
             }
@@ -462,17 +728,157 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vehicles/{vehicleId}": {
+      "get": {
+        "tags": [
+          "Vehicles"
+        ],
+        "parameters": [
+          {
+            "name": "vehicleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Vehicles"
+        ],
+        "parameters": [
+          {
+            "name": "vehicleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateVehicleRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateVehicleRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateVehicleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -522,7 +928,99 @@
   },
   "components": {
     "schemas": {
-      "ComparableDto": {
+      "AppraisalResponse": {
+        "type": "object",
+        "properties": {
+          "appraisalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "appraisalNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "appraisalRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "assignedAppraiserId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "assignedReviewerId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "appraisalType": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "intakeStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "inspectionStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "valuationStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "reportStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "effectiveDateUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "rowVersion": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ComparableListResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComparableResponse"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ComparableResponse": {
         "type": "object",
         "properties": {
           "comparableId": {
@@ -535,7 +1033,8 @@
           },
           "year": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "nullable": true
           },
           "make": {
             "type": "string",
@@ -549,70 +1048,33 @@
             "type": "string",
             "nullable": true
           },
-          "source": {
-            "type": "string",
-            "nullable": true
-          },
-          "saleDate": {
-            "type": "string",
-            "format": "date-time"
-          },
           "salePrice": {
-            "type": "number",
-            "format": "double"
-          },
-          "bodyStyle": {
-            "type": "string",
-            "nullable": true
-          },
-          "drivetrain": {
-            "type": "string",
-            "nullable": true
-          },
-          "engine": {
-            "type": "string",
-            "nullable": true
-          },
-          "transmission": {
-            "type": "string",
-            "nullable": true
-          },
-          "mileage": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "originalityLevel": {
-            "type": "string",
-            "nullable": true
-          },
-          "restorationLevel": {
-            "type": "string",
-            "nullable": true
-          },
-          "titleStatus": {
-            "type": "string",
-            "nullable": true
-          },
-          "overallConditionScore": {
             "type": "number",
             "format": "double",
             "nullable": true
           },
-          "hasRedFlags": {
-            "type": "boolean"
+          "askingPrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "saleDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "source": {
+            "type": "string",
+            "nullable": true
+          },
+          "similarityScore": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
           },
           "notes": {
             "type": "string",
             "nullable": true
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time"
           }
         },
         "additionalProperties": false
@@ -623,6 +1085,55 @@
           "vehicleId": {
             "type": "string",
             "format": "uuid"
+          },
+          "appraisalRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "clientId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "assignedAppraiserId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "assignedReviewerId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "appraisalType": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "intakeStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "inspectionStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "valuationStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "reportStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "effectiveDateUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -632,7 +1143,8 @@
         "properties": {
           "year": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "nullable": true
           },
           "make": {
             "type": "string",
@@ -646,23 +1158,7 @@
             "type": "string",
             "nullable": true
           },
-          "source": {
-            "type": "string",
-            "nullable": true
-          },
-          "saleDate": {
-            "type": "string",
-            "format": "date"
-          },
-          "salePrice": {
-            "type": "number",
-            "format": "double"
-          },
           "bodyStyle": {
-            "type": "string",
-            "nullable": true
-          },
-          "drivetrain": {
             "type": "string",
             "nullable": true
           },
@@ -674,24 +1170,48 @@
             "type": "string",
             "nullable": true
           },
+          "drivetrain": {
+            "type": "string",
+            "nullable": true
+          },
+          "salePrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "askingPrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "saleDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "source": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceListingUrl": {
+            "type": "string",
+            "nullable": true
+          },
           "mileage": {
             "type": "integer",
             "format": "int32",
             "nullable": true
           },
-          "originalityLevel": {
-            "type": "string",
-            "nullable": true
-          },
-          "restorationLevel": {
-            "type": "string",
-            "nullable": true
-          },
-          "titleStatus": {
-            "type": "string",
-            "nullable": true
-          },
           "overallConditionScore": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "conditionSummary": {
+            "type": "string",
+            "nullable": true
+          },
+          "authenticityScore": {
             "type": "number",
             "format": "double",
             "nullable": true
@@ -716,121 +1236,122 @@
           "inspectionType": {
             "type": "string",
             "nullable": true
+          },
+          "inspectorName": {
+            "type": "string",
+            "nullable": true
+          },
+          "inspectionDateUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateReportRequest": {
+        "type": "object",
+        "properties": {
+          "templateKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "outputFormat": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
       },
       "CreateVehicleRequest": {
-        "required": [
-          "make",
-          "model",
-          "odometerUnit"
-        ],
         "type": "object",
         "properties": {
+          "vehicleTypeId": {
+            "type": "string",
+            "format": "uuid"
+          },
           "vin": {
-            "maxLength": 50,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "year": {
-            "maximum": 2100,
-            "minimum": 1886,
             "type": "integer",
             "format": "int32"
           },
           "make": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "model": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "trim": {
-            "maxLength": 100,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "seriesName": {
-            "maxLength": 100,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "bodyStyle": {
-            "maxLength": 100,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "drivetrain": {
-            "maxLength": 100,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "engine": {
-            "maxLength": 150,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "transmission": {
-            "maxLength": 150,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "mileage": {
-            "maximum": 10000000,
-            "minimum": 0,
             "type": "integer",
             "format": "int32",
             "nullable": true
           },
           "odometerUnit": {
-            "maxLength": 20,
-            "minLength": 0,
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "exteriorColor": {
-            "maxLength": 100,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "interiorColor": {
-            "maxLength": 100,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "titleStatus": {
-            "maxLength": 50,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "authenticityProfile": {
-            "maxLength": 50,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "restorationLevel": {
-            "maxLength": 50,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "documentationLevel": {
-            "maxLength": 50,
-            "minLength": 0,
             "type": "string",
             "nullable": true
           },
@@ -842,9 +1363,77 @@
           "hasRedFlags": {
             "type": "boolean"
           },
-          "ownershipSummary": {
+          "notes": {
             "type": "string",
             "nullable": true
+          },
+          "ownershipNotes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "InspectionResponse": {
+        "type": "object",
+        "properties": {
+          "inspectionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "appraisalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "inspectionType": {
+            "type": "string",
+            "nullable": true
+          },
+          "inspectorName": {
+            "type": "string",
+            "nullable": true
+          },
+          "inspectionDateUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "scores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InspectionScoreDto"
+            },
+            "nullable": true
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "InspectionScoreDto": {
+        "type": "object",
+        "properties": {
+          "systemNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "systemKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "score0To5": {
+            "type": "number",
+            "format": "double"
+          },
+          "isRedFlag": {
+            "type": "boolean"
           },
           "notes": {
             "type": "string",
@@ -880,244 +1469,47 @@
         },
         "additionalProperties": { }
       },
-      "SaveConditionScoreRequest": {
+      "ReportResponse": {
         "type": "object",
         "properties": {
-          "systemNumber": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "systemKey": {
-            "type": "string",
-            "nullable": true
-          },
-          "score0To5": {
-            "type": "number",
-            "format": "double"
-          },
-          "weight": {
-            "type": "number",
-            "format": "double"
-          },
-          "isRedFlag": {
-            "type": "boolean"
-          },
-          "notes": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "SaveInspectionRequest": {
-        "type": "object",
-        "properties": {
-          "inspectionId": {
+          "reportId": {
             "type": "string",
             "format": "uuid"
           },
-          "scores": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SaveConditionScoreRequest"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "UpdateVehicleRequest": {
-        "required": [
-          "make",
-          "model",
-          "odometerUnit"
-        ],
-        "type": "object",
-        "properties": {
-          "vin": {
-            "maxLength": 50,
-            "minLength": 0,
+          "appraisalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "templateKey": {
             "type": "string",
             "nullable": true
           },
-          "year": {
-            "maximum": 2100,
-            "minimum": 1886,
-            "type": "integer",
-            "format": "int32"
-          },
-          "make": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string"
-          },
-          "model": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string"
-          },
-          "trim": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "seriesName": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "bodyStyle": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "drivetrain": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "engine": {
-            "maxLength": 150,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "transmission": {
-            "maxLength": 150,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "mileage": {
-            "maximum": 10000000,
-            "minimum": 0,
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "odometerUnit": {
-            "maxLength": 20,
-            "minLength": 0,
-            "type": "string"
-          },
-          "exteriorColor": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "interiorColor": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "titleStatus": {
-            "maxLength": 50,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "authenticityProfile": {
-            "maxLength": 50,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "restorationLevel": {
-            "maxLength": 50,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "documentationLevel": {
-            "maxLength": 50,
-            "minLength": 0,
-            "type": "string",
-            "nullable": true
-          },
-          "overallConditionScore": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
-          },
-          "hasRedFlags": {
-            "type": "boolean"
-          },
-          "ownershipSummary": {
-            "type": "string",
-            "nullable": true
-          },
-          "notes": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "ValidationProblemDetails": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "nullable": true
-          },
-          "title": {
+          "outputFormat": {
             "type": "string",
             "nullable": true
           },
           "status": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "detail": {
             "type": "string",
             "nullable": true
           },
-          "instance": {
+          "fileName": {
             "type": "string",
             "nullable": true
           },
-          "errors": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
+          "downloadUrl": {
+            "type": "string",
             "nullable": true
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
           }
         },
-        "additionalProperties": { }
+        "additionalProperties": false
       },
-      "ValuationResultDto": {
+      "RunValuationRequest": {
         "type": "object",
         "properties": {
-          "status": {
-            "$ref": "#/components/schemas/ValuationStatus"
-          },
-          "finalValue": {
-            "type": "number",
-            "format": "double"
-          },
-          "lowValue": {
-            "type": "number",
-            "format": "double"
-          },
-          "highValue": {
-            "type": "number",
-            "format": "double"
-          },
-          "confidence0To1": {
-            "type": "number",
-            "format": "double"
-          },
           "engineVersion": {
             "type": "string",
             "nullable": true
@@ -1130,40 +1522,46 @@
             "type": "string",
             "nullable": true
           },
-          "trace": {
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SaveInspectionScoresRequest": {
+        "type": "object",
+        "properties": {
+          "scores": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/ValuationTraceLineDto"
+              "$ref": "#/components/schemas/InspectionScoreDto"
             },
             "nullable": true
           }
         },
         "additionalProperties": false
       },
-      "ValuationStatus": {
-        "enum": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "type": "integer",
-        "format": "int32"
-      },
-      "ValuationTraceLineDto": {
+      "TraceLineDto": {
         "type": "object",
         "properties": {
+          "valuationTraceLineId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "valuationRunId": {
+            "type": "string",
+            "format": "uuid"
+          },
           "sortOrder": {
             "type": "integer",
             "format": "int32"
           },
-          "type": {
+          "traceType": {
             "type": "string",
             "nullable": true
           },
-          "key": {
+          "traceKey": {
             "type": "string",
             "nullable": true
           },
@@ -1184,14 +1582,173 @@
           "evidenceRef": {
             "type": "string",
             "nullable": true
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
           }
         },
         "additionalProperties": false
       },
-      "VehicleResponse": {
+      "UpdateAppraisalRequest": {
         "type": "object",
         "properties": {
+          "appraisalNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "appraisalRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
           "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "assignedAppraiserId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "assignedReviewerId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "appraisalType": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "intakeStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "inspectionStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "valuationStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "reportStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "effectiveDateUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "rowVersion": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateComparableRequest": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "make": {
+            "type": "string",
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "nullable": true
+          },
+          "trim": {
+            "type": "string",
+            "nullable": true
+          },
+          "bodyStyle": {
+            "type": "string",
+            "nullable": true
+          },
+          "engine": {
+            "type": "string",
+            "nullable": true
+          },
+          "transmission": {
+            "type": "string",
+            "nullable": true
+          },
+          "drivetrain": {
+            "type": "string",
+            "nullable": true
+          },
+          "salePrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "askingPrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "saleDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "source": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceListingUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "mileage": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "overallConditionScore": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "conditionSummary": {
+            "type": "string",
+            "nullable": true
+          },
+          "authenticityScore": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "hasRedFlags": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateVehicleRequest": {
+        "type": "object",
+        "properties": {
+          "vehicleTypeId": {
             "type": "string",
             "format": "uuid"
           },
@@ -1276,11 +1833,215 @@
           "hasRedFlags": {
             "type": "boolean"
           },
-          "ownershipSummary": {
+          "notes": {
             "type": "string",
             "nullable": true
           },
+          "ownershipNotes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ValuationRunDetailResponse": {
+        "type": "object",
+        "properties": {
+          "run": {
+            "$ref": "#/components/schemas/ValuationRunResponse"
+          },
+          "traceLines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TraceLineDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ValuationRunListResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ValuationRunResponse"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ValuationRunResponse": {
+        "type": "object",
+        "properties": {
+          "valuationRunId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "appraisalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "valuationStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "engineVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "conditionIndex": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "marketFactor": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "redFlagFactor": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "confidenceScore": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "confidenceBand": {
+            "type": "string",
+            "nullable": true
+          },
+          "valueLow": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "finalValue": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "valueHigh": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "manualReviewRequired": {
+            "type": "boolean"
+          },
+          "runNotes": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VehicleResponse": {
+        "type": "object",
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vehicleTypeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vin": {
+            "type": "string",
+            "nullable": true
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "make": {
+            "type": "string",
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "nullable": true
+          },
+          "trim": {
+            "type": "string",
+            "nullable": true
+          },
+          "seriesName": {
+            "type": "string",
+            "nullable": true
+          },
+          "bodyStyle": {
+            "type": "string",
+            "nullable": true
+          },
+          "drivetrain": {
+            "type": "string",
+            "nullable": true
+          },
+          "engine": {
+            "type": "string",
+            "nullable": true
+          },
+          "transmission": {
+            "type": "string",
+            "nullable": true
+          },
+          "mileage": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "odometerUnit": {
+            "type": "string",
+            "nullable": true
+          },
+          "exteriorColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "interiorColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "titleStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "authenticityProfile": {
+            "type": "string",
+            "nullable": true
+          },
+          "restorationLevel": {
+            "type": "string",
+            "nullable": true
+          },
+          "documentationLevel": {
+            "type": "string",
+            "nullable": true
+          },
+          "overallConditionScore": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "hasRedFlags": {
+            "type": "boolean"
+          },
           "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "ownershipNotes": {
             "type": "string",
             "nullable": true
           },

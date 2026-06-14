@@ -271,8 +271,7 @@ namespace ONE_Classics_Nexus.WinForms.Forms
                 }
 
                 WriteLine("Scores saved successfully.");
-                WriteLine($"InspectionId: {result.InspectionId}");
-                WriteLine($"Returned score count: {result.ConditionScores.Count}");
+                WriteLine($"InspectionId: {_inspectionId}");
                 WriteLine(string.Empty);
             }
             catch (Exception ex)

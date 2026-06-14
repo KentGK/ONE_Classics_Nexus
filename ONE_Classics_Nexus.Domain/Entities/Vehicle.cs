@@ -3,6 +3,7 @@
     public sealed class Vehicle
     {
         public Guid VehicleId { get; set; }
+        public Guid VehicleTypeId { get; set; }
         public string? Vin { get; set; }
         public int Year { get; set; }
         public string Make { get; set; } = string.Empty;
@@ -23,7 +24,7 @@
         public string? DocumentationLevel { get; set; }
         public decimal? OverallConditionScore { get; set; }
         public bool HasRedFlags { get; set; }
-        public string? OwnershipSummary { get; set; }
+        public string? OwnershipNotes { get; set; }
         public string? Notes { get; set; }
         public DateTime CreatedAtUtc { get; set; }
         public DateTime UpdatedAtUtc { get; set; }

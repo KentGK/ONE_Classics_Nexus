@@ -1,0 +1,2599 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ONE Classics Nexus API",
+    "version": "1.0.0",
+    "description": "Developer API Specification for ONE Classics Nexus. Defines API contracts for vehicle appraisal lifecycle, multi-type inspections, canonical 12-system scoring, deterministic AVM valuation, reports, and admin governance."
+  },
+  "servers": [
+    {
+      "url": "https://localhost:5001",
+      "description": "Local HTTPS development"
+    },
+    {
+      "url": "http://localhost:5000",
+      "description": "Local HTTP development"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Vehicles",
+      "description": "Subject vehicle lifecycle"
+    },
+    {
+      "name": "Appraisals",
+      "description": "Appraisal workflow records"
+    },
+    {
+      "name": "Inspections",
+      "description": "Inspection parent records and 12-system condition scoring"
+    },
+    {
+      "name": "Comparables",
+      "description": "Comparable market data"
+    },
+    {
+      "name": "Valuation",
+      "description": "Deterministic AVM valuation runs and trace output"
+    },
+    {
+      "name": "Reports",
+      "description": "Appraisal report generation and lifecycle"
+    },
+    {
+      "name": "Admin",
+      "description": "Versioned configuration including weights, templates, and red flag rules"
+    }
+  ],
+  "paths": {
+    "/api/vehicles": {
+      "post": {
+        "tags": [
+          "Vehicles"
+        ],
+        "summary": "Create a subject vehicle",
+        "operationId": "createVehicle",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVehicleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Vehicle created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Vehicles"
+        ],
+        "summary": "Search/list vehicles",
+        "operationId": "listVehicles",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional search over VIN, make, model, trim"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 25,
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Vehicle list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedVehicleResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/vehicles/{vehicleId}": {
+      "get": {
+        "tags": [
+          "Vehicles"
+        ],
+        "summary": "Get vehicle by ID",
+        "operationId": "getVehicleById",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/VehicleId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Vehicle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Vehicles"
+        ],
+        "summary": "Update vehicle",
+        "operationId": "updateVehicle",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/VehicleId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateVehicleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Vehicle updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Vehicles"
+        ],
+        "summary": "Soft delete vehicle",
+        "operationId": "softDeleteVehicle",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/VehicleId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Vehicle soft deleted"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/appraisals": {
+      "post": {
+        "tags": [
+          "Appraisals"
+        ],
+        "summary": "Create appraisal",
+        "operationId": "createAppraisal",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAppraisalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Appraisal created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppraisalResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Appraisals"
+        ],
+        "summary": "Search/list appraisals",
+        "operationId": "listAppraisals",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/AppraisalStatus"
+            }
+          },
+          {
+            "name": "vehicleId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 25,
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Appraisal list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedAppraisalResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/appraisals/{appraisalId}": {
+      "get": {
+        "tags": [
+          "Appraisals"
+        ],
+        "summary": "Get appraisal detail",
+        "operationId": "getAppraisalById",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AppraisalId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Appraisal detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppraisalDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Appraisals"
+        ],
+        "summary": "Update appraisal",
+        "operationId": "updateAppraisal",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AppraisalId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAppraisalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Appraisal updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppraisalResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/inspections": {
+      "post": {
+        "tags": [
+          "Inspections"
+        ],
+        "summary": "Create inspection",
+        "operationId": "createInspection",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInspectionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Inspection created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/inspections/{inspectionId}": {
+      "get": {
+        "tags": [
+          "Inspections"
+        ],
+        "summary": "Get inspection detail including 12-system scores",
+        "operationId": "getInspectionById",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/InspectionId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inspection detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Inspections"
+        ],
+        "summary": "Update inspection metadata/status",
+        "operationId": "updateInspection",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/InspectionId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateInspectionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inspection updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Inspections"
+        ],
+        "summary": "Soft delete inspection",
+        "operationId": "softDeleteInspection",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/InspectionId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Inspection soft deleted"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/inspections/{inspectionId}/scores": {
+      "put": {
+        "tags": [
+          "Inspections"
+        ],
+        "summary": "Upsert 12-system condition scores",
+        "operationId": "upsertInspectionScores",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/InspectionId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertInspectionScoresRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Scores saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionScoresResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/appraisals/{appraisalId}/comparables": {
+      "get": {
+        "tags": [
+          "Comparables"
+        ],
+        "summary": "List comparables for appraisal",
+        "operationId": "listComparables",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AppraisalId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comparable list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ComparableSaleResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Comparables"
+        ],
+        "summary": "Create comparable sale",
+        "operationId": "createComparable",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AppraisalId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateComparableSaleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Comparable created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparableSaleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/comparables/{comparableId}": {
+      "get": {
+        "tags": [
+          "Comparables"
+        ],
+        "summary": "Get comparable sale",
+        "operationId": "getComparableById",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ComparableId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comparable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparableSaleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Comparables"
+        ],
+        "summary": "Update comparable sale",
+        "operationId": "updateComparable",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ComparableId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateComparableSaleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Comparable updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparableSaleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Comparables"
+        ],
+        "summary": "Delete comparable sale",
+        "operationId": "deleteComparable",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ComparableId"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Comparable deleted"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/appraisals/{appraisalId}/valuation/run": {
+      "post": {
+        "tags": [
+          "Valuation"
+        ],
+        "summary": "Run deterministic AVM valuation",
+        "operationId": "runValuation",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AppraisalId"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunValuationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Valuation completed or returned with review/error status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValuationRunDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/appraisals/{appraisalId}/valuation/runs": {
+      "get": {
+        "tags": [
+          "Valuation"
+        ],
+        "summary": "List valuation runs for appraisal",
+        "operationId": "listValuationRuns",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AppraisalId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Valuation run summaries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ValuationRunSummaryResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/valuation/runs/{valuationRunId}": {
+      "get": {
+        "tags": [
+          "Valuation"
+        ],
+        "summary": "Get valuation run with trace lines",
+        "operationId": "getValuationRunById",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ValuationRunId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Valuation run detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValuationRunDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/appraisals/{appraisalId}/report": {
+      "post": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Generate appraisal report",
+        "operationId": "generateReport",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AppraisalId"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateReportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Report generated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Get latest report for appraisal",
+        "operationId": "getLatestReport",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AppraisalId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Latest report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/reports/{reportId}/finalize": {
+      "post": {
+        "tags": [
+          "Reports"
+        ],
+        "summary": "Finalize and lock report",
+        "operationId": "finalizeReport",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ReportId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Report finalized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/admin/system-config": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get active system configuration",
+        "operationId": "getSystemConfig",
+        "responses": {
+          "200": {
+            "description": "Active system configuration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemConfigResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Create/version system configuration",
+        "operationId": "createSystemConfig",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSystemConfigRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Configuration version created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemConfigResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/admin/system-weights": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get active system weights",
+        "operationId": "getSystemWeights",
+        "parameters": [
+          {
+            "name": "vehicleType",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/VehicleType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "System weights",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SystemWeight"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Create/version vehicle-type system weights",
+        "operationId": "createSystemWeights",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSystemWeightsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "System weights version created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SystemWeight"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/admin/inspection-templates": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get active inspection templates",
+        "operationId": "getInspectionTemplates",
+        "parameters": [
+          {
+            "name": "vehicleType",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/VehicleType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Inspection templates",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InspectionTemplateResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Create/version inspection template",
+        "operationId": "createInspectionTemplate",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInspectionTemplateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Template created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionTemplateResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    },
+    "/api/admin/red-flag-rules": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get active red flag rules",
+        "operationId": "getRedFlagRules",
+        "responses": {
+          "200": {
+            "description": "Red flag rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RedFlagRule"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Create/version red flag rules",
+        "operationId": "createRedFlagRules",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRedFlagRulesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Red flag rules created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RedFlagRule"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "VehicleId": {
+        "name": "vehicleId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "AppraisalId": {
+        "name": "appraisalId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "InspectionId": {
+        "name": "inspectionId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "ComparableId": {
+        "name": "comparableId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "ValuationRunId": {
+        "name": "valuationRunId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "ReportId": {
+        "name": "reportId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Validation or request format error",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Resource not found",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "Business or concurrency conflict",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Unexpected server error",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "VehicleType": {
+        "type": "string",
+        "enum": [
+          "STANDARD",
+          "CUSTOM",
+          "CLASSIC"
+        ]
+      },
+      "AppraisalStatus": {
+        "type": "string",
+        "enum": [
+          "Draft",
+          "IntakePending",
+          "InspectionInProgress",
+          "ReadyForValuation",
+          "NeedsReview",
+          "Finalized",
+          "Delivered",
+          "Archived"
+        ]
+      },
+      "InspectionStatus": {
+        "type": "string",
+        "enum": [
+          "Draft",
+          "InProgress",
+          "Complete",
+          "SoftDeleted"
+        ]
+      },
+      "ValuationStatus": {
+        "type": "string",
+        "enum": [
+          "SUCCESS",
+          "INCOMPLETE_INSPECTION",
+          "INSUFFICIENT_COMPARABLES",
+          "INVALID_INPUT",
+          "INVALID_WEIGHT_PROFILE",
+          "INVALID_COMPARABLE_DATA",
+          "NEEDS_REVIEW",
+          "ERROR"
+        ]
+      },
+      "ConditionTier": {
+        "type": "string",
+        "enum": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7"
+        ]
+      },
+      "RedFlagSeverity": {
+        "type": "string",
+        "enum": [
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "CRITICAL"
+        ]
+      },
+      "ReportStatus": {
+        "type": "string",
+        "enum": [
+          "Draft",
+          "Final",
+          "Locked"
+        ]
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          },
+          "traceId": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "CreateVehicleRequest": {
+        "type": "object",
+        "required": [
+          "year",
+          "make",
+          "model"
+        ],
+        "properties": {
+          "vin": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 50
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "make": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "trim": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 100
+          },
+          "bodyStyle": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 100
+          },
+          "engine": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 100
+          },
+          "transmission": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 100
+          },
+          "drivetrain": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 100
+          },
+          "mileage": {
+            "type": "integer",
+            "nullable": true,
+            "minimum": 0
+          },
+          "exteriorColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "interiorColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "titleStatus": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "UpdateVehicleRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateVehicleRequest"
+          }
+        ]
+      },
+      "VehicleResponse": {
+        "type": "object",
+        "required": [
+          "vehicleId",
+          "year",
+          "make",
+          "model"
+        ],
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vin": {
+            "type": "string",
+            "nullable": true
+          },
+          "year": {
+            "type": "integer"
+          },
+          "make": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "trim": {
+            "type": "string",
+            "nullable": true
+          },
+          "bodyStyle": {
+            "type": "string",
+            "nullable": true
+          },
+          "engine": {
+            "type": "string",
+            "nullable": true
+          },
+          "transmission": {
+            "type": "string",
+            "nullable": true
+          },
+          "drivetrain": {
+            "type": "string",
+            "nullable": true
+          },
+          "mileage": {
+            "type": "integer",
+            "nullable": true
+          },
+          "exteriorColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "interiorColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "titleStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "PagedVehicleResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleResponse"
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          }
+        }
+      },
+      "CreateAppraisalRequest": {
+        "type": "object",
+        "required": [
+          "vehicleId"
+        ],
+        "properties": {
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AppraisalStatus"
+          },
+          "requestedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "assignedTo": {
+            "type": "string",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "UpdateAppraisalRequest": {
+        "type": "object",
+        "required": [
+          "rowVersion"
+        ],
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/AppraisalStatus"
+          },
+          "assignedTo": {
+            "type": "string",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "rowVersion": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AppraisalResponse": {
+        "type": "object",
+        "properties": {
+          "appraisalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vehicleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AppraisalStatus"
+          },
+          "requestedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "assignedTo": {
+            "type": "string",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "rowVersion": {
+            "type": "integer"
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "PagedAppraisalResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppraisalResponse"
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "totalCount": {
+            "type": "integer"
+          }
+        }
+      },
+      "AppraisalDetailResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AppraisalResponse"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "vehicle": {
+                "$ref": "#/components/schemas/VehicleResponse"
+              },
+              "latestInspection": {
+                "$ref": "#/components/schemas/InspectionResponse"
+              },
+              "latestValuationRun": {
+                "$ref": "#/components/schemas/ValuationRunSummaryResponse"
+              }
+            }
+          }
+        ]
+      },
+      "CreateInspectionRequest": {
+        "type": "object",
+        "required": [
+          "appraisalId",
+          "vehicleType"
+        ],
+        "properties": {
+          "appraisalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InspectionStatus"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "UpdateInspectionRequest": {
+        "type": "object",
+        "properties": {
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InspectionStatus"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "InspectionResponse": {
+        "type": "object",
+        "properties": {
+          "inspectionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "appraisalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InspectionStatus"
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "ConditionScoreItem": {
+        "type": "object",
+        "required": [
+          "systemNumber",
+          "systemCode",
+          "systemKey",
+          "score0To5",
+          "weight"
+        ],
+        "properties": {
+          "conditionScoreId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "inspectionId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "appraisalId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "systemNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "systemCode": {
+            "type": "string",
+            "enum": [
+              "BODY_EXT",
+              "FRAME_STRUCT",
+              "POWERTRAIN",
+              "TRANS_DRIVE",
+              "SUS_STEER",
+              "BRAKE_SYS",
+              "ELEC_SYS",
+              "INTERIOR",
+              "WHEEL_TIRE",
+              "TRIM_GLASS",
+              "DOC_PROV",
+              "ROAD_FUNC"
+            ]
+          },
+          "systemKey": {
+            "type": "string"
+          },
+          "score0To5": {
+            "type": "number",
+            "format": "decimal",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "weight": {
+            "type": "number",
+            "format": "decimal",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "weightedValue": {
+            "type": "number",
+            "format": "decimal",
+            "readOnly": true
+          },
+          "isRedFlag": {
+            "type": "boolean",
+            "default": false
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "UpsertInspectionScoresRequest": {
+        "type": "object",
+        "required": [
+          "scores"
+        ],
+        "properties": {
+          "scores": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "$ref": "#/components/schemas/ConditionScoreItem"
+            }
+          }
+        }
+      },
+      "InspectionScoresResponse": {
+        "type": "object",
+        "properties": {
+          "inspectionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "scores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConditionScoreItem"
+            }
+          },
+          "scoreCompleteness": {
+            "type": "number",
+            "format": "decimal"
+          }
+        }
+      },
+      "InspectionDetailResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/InspectionResponse"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "scores": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ConditionScoreItem"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "CreateComparableSaleRequest": {
+        "type": "object",
+        "required": [
+          "year",
+          "make",
+          "model",
+          "salePrice",
+          "saleDate",
+          "source"
+        ],
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "make": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "trim": {
+            "type": "string",
+            "nullable": true
+          },
+          "bodyStyle": {
+            "type": "string",
+            "nullable": true
+          },
+          "series": {
+            "type": "string",
+            "nullable": true
+          },
+          "drivetrain": {
+            "type": "string",
+            "nullable": true
+          },
+          "engine": {
+            "type": "string",
+            "nullable": true
+          },
+          "transmission": {
+            "type": "string",
+            "nullable": true
+          },
+          "mileage": {
+            "type": "integer",
+            "nullable": true
+          },
+          "salePrice": {
+            "type": "number",
+            "format": "decimal",
+            "minimum": 0
+          },
+          "askingPrice": {
+            "type": "number",
+            "format": "decimal",
+            "nullable": true
+          },
+          "saleDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "source": {
+            "type": "string"
+          },
+          "sourceListingUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "venueType": {
+            "type": "string",
+            "nullable": true
+          },
+          "overallConditionScore": {
+            "type": "number",
+            "format": "decimal",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "UpdateComparableSaleRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateComparableSaleRequest"
+          }
+        ]
+      },
+      "ComparableSaleResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateComparableSaleRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "comparableId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "appraisalId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "createdAtUtc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updatedAtUtc": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true
+              }
+            }
+          }
+        ]
+      },
+      "RunValuationRequest": {
+        "type": "object",
+        "properties": {
+          "engineVersion": {
+            "type": "string",
+            "default": "AVM_MATH_SPEC_v1.0"
+          },
+          "rubricVersion": {
+            "type": "string",
+            "default": "12_SYSTEM_v1.0"
+          },
+          "rulesetVersion": {
+            "type": "string",
+            "default": "RULESET_v1.0"
+          },
+          "forceRecompute": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "ValuationRunSummaryResponse": {
+        "type": "object",
+        "properties": {
+          "valuationRunId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "appraisalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "inspectionId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "engineVersion": {
+            "type": "string"
+          },
+          "rubricVersion": {
+            "type": "string"
+          },
+          "rulesetVersion": {
+            "type": "string"
+          },
+          "conditionScore": {
+            "type": "number",
+            "format": "decimal"
+          },
+          "conditionTier": {
+            "$ref": "#/components/schemas/ConditionTier"
+          },
+          "tierMultiplier": {
+            "type": "number",
+            "format": "decimal"
+          },
+          "medianComparableValue": {
+            "type": "number",
+            "format": "decimal"
+          },
+          "redFlagModifier": {
+            "type": "number",
+            "format": "decimal"
+          },
+          "confidenceScore": {
+            "type": "number",
+            "format": "decimal"
+          },
+          "confidenceModifier": {
+            "type": "number",
+            "format": "decimal"
+          },
+          "finalValue": {
+            "type": "number",
+            "format": "decimal"
+          },
+          "valueLow": {
+            "type": "number",
+            "format": "decimal"
+          },
+          "valueHigh": {
+            "type": "number",
+            "format": "decimal"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ValuationStatus"
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ValuationTraceLine": {
+        "type": "object",
+        "properties": {
+          "traceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "valuationRunId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sortOrder": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "traceKey": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number",
+            "format": "decimal",
+            "nullable": true
+          },
+          "factor": {
+            "type": "number",
+            "format": "decimal",
+            "nullable": true
+          },
+          "message": {
+            "type": "string"
+          },
+          "evidenceRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ValuationRunDetailResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ValuationRunSummaryResponse"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "traceLines": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ValuationTraceLine"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "GenerateReportRequest": {
+        "type": "object",
+        "properties": {
+          "templateKey": {
+            "type": "string",
+            "default": "default-appraisal-report"
+          },
+          "reportFormat": {
+            "type": "string",
+            "enum": [
+              "docx",
+              "pdf"
+            ],
+            "default": "docx"
+          },
+          "includeTraceAppendix": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "ReportResponse": {
+        "type": "object",
+        "properties": {
+          "reportId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "appraisalId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "templateKey": {
+            "type": "string"
+          },
+          "reportFormat": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReportStatus"
+          },
+          "downloadUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finalizedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "SystemWeight": {
+        "type": "object",
+        "required": [
+          "vehicleType",
+          "systemNumber",
+          "systemCode",
+          "systemKey",
+          "weight",
+          "version"
+        ],
+        "properties": {
+          "weightId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "systemNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "systemCode": {
+            "type": "string"
+          },
+          "systemKey": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number",
+            "format": "decimal"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CreateSystemWeightsRequest": {
+        "type": "object",
+        "required": [
+          "vehicleType",
+          "version",
+          "weights"
+        ],
+        "properties": {
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "weights": {
+            "type": "array",
+            "minItems": 12,
+            "maxItems": 12,
+            "items": {
+              "$ref": "#/components/schemas/SystemWeight"
+            }
+          }
+        }
+      },
+      "SystemConfigResponse": {
+        "type": "object",
+        "properties": {
+          "engineVersion": {
+            "type": "string"
+          },
+          "rubricVersion": {
+            "type": "string"
+          },
+          "rulesetVersion": {
+            "type": "string"
+          },
+          "activeWeightVersions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "CreateSystemConfigRequest": {
+        "type": "object",
+        "required": [
+          "engineVersion",
+          "rubricVersion",
+          "rulesetVersion"
+        ],
+        "properties": {
+          "engineVersion": {
+            "type": "string"
+          },
+          "rubricVersion": {
+            "type": "string"
+          },
+          "rulesetVersion": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "InspectionTemplateItem": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "systemCode": {
+            "type": "string"
+          },
+          "itemName": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "CreateInspectionTemplateRequest": {
+        "type": "object",
+        "required": [
+          "vehicleType",
+          "version",
+          "items"
+        ],
+        "properties": {
+          "vehicleType": {
+            "$ref": "#/components/schemas/VehicleType"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InspectionTemplateItem"
+            }
+          }
+        }
+      },
+      "InspectionTemplateResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateInspectionTemplateRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "templateId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "isActive": {
+                "type": "boolean"
+              },
+              "createdAtUtc": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        ]
+      },
+      "RedFlagRule": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "systemCode": {
+            "type": "string"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/RedFlagSeverity"
+          },
+          "description": {
+            "type": "string"
+          },
+          "modifier": {
+            "type": "number",
+            "format": "decimal",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "version": {
+            "type": "integer"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CreateRedFlagRulesRequest": {
+        "type": "object",
+        "required": [
+          "version",
+          "rules"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RedFlagRule"
+            }
+          }
+        }
+      }
+    }
+  }
+}

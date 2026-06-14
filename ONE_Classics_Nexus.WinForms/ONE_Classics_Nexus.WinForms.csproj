@@ -32,7 +32,6 @@
     <Folder Include="DTOs\Comparable\" />
     <Folder Include="DTOs\Common\" />
     <Folder Include="DTOs\Valuation\" />
-    <Folder Include="DTOs\Vehicle\" />
     <Folder Include="Mappers\" />
     <Folder Include="ViewModels\Dashboard\" />
     <Folder Include="ViewModels\Appraisals\" />

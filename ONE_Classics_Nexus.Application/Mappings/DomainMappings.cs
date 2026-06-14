@@ -8,25 +8,50 @@ public static class DomainMappings
 {
     public static VehicleDto ToDto(this Vehicle vehicle) => new(
         vehicle.VehicleId,
-        vehicle.Vin?? string.Empty,
+        vehicle.VehicleTypeId,
+        vehicle.Vin ?? string.Empty,
         vehicle.Year,
         vehicle.Make,
         vehicle.Model,
         vehicle.Trim,
+        vehicle.SeriesName,
         vehicle.BodyStyle,
+        vehicle.Drivetrain,
         vehicle.Engine,
         vehicle.Transmission,
-        vehicle.Drivetrain,
+        vehicle.Mileage,
+        vehicle.OdometerUnit,
+        vehicle.ExteriorColor,
+        vehicle.InteriorColor,
         vehicle.TitleStatus,
-        vehicle.CreatedAtUtc);
+        vehicle.AuthenticityProfile,
+        vehicle.RestorationLevel,
+        vehicle.DocumentationLevel,
+        vehicle.OverallConditionScore,
+        vehicle.HasRedFlags,
+        vehicle.Notes,
+        vehicle.OwnershipNotes,
+        vehicle.CreatedAtUtc,
+        vehicle.UpdatedAtUtc);
 
     public static AppraisalDto ToDto(this Appraisal appraisal) => new(
         appraisal.AppraisalId,
+        appraisal.AppraisalNumber,
+        appraisal.AppraisalRequestId,
         appraisal.VehicleId,
+        appraisal.ClientId,
+        appraisal.AssignedAppraiserId,
+        appraisal.AssignedReviewerId,
+        appraisal.AppraisalType,
         appraisal.Status,
+        appraisal.IntakeStatus,
+        appraisal.InspectionStatus,
+        appraisal.ValuationStatus,
+        appraisal.ReportStatus,
+        appraisal.EffectiveDateUtc,
+        appraisal.RowVersion,
         appraisal.CreatedAtUtc,
-        appraisal.UpdatedAtUtc,
-        appraisal.RowVersion);
+        appraisal.UpdatedAtUtc);
 
     public static ConditionScoreDto ToDto(this ConditionScore score) => new(
         score.ConditionScoreId,

@@ -23,7 +23,9 @@ public sealed class CreateAppraisalHandler
         _appraisalRepository = appraisalRepository;
     }
 
-    public async Task<AppraisalDto> HandleAsync(CreateAppraisalRequest request, CancellationToken ct)
+    public async Task<AppraisalDto> HandleAsync(
+        CreateAppraisalRequest request, 
+        CancellationToken ct)
     {
         if (request is null)
             throw new ValidationException("Request is required.");
@@ -31,11 +33,15 @@ public sealed class CreateAppraisalHandler
         if (request.VehicleId == Guid.Empty)
             throw new ValidationException("VehicleId is required.");
 
-        var vehicle = await _vehicleRepository.GetByIdAsync(request.VehicleId, ct);
+        var vehicle = await _vehicleRepository.GetByIdAsync(
+            request.VehicleId,
+            ct);
+
         if (vehicle is null)
             throw new NotFoundException("Vehicle not found.");
 
         var appraisal = Appraisal.Create(request.VehicleId);
+
         var created = await _appraisalRepository.CreateAsync(appraisal, ct);
 
         return created.ToDto();
