@@ -44,7 +44,7 @@ builder.Services.AddScoped<IAppraisalApiService, AppraisalApiService>();
 
 var app = builder.Build();
 
-// Global exception handling
+// Use global exception handling middleware (centralized, returns ProblemDetails)
 app.UseGlobalExceptionHandling();
 
 // HTTP pipeline
@@ -60,3 +60,4 @@ app.MapControllers();
 
 app.Run();
 public partial class Program { }
+

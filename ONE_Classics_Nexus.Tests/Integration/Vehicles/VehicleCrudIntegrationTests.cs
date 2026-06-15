@@ -116,6 +116,33 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         }
     }
 
+    [Fact(DisplayName = "VC-C-004 Create duplicate VIN returns 409 Conflict")]
+    public async Task VC_C_004_CreateVehicle_DuplicateVin_ShouldReturnConflict()
+    {
+        var request = VehicleTestData.CreateValidRequest();
+
+        try
+        {
+            // Create first vehicle (must succeed)
+            var created = await CreateVehicleAsync(request);
+            created.VehicleId.Should().NotBeEmpty();
+
+            // Attempt to create duplicate
+            var second = await _client.PostAsJsonAsync("/api/vehicles", request);
+
+            // Expect explicit 409 Conflict from service/repository translation
+            second.StatusCode.Should().Be(HttpStatusCode.Conflict, "duplicate VIN should be rejected with 409 Conflict");
+        }
+        finally
+        {
+            // Ensure test cleanup
+            if (!string.IsNullOrEmpty(request.Vin))
+            {
+                await _db.DeleteVehicleByVinAsync(request.Vin);
+            }
+        }
+    }
+
     [Fact(DisplayName = "VC-C-005 Create vehicle with negative mileage returns validation error")]
     public async Task VC_C_005_CreateVehicle_NegativeMileage_ShouldReturnBadRequest()
     {

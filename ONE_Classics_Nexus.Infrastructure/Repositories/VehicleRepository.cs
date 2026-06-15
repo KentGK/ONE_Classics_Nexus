@@ -3,7 +3,9 @@ using System.Data;
 using System.Threading;
 using System.Threading.Tasks;
 using Dapper;
+using MySqlConnector;
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
+using ONE_Classics_Nexus.Application.Exceptions;
 using ONE_Classics_Nexus.Domain.Entities;
 using ONE_Classics_Nexus.Infrastructure.Database;
 
@@ -24,6 +26,12 @@ namespace ONE_Classics_Nexus.Infrastructure.Repositories
             CancellationToken cancellationToken = default)
         {
             ArgumentNullException.ThrowIfNull(vehicle);
+
+            // Normalize VIN to avoid trivial duplicates
+            if (!string.IsNullOrWhiteSpace(vehicle.Vin))
+            {
+                vehicle.Vin = vehicle.Vin.Trim().ToUpperInvariant();
+            }
 
             const string sql = """
                 INSERT INTO vehicles
@@ -118,9 +126,17 @@ namespace ONE_Classics_Nexus.Infrastructure.Repositories
                 UpdatedAtUtc = vehicle.UpdatedAtUtc
             };
 
-            await connection.ExecuteAsync(new CommandDefinition(sql, parameters, cancellationToken: cancellationToken));
-
-            return vehicle;
+            try
+            {
+                await connection.ExecuteAsync(new CommandDefinition(sql, parameters, cancellationToken: cancellationToken));
+                return vehicle;
+            }
+            catch (MySqlException mex) when (mex.Number == 1062)
+            {
+                // Unique constraint violation on VIN (Duplicate entry).
+                // Throw domain-level ConflictException so global middleware maps to 409.
+                throw new ConflictException($"A vehicle with VIN '{vehicle.Vin}' already exists.");
+            }
         }
 
         // CreateAsync kept for compatibility with the abstraction.
@@ -282,6 +298,26 @@ namespace ONE_Classics_Nexus.Infrastructure.Repositories
                 new CommandDefinition(sql, new { VehicleId = vehicleId }, cancellationToken: cancellationToken));
 
             return row is null ? null : Map(row);
+        }
+
+        // New existence check by VIN to support pre-checks in service layer
+        public async Task<bool> ExistsByVinAsync(string vin, CancellationToken cancellationToken = default)
+        {
+            if (string.IsNullOrWhiteSpace(vin))
+                return false;
+
+            var normalizedVin = vin.Trim().ToUpperInvariant();
+
+            const string sql = """
+                SELECT COUNT(1)
+                FROM vehicles
+                WHERE vin = @Vin
+                LIMIT 1;
+                """;
+
+            using var connection = await _connectionFactory.CreateOpenConnectionAsync(cancellationToken);
+            var count = await connection.ExecuteScalarAsync<long>(new CommandDefinition(sql, new { Vin = normalizedVin }, cancellationToken: cancellationToken));
+            return count > 0;
         }
 
         public async Task<Vehicle?> UpdateAsync(

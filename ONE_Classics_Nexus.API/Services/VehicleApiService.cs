@@ -1,6 +1,7 @@
 ﻿using ONE_Classics_Nexus.API.ApplicationPorts;
 using ONE_Classics_Nexus.API.Contracts.Vehicles;
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
+using ONE_Classics_Nexus.Application.Exceptions;
 using ONE_Classics_Nexus.Domain.Entities;
 
 namespace ONE_Classics_Nexus.API.Services;
@@ -104,13 +105,26 @@ public sealed class VehicleApiService(IVehicleRepository vehicleRepository) : IV
         CreateVehicleRequest request,
         CancellationToken cancellationToken)
     {
+        // Normalize VIN for checks and storage
+        var normalizedVin = request.Vin is null ? string.Empty : request.Vin.Trim().ToUpperInvariant();
+
+        // Early existence check to provide friendly 409 response (race conditions still handled at DB level)
+        if (!string.IsNullOrWhiteSpace(normalizedVin))
+        {
+            var exists = await _vehicleRepository.ExistsByVinAsync(normalizedVin, cancellationToken);
+            if (exists)
+            {
+                throw new ConflictException($"A vehicle with VIN '{normalizedVin}' already exists.");
+            }
+        }
+
         var now = DateTime.UtcNow;
 
         var vehicle = new Vehicle
         {
             VehicleId = Guid.NewGuid(),
             VehicleTypeId = request.VehicleTypeId,
-            Vin = request.Vin ?? string.Empty,
+            Vin = normalizedVin,
             Year = request.Year,
             Make = request.Make ?? string.Empty,
             Model = request.Model ?? string.Empty,
@@ -140,7 +154,7 @@ public sealed class VehicleApiService(IVehicleRepository vehicleRepository) : IV
             vehicle, 
             cancellationToken);
 
-            if (createdVehicle is null)
+        if (createdVehicle is null)
         {
             throw new InvalidOperationException("Failed to create vehicle.");
         }

@@ -8,6 +8,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Controllers\WeatherForecastController.cs" />
+    <Compile Remove="Middleware\ProblemDetailsMiddleware.cs" />
+    <Compile Remove="WeatherForecast.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\ONE_Classics_Nexus.Application\ONE_Classics_Nexus.Application.csproj" />
     <ProjectReference Include="..\ONE_Classics_Nexus.Infrastructure\ONE_Classics_Nexus.Infrastructure.csproj" />
   </ItemGroup>

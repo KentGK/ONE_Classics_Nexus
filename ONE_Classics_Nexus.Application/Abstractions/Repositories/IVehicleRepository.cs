@@ -16,5 +16,10 @@ namespace ONE_Classics_Nexus.Application.Abstractions.Repositories
         Task<Vehicle?> CreateAsync(
             Vehicle vehicle, 
             CancellationToken cancellationToken = default);
+
+        // New: check whether a vehicle with the given VIN already exists
+        Task<bool> ExistsByVinAsync(
+            string vin,
+            CancellationToken cancellationToken = default);
     }
 }

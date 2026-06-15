@@ -102,9 +102,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Schema", "Schema", "{84D6C3
 	ProjectSection(SolutionItems) = preProject
 		docs\04_Data\Schema\Nexus_Full_Lock_Schema_v1.0.sql = docs\04_Data\Schema\Nexus_Full_Lock_Schema_v1.0.sql
 		docs\04_Data\Schema\Prepopulate_Appraisal_Requests_Test_Data_v1.0.sql = docs\04_Data\Schema\Prepopulate_Appraisal_Requests_Test_Data_v1.0.sql
+		docs\04_Data\Schema\Prepopulate_Clients_Test_Data_v1.0.sql = docs\04_Data\Schema\Prepopulate_Clients_Test_Data_v1.0.sql
 		docs\04_Data\Schema\Prepopulate_Client_Contacts_Test_Data_v1.0.sql = docs\04_Data\Schema\Prepopulate_Client_Contacts_Test_Data_v1.0.sql
 		docs\04_Data\Schema\Prepopulate_Roles_Test_Data_v1.0.sql = docs\04_Data\Schema\Prepopulate_Roles_Test_Data_v1.0.sql
-		docs\04_Data\Schema\Prepopulate_Clients_Test_Data_v1.0.sql = docs\04_Data\Schema\Prepopulate_Clients_Test_Data_v1.0.sql
 		docs\04_Data\Schema\Prepopulate_Users_Test_Data_v1.0.sql = docs\04_Data\Schema\Prepopulate_Users_Test_Data_v1.0.sql
 		docs\04_Data\Schema\Prepopulate_User_Roles_Test_Data_v1.1.sql = docs\04_Data\Schema\Prepopulate_User_Roles_Test_Data_v1.1.sql
 		docs\04_Data\Schema\Prepopulate_User_Roles_Test_Data_v1.2.sql = docs\04_Data\Schema\Prepopulate_User_Roles_Test_Data_v1.2.sql
@@ -167,8 +167,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Swagger", "Swagger", "{82A77218-476A-4872-9454-DB70770B3FC2}"
 	ProjectSection(SolutionItems) = preProject
 		docs\08_Testing_Quality\Test_Data\Swagger\Nexus_Swagger_Appraisal_Test_Script_v1.0.md = docs\08_Testing_Quality\Test_Data\Swagger\Nexus_Swagger_Appraisal_Test_Script_v1.0.md
-		docs\08_Testing_Quality\Test_Data\Swagger\Nexus_Swagger_Vehicle_Test_Data_v1.0.md = docs\08_Testing_Quality\Test_Data\Swagger\Nexus_Swagger_Vehicle_Test_Data_v1.0.md
-		docs\08_Testing_Quality\Test_Data\Swagger\Nexus_Swagger_Vehicle_Test_Data_v1.1.md = docs\08_Testing_Quality\Test_Data\Swagger\Nexus_Swagger_Vehicle_Test_Data_v1.1.md
 		docs\08_Testing_Quality\Test_Data\Swagger\Nexus_Swagger_Vehicle_Test_Data_v1.2.md = docs\08_Testing_Quality\Test_Data\Swagger\Nexus_Swagger_Vehicle_Test_Data_v1.2.md
 	EndProjectSection
 EndProject

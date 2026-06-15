@@ -32,14 +32,12 @@ public sealed class GlobalExceptionHandlingMiddleware
 
     public async Task InvokeAsync(HttpContext context)
     {
-        // Short-circuit if response already started
         if (context.Response.HasStarted)
         {
             await _next(context);
             return;
         }
 
-        // Ensure a correlation id is present and logged
         var correlationId = GetOrCreateCorrelationId(context);
         using (_logger.BeginScope(new Dictionary<string, object> { ["CorrelationId"] = correlationId }))
         {
@@ -104,13 +102,9 @@ public sealed class GlobalExceptionHandlingMiddleware
             Instance = context.Request.Path
         };
 
-        // Add trace/correlation and any structured details (e.g. validation errors)
         problem.Extensions["traceId"] = traceId;
         problem.Extensions["correlationId"] = correlationId;
-        if (Additional is not null)
-        {
-            problem.Extensions["errors"] = Additional;
-        }
+        if (Additional is not null) problem.Extensions["errors"] = Additional;
 
         context.Response.Clear();
         context.Response.StatusCode = Status;
@@ -120,12 +114,8 @@ public sealed class GlobalExceptionHandlingMiddleware
         await context.Response.WriteAsync(json);
     }
 
-    // Attempt to extract structured validation errors if your ValidationException exposes them.
-    // This uses a common shape (Dictionary<string, string[]>) but will tolerate other shapes.
     private static object? ExtractValidationErrors(ValidationException ve)
     {
-        // If your ValidationException has a property like Errors (Dictionary<string,string[]>)
-        // adapt this code to access it directly. The code below uses reflection to be resilient.
         var errorsProp = ve.GetType().GetProperty("Errors");
         if (errorsProp is not null)
         {
