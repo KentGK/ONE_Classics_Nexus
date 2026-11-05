@@ -39,7 +39,6 @@
       },
       "ONE_Classics_Nexus.Application/1.0.0": {
         "type": "project",
-        "framework": ".NETCoreApp,Version=v8.0",
         "dependencies": {
           "ONE_Classics_Nexus.Domain": "1.0.0"
         },
@@ -52,7 +51,6 @@
       },
       "ONE_Classics_Nexus.Domain/1.0.0": {
         "type": "project",
-        "framework": ".NETCoreApp,Version=v8.0",
         "compile": {
           "bin/placeholder/ONE_Classics_Nexus.Domain.dll": {}
         },
@@ -143,23 +141,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\kentk\\.nuget\\packages\\": {},
+    "C:\\Users\\Klinglers\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\kentk\\OneDrive\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.WinForms\\ONE_Classics_Nexus.WinForms.csproj",
+      "projectUniqueName": "C:\\Users\\Klinglers\\OneDrive\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.WinForms\\ONE_Classics_Nexus.WinForms.csproj",
       "projectName": "ONE_Classics_Nexus.WinForms",
-      "projectPath": "C:\\Users\\kentk\\OneDrive\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.WinForms\\ONE_Classics_Nexus.WinForms.csproj",
-      "packagesPath": "C:\\Users\\kentk\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\kentk\\OneDrive\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.WinForms\\obj\\",
+      "projectPath": "C:\\Users\\Klinglers\\OneDrive\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.WinForms\\ONE_Classics_Nexus.WinForms.csproj",
+      "packagesPath": "C:\\Users\\Klinglers\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Klinglers\\OneDrive\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.WinForms\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\kentk\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Klinglers\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -168,15 +166,14 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net8.0-windows7.0": {
           "targetAlias": "net8.0-windows",
           "projectReferences": {
-            "C:\\Users\\kentk\\OneDrive\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj": {
-              "projectPath": "C:\\Users\\kentk\\OneDrive\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj"
+            "C:\\Users\\Klinglers\\OneDrive\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj": {
+              "projectPath": "C:\\Users\\Klinglers\\OneDrive\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj"
             }
           }
         }
@@ -221,7 +218,7 @@
             "privateAssets": "none"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.320/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.315/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
