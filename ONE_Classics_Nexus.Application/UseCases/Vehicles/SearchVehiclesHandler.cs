@@ -3,6 +3,7 @@ using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.DTOs;
 using ONE_Classics_Nexus.Application.Mappings;
 using ONE_Classics_Nexus.Application.Requests;
+using System.Threading;
 
 namespace ONE_Classics_Nexus.Application.UseCases.Vehicles;
 
