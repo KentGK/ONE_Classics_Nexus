@@ -3,6 +3,7 @@ using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.DTOs;
 using ONE_Classics_Nexus.Application.Requests;
 using ONE_Classics_Nexus.Domain.Entities;
+using System.Threading;
 
 namespace ONE_Classics_Nexus.Application.UseCases.Clients;
 
