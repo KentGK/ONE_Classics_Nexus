@@ -5,6 +5,7 @@ using ONE_Classics_Nexus.Application.Mappings;
 using ONE_Classics_Nexus.Application.Requests;
 using ONE_Classics_Nexus.Domain.Entities; // <-- Add this using directive
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace ONE_Classics_Nexus.Application.UseCases.Vehicles;
 
