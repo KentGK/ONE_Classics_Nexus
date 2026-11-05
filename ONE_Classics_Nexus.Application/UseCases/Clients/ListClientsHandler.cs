@@ -4,6 +4,7 @@ using ONE_Classics_Nexus.Application.DTOs;
 using ONE_Classics_Nexus.Application.Requests;
 using ONE_Classics_Nexus.Domain.Entities;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace ONE_Classics_Nexus.Application.UseCases.Clients;
 
