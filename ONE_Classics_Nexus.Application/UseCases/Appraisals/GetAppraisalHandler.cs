@@ -3,6 +3,7 @@ using ONE_Classics_Nexus.Application.DTOs;
 using ONE_Classics_Nexus.Application.Exceptions;
 using ONE_Classics_Nexus.Application.Mappings;
 using System;
+using System.Threading;
 
 namespace ONE_Classics_Nexus.Application.UseCases.Appraisals;
 
