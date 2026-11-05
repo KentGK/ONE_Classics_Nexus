@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "J7rBA42mwVU=",
+  "dgSpecHash": "3tHG2BMVUHE=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Klinglers\\OneDrive\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.WinForms\\ONE_Classics_Nexus.WinForms.csproj",
+  "projectFilePath": "C:\\Users\\kentk\\OneDrive\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.WinForms\\ONE_Classics_Nexus.WinForms.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Klinglers\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.5\\microsoft.extensions.dependencyinjection.10.0.5.nupkg.sha512",
-    "C:\\Users\\Klinglers\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.5\\microsoft.extensions.dependencyinjection.abstractions.10.0.5.nupkg.sha512"
+    "C:\\Users\\kentk\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.5\\microsoft.extensions.dependencyinjection.10.0.5.nupkg.sha512",
+    "C:\\Users\\kentk\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.5\\microsoft.extensions.dependencyinjection.abstractions.10.0.5.nupkg.sha512"
   ],
   "logs": []
 }

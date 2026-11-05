@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ONE_Classics_Nexus.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0f9887e4fc556c06513abb7dd2c4cb5f0f294742")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6f50f97f15c9de378a35c2a4c45780577f341d63")]
 [assembly: System.Reflection.AssemblyProductAttribute("ONE_Classics_Nexus.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ONE_Classics_Nexus.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
