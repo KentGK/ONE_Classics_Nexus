@@ -37,6 +37,16 @@ public sealed class ClientsController : ControllerBase
         [FromQuery] int pageSize = 10,
         CancellationToken cancellationToken = default)
     {
+        if (!string.IsNullOrWhiteSpace(statusCode)
+            && !string.Equals(statusCode.Trim(), ListClientsRequest.AllStatuses, StringComparison.OrdinalIgnoreCase)
+            && !ClientStatusCodes.IsValid(statusCode))
+        {
+            ModelState.AddModelError(
+                nameof(statusCode),
+                $"Status must be one of: {string.Join(", ", ClientStatusCodes.All)}, or {ListClientsRequest.AllStatuses}.");
+            return ValidationProblem(ModelState);
+        }
+
         var request = new ListClientsRequest
         {
             Search = search,
@@ -81,10 +91,11 @@ public sealed class ClientsController : ControllerBase
     /// </summary>
     [HttpGet("{clientId:guid}")]
     public async Task<IActionResult> GetById(
+        [FromServices] IClientApiService service,
         Guid clientId,
         CancellationToken cancellationToken)
     {
-        var client = await _repository.GetByIdAsync(
+        var client = await service.GetByIdAsync(
             clientId,
             cancellationToken);
 
@@ -129,17 +140,14 @@ public sealed class ClientsController : ControllerBase
     /// </summary>
     [HttpPost("{clientId:guid}/contacts")]
     public async Task<IActionResult> CreateContact(
+        [FromServices] IClientApiService service,
         Guid clientId,
-        [FromBody] ClientContact contact,
+        [FromBody] CreateClientContactRequest request,
         CancellationToken cancellationToken)
     {
-        if (contact.ClientId != clientId)
-        {
-            return BadRequest("The route client ID must match the request body client ID.");
-        }
-
-        var result = await _repository.CreateContactAsync(
-            contact,
+        var result = await service.CreateContactAsync(
+            clientId,
+            request,
             cancellationToken);
 
         return CreatedAtAction(
@@ -153,10 +161,11 @@ public sealed class ClientsController : ControllerBase
     /// </summary>
     [HttpGet("{clientId:guid}/contacts")]
     public async Task<IActionResult> GetContacts(
+        [FromServices] IClientApiService service,
         Guid clientId,
         CancellationToken cancellationToken)
     {
-        var contacts = await _repository.GetContactsAsync(
+        var contacts = await service.GetContactsAsync(
             clientId,
             cancellationToken);
 
@@ -168,10 +177,11 @@ public sealed class ClientsController : ControllerBase
     /// </summary>
     [HttpGet("contacts/{clientContactId:guid}")]
     public async Task<IActionResult> GetContactById(
+        [FromServices] IClientApiService service,
         Guid clientContactId,
         CancellationToken cancellationToken)
     {
-        var contact = await _repository.GetContactByIdAsync(
+        var contact = await service.GetContactByIdAsync(
             clientContactId,
             cancellationToken);
 
@@ -183,20 +193,22 @@ public sealed class ClientsController : ControllerBase
     /// </summary>
     [HttpPut("contacts/{clientContactId:guid}")]
     public async Task<IActionResult> UpdateContact(
+        [FromServices] IClientApiService service,
         Guid clientContactId,
-        [FromBody] ClientContact contact,
+        [FromBody] UpdateClientContactRequest request,
         CancellationToken cancellationToken)
     {
-        if (contact.ClientContactId != clientContactId)
-        {
-            return BadRequest(
-                "The route contact ID must match the request body contact ID.");
-        }
-
-        var result = await _repository.UpdateContactAsync(
-            contact,
+        var updated = await service.UpdateContactAsync(
+            clientContactId,
+            request,
             cancellationToken);
 
+        if (!updated)
+        {
+            return NotFound();
+        }
+
+        var result = await service.GetContactByIdAsync(clientContactId, cancellationToken);
         return result is null ? NotFound() : Ok(result);
     }
 

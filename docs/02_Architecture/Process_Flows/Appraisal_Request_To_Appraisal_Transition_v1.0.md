@@ -29,6 +29,8 @@ The governing principle is that conversion **transfers proposed intake facts wit
 | `CreateAppraisalHandler` | Creates the `Appraisal` and its `AppraisalSubjectSnapshot`; allocates the appraisal number. |
 | `IAppraisalRequestAuditWriter` | Records the conversion event, including the created appraisal identifier. |
 
+Appraisal creation persists the appraisal and its draft subject snapshot in one database transaction. If the snapshot insert fails, neither record is committed.
+
 ## 3. Transition Flow
 
 ```mermaid

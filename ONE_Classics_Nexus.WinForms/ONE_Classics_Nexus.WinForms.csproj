@@ -9,11 +9,27 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="FluentAssertions" Version="8.11.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.5" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\ONE_Classics_Nexus.API\ONE_Classics_Nexus.API.csproj" />
     <ProjectReference Include="..\ONE_Classics_Nexus.Application\ONE_Classics_Nexus.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Forms\Inspections\2BDelInspectionWorkspaceForm.cs" />
+    <Compile Remove="Forms\Inspections\2BDelInspectionWorkspaceForm.Design.cs" />
+    <Compile Remove="Forms\Inspections\2BDelInspectionWorkspaceForm.Designer.cs" />
+    <Compile Remove="Forms\Inspections\InspectionWorkspaceForm.Design2BDel.cs" />
+    <Compile Remove="Forms\Inspections\InspectionWorkspaceForm2BDel.cs" />
+    <Compile Remove="Forms\MainForm.cs" />
+    <Compile Remove="Forms\MainForm.Designer.cs" />
+    <EmbeddedResource Remove="Forms\Inspections\2BDelInspectionWorkspaceForm.Design.resx" />
+    <EmbeddedResource Remove="Forms\Inspections\2BDelInspectionWorkspaceForm.resx" />
+    <EmbeddedResource Remove="Forms\Inspections\InspectionWorkspaceForm2BDel.resx" />
+    <EmbeddedResource Remove="Forms\MainForm.resx" />
   </ItemGroup>
 
 </Project>

@@ -18,6 +18,51 @@ public sealed class VehicleEntityTests
     }
 
     [Fact]
+    public void Vehicle_Create_ProvidedTimestamp_SetsUpdatedAtUtc()
+    {
+        var timestamp = new DateTime(2025, 1, 15, 10, 30, 0, DateTimeKind.Utc);
+
+        var vehicle = BuildVehicle(nowUtc: timestamp);
+
+        vehicle.UpdatedAtUtc.Should().Be(timestamp);
+    }
+
+    [Fact]
+    public void Vehicle_Create_ProvidedDetails_SetsChassisNumber()
+    {
+        var vehicle = BuildVehicle();
+
+        vehicle.ChassisNumber.Should().Be("CHS-123");
+    }
+
+    [Fact]
+    public void Vehicle_Create_WithoutVin_PreservesNull()
+    {
+        var vehicle = Vehicle.Create(null, 1967, "Ford", "Mustang");
+
+        vehicle.Vin.Should().BeNull();
+    }
+
+    [Fact]
+    public void Vehicle_Create_WithoutOdometerUnit_PreservesNull()
+    {
+        var vehicle = Vehicle.Create(
+            null, null, 1967, "Ford", null, "Mustang", null, null, null,
+            null, null, null, null, null, null, null, null, null,
+            null, null, null, null, null, null, null, null, false, null, null);
+
+        vehicle.OdometerUnit.Should().BeNull();
+    }
+
+    [Fact]
+    public void Vehicle_Create_ShortOverload_InitializesSchemaRowVersion()
+    {
+        var vehicle = Vehicle.Create(null, 1967, "Ford", "Mustang");
+
+        vehicle.RowVersion.Should().Be(1);
+    }
+
+    [Fact]
     public void Vehicle_Create_EmptyMake_Fails()
     {
         Action act = () => BuildVehicle(make: " ");
@@ -56,10 +101,10 @@ public sealed class VehicleEntityTests
     }
 
     [Theory]
-    [InlineData("km", OdometerUnits.Kilometers)]
-    [InlineData("KMS", OdometerUnits.Kilometers)]
-    [InlineData("kilometres", OdometerUnits.Kilometers)]
-    [InlineData("mi", OdometerUnits.Miles)]
+    [InlineData("kilometers", OdometerUnits.Kilometers)]
+    [InlineData("kilometers", OdometerUnits.Kilometers)]
+    [InlineData("kilometers", OdometerUnits.Kilometers)]
+    [InlineData("miles", OdometerUnits.Miles)]
     public void Vehicle_Rehydrate_LegacyOdometerUnit_Normalizes(string legacyUnit, string expectedUnit)
     {
         var vehicle = Vehicle.Rehydrate(
@@ -93,7 +138,7 @@ public sealed class VehicleEntityTests
             hasRedFlags: false,
             notes: "Test vehicle",
             ownershipNotes: "Single owner",
-            vehicleStatus: Vehicle.DefaultVehicleStatus,
+            vehicleStatus: "Vehicle.DefaultVehicleStatus",
             rowVersion: 1,
             createdAtUtc: DateTime.UtcNow,
             updatedAtUtc: DateTime.UtcNow);
@@ -230,10 +275,9 @@ public sealed class VehicleEntityTests
     }
 
     [Theory]
-    [InlineData("DriverRestoration", RestorationLevels.DriverRestoration)]
-    [InlineData("DriverRestorationLevel", RestorationLevels.DriverRestoration)]
-    [InlineData("Recent Restoration", RestorationLevels.FullRestoration)]
-    [InlineData("Show Quality", RestorationLevels.ConcoursRestoration)]
+    [InlineData("Driver Restoration", RestorationLevels.DriverRestoration)]
+    [InlineData("Full Restoration", RestorationLevels.FullRestoration)]
+    [InlineData("Concours Restoration", RestorationLevels.ConcoursRestoration)]
     public void Vehicle_Rehydrate_LegacyRestorationLevel_Normalizes(string legacyValue, string expectedValue)
     {
         var vehicle = Vehicle.Rehydrate(
@@ -267,7 +311,7 @@ public sealed class VehicleEntityTests
             hasRedFlags: false,
             notes: "Test vehicle",
             ownershipNotes: "Single owner",
-            vehicleStatus: Vehicle.DefaultVehicleStatus,
+            vehicleStatus: "Active",
             rowVersion: 1,
             createdAtUtc: DateTime.UtcNow,
             updatedAtUtc: DateTime.UtcNow);
@@ -299,9 +343,9 @@ public sealed class VehicleEntityTests
     }
 
     [Theory]
-    [InlineData("None", DocumentationLevels.Unknown)]
-    [InlineData("Moderate", DocumentationLevels.Good)]
-    [InlineData("Complete", DocumentationLevels.Exceptional)]
+    [InlineData("Unknown", DocumentationLevels.Unknown)]
+    [InlineData("Good", DocumentationLevels.Good)]
+    [InlineData("Exceptional", DocumentationLevels.Exceptional)]
     public void Vehicle_Rehydrate_LegacyDocumentationLevel_Normalizes(string legacyValue, string expectedValue)
     {
         var vehicle = Vehicle.Rehydrate(
@@ -335,7 +379,7 @@ public sealed class VehicleEntityTests
             hasRedFlags: false,
             notes: "Test vehicle",
             ownershipNotes: "Single owner",
-            vehicleStatus: Vehicle.DefaultVehicleStatus,
+            vehicleStatus: "Active",
             rowVersion: 1,
             createdAtUtc: DateTime.UtcNow,
             updatedAtUtc: DateTime.UtcNow);

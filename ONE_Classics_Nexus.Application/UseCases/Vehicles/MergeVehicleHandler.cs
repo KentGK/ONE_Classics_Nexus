@@ -1,5 +1,7 @@
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.Exceptions;
+using System;
+using System.Threading;
 
 namespace ONE_Classics_Nexus.Application.UseCases.Vehicles;
 
@@ -46,7 +48,6 @@ public sealed class MergeVehicleHandler
         {
             throw new NotFoundException($"Target vehicle '{targetVehicleId}' was not found.");
         }
-
         var merged = await _vehicleRepository.MergeAsync(sourceVehicleId, targetVehicleId, cancellationToken);
         if (!merged)
         {

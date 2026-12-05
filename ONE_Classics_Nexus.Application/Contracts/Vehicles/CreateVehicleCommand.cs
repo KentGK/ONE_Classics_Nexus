@@ -1,4 +1,4 @@
-﻿namespace ONE_Classics_Nexus.Application.Contracts.Vehicles
+namespace ONE_Classics_Nexus.Application.Contracts.Vehicles
 {
     public sealed class CreateVehicleCommand
     {
@@ -18,7 +18,7 @@
         public string? Engine { get; init; }
         public string? Transmission { get; init; }
         public int? Mileage { get; init; }
-        public string OdometerUnit { get; init; } = "miles";
+        public string? OdometerUnit { get; init; } = "miles";
         public string? OdometerStatus { get; init; }
         public string? ExteriorColor { get; init; }
         public string? InteriorColor { get; init; }

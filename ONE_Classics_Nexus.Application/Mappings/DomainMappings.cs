@@ -18,7 +18,31 @@ public static class DomainMappings
         vehicle.Transmission,
         vehicle.Drivetrain,
         vehicle.TitleStatus,
-        vehicle.CreatedAtUtc);
+        vehicle.CreatedAtUtc)
+    {
+        VehicleTypeId = vehicle.VehicleTypeId,
+        ChassisNumber = vehicle.ChassisNumber,
+        BodyNumber = vehicle.BodyNumber,
+        EngineNumber = vehicle.EngineNumber,
+        Marque = vehicle.Marque,
+        SeriesName = vehicle.SeriesName,
+        Mileage = vehicle.Mileage,
+        OdometerUnit = vehicle.OdometerUnit,
+        OdometerStatus = vehicle.OdometerStatus,
+        ExteriorColor = vehicle.ExteriorColor,
+        InteriorColor = vehicle.InteriorColor,
+        AuthenticityProfile = vehicle.AuthenticityProfile,
+        OriginalityProfile = vehicle.OriginalityProfile,
+        RestorationLevel = vehicle.RestorationLevel,
+        DocumentationLevel = vehicle.DocumentationLevel,
+        OverallConditionScore = vehicle.OverallConditionScore,
+        HasRedFlags = vehicle.HasRedFlags,
+        Notes = vehicle.Notes,
+        OwnershipNotes = vehicle.OwnershipNotes,
+        VehicleStatus = vehicle.VehicleStatus,
+        RowVersion = vehicle.RowVersion,
+        UpdatedAtUtc = vehicle.UpdatedAtUtc
+    };
 
     public static AppraisalDto ToDto(this Appraisal appraisal) => new(
         appraisal.AppraisalId,
@@ -26,7 +50,10 @@ public static class DomainMappings
         appraisal.Status,
         appraisal.CreatedAtUtc,
         appraisal.UpdatedAtUtc,
-        appraisal.RowVersion);
+        appraisal.RowVersion)
+    {
+        AppraisalNumber = appraisal.AppraisalNumber
+    };
 
     public static ConditionScoreDto ToDto(this ConditionScore score) => new(
         score.ConditionScoreId,

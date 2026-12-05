@@ -1,11 +1,12 @@
 ﻿using Dapper;
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
-using ONE_Classics_Nexus.Domain.Entities;
 using ONE_Classics_Nexus.Infrastructure.Database;
+using InspectionEntity = ONE_Classics_Nexus.Domain.Entities.Inspection;
+using ConditionScoreEntity = ONE_Classics_Nexus.Domain.Entities.ConditionScore;
 
 namespace ONE_Classics_Nexus.Infrastructure.Repositories;
 
-public sealed class InspectionRepository : IInspectionRepository
+public sealed class InspectionRepository
 {
     private readonly MySqlConnectionFactory _factory;
 
@@ -14,7 +15,7 @@ public sealed class InspectionRepository : IInspectionRepository
         _factory = factory;
     }
 
-    public async Task<Inspection> CreateAsync(Inspection inspection, CancellationToken ct)
+    public async Task<InspectionEntity> CreateAsync(InspectionEntity inspection, CancellationToken ct)
     {
         const string insertInspectionSql = """
             INSERT INTO inspections
@@ -100,7 +101,7 @@ public sealed class InspectionRepository : IInspectionRepository
         return inspection;
     }
 
-    public async Task<Inspection?> GetByIdAsync(Guid inspectionId, CancellationToken ct)
+    public async Task<InspectionEntity?> GetByIdAsync(Guid inspectionId, CancellationToken ct)
     {
         const string inspectionSql = """
             SELECT
@@ -131,7 +132,7 @@ public sealed class InspectionRepository : IInspectionRepository
         await using var conn = _factory.Create();
         await conn.OpenAsync(ct);
 
-        var inspection = await conn.QuerySingleOrDefaultAsync<Inspection>(new CommandDefinition(
+        var inspection = await conn.QuerySingleOrDefaultAsync<InspectionEntity>(new CommandDefinition(
             inspectionSql,
             new { InspectionId = inspectionId.ToString() },
             cancellationToken: ct));
@@ -139,7 +140,7 @@ public sealed class InspectionRepository : IInspectionRepository
         if (inspection is null)
             return null;
 
-        var scores = await conn.QueryAsync<ConditionScore>(new CommandDefinition(
+        var scores = await conn.QueryAsync<ConditionScoreEntity>(new CommandDefinition(
             scoresSql,
             new { InspectionId = inspectionId.ToString() },
             cancellationToken: ct));
@@ -148,7 +149,34 @@ public sealed class InspectionRepository : IInspectionRepository
         return inspection;
     }
 
-    public async Task SaveScoresAsync(Guid inspectionId, IReadOnlyList<ConditionScore> scores, CancellationToken ct)
+    public async Task<IReadOnlyList<InspectionEntity>> GetByAppraisalIdAsync(
+        Guid appraisalId,
+        CancellationToken cancellationToken)
+    {
+        const string sql = """
+            SELECT
+                inspection_id AS InspectionId,
+                appraisal_id AS AppraisalId,
+                inspection_type AS InspectionType,
+                created_at_utc AS CreatedAtUtc,
+                updated_at_utc AS UpdatedAtUtc
+            FROM inspections
+            WHERE appraisal_id = @AppraisalId
+            ORDER BY created_at_utc DESC;
+            """;
+
+        await using var connection = _factory.Create();
+        await connection.OpenAsync(cancellationToken);
+
+        var inspections = await connection.QueryAsync<InspectionEntity>(new CommandDefinition(
+            sql,
+            new { AppraisalId = appraisalId.ToString() },
+            cancellationToken: cancellationToken));
+
+        return inspections.ToArray();
+    }
+
+    public async Task SaveScoresAsync(Guid inspectionId, IReadOnlyList<ConditionScoreEntity> scores, CancellationToken ct)
     {
         const string deleteScoresSql = """
             DELETE FROM condition_scores

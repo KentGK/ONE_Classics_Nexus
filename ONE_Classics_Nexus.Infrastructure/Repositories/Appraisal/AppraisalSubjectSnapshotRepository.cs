@@ -1,4 +1,5 @@
 using Dapper;
+using MySqlConnector;
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Domain.Entities;
 using ONE_Classics_Nexus.Infrastructure.Database;
@@ -20,9 +21,9 @@ public sealed class AppraisalSubjectSnapshotRepository : IAppraisalSubjectSnapsh
     {
         const string sql = """
             SELECT
-                appraisal_subject_snapshot_id AS AppraisalSubjectSnapshotId,
-                appraisal_id AS AppraisalId,
-                vehicle_id AS VehicleId,
+                CAST(appraisal_subject_snapshot_id AS CHAR) AS AppraisalSubjectSnapshotId,
+                CAST(appraisal_id AS CHAR) AS AppraisalId,
+                CAST(vehicle_id AS CHAR) AS VehicleId,
                 vin AS Vin,
                 chassis_number AS ChassisNumber,
                 body_number AS BodyNumber,
@@ -48,7 +49,7 @@ public sealed class AppraisalSubjectSnapshotRepository : IAppraisalSubjectSnapsh
                 documentation_level AS DocumentationLevel,
                 ownership_notes AS OwnershipNotes,
                 snapshot_status AS SnapshotStatus,
-                approved_by_user_id AS ApprovedByUserId,
+                CAST(approved_by_user_id AS CHAR) AS ApprovedByUserId,
                 approved_at_utc AS ApprovedAtUtc,
                 row_version AS RowVersion,
                 created_at_utc AS CreatedAtUtc,
@@ -72,6 +73,18 @@ public sealed class AppraisalSubjectSnapshotRepository : IAppraisalSubjectSnapsh
 
     public async Task<AppraisalSubjectSnapshot> InsertAsync(
         AppraisalSubjectSnapshot snapshot,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        await using var conn = _factory.Create();
+        await conn.OpenAsync(cancellationToken);
+        return await InsertAsync(snapshot, conn, null, cancellationToken);
+    }
+
+    internal static async Task<AppraisalSubjectSnapshot> InsertAsync(
+        AppraisalSubjectSnapshot snapshot,
+        MySqlConnection conn,
+        MySqlTransaction? transaction,
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
@@ -151,12 +164,10 @@ public sealed class AppraisalSubjectSnapshotRepository : IAppraisalSubjectSnapsh
             );
             """;
 
-        await using var conn = _factory.Create();
-        await conn.OpenAsync(cancellationToken);
-
         await conn.ExecuteAsync(new CommandDefinition(
             sql,
             ToParameters(snapshot),
+            transaction: transaction,
             cancellationToken: cancellationToken));
 
         return snapshot;

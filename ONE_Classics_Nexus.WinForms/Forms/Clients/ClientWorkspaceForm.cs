@@ -83,7 +83,7 @@ public partial class ClientWorkspaceForm : Form
     /// <summary>Identifier of the client currently shown in the detail pane.</summary>
     public Guid? SelectedClientId => _current?.ClientId;
 
-    public string ApiAllStatuses { get; private set; }
+    public string ApiAllStatuses { get; private set; } = "All";
 
     /// <summary>Replaces the workspace client collection and reselects the first page.</summary>
     public void LoadClients(IEnumerable<ClientListItem> clients)
@@ -229,7 +229,7 @@ public partial class ClientWorkspaceForm : Form
         cmbClientTypeFilter.SelectedIndex = 0;
         cmbClientTypeFilter.SelectedIndexChanged += Filter_Changed;
 
-        cmbStatusFilter.Items.AddRange(new object[] { AllStatuses, "Active", "Inactive", "Archived" });
+        cmbStatusFilter.Items.AddRange(new object[] { AllStatuses, "Active", "Inactive", "Merged" });
         // The Client List opens on Active records only.
         cmbStatusFilter.SelectedItem = "Active";
         cmbStatusFilter.SelectedIndexChanged += Filter_Changed;

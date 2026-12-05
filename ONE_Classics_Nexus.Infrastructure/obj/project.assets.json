@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net8.0": {
       "Dapper/2.1.72": {
@@ -12,6 +12,19 @@
         "runtime": {
           "lib/net8.0/Dapper.dll": {
             "related": ".xml"
+          }
+        }
+      },
+      "FluentAssertions/8.11.0": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0/FluentAssertions.dll": {
+            "related": ".pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/net6.0/FluentAssertions.dll": {
+            "related": ".pdb;.xml"
           }
         }
       },
@@ -104,7 +117,10 @@
       },
       "ONE_Classics_Nexus.Application/1.0.0": {
         "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
         "dependencies": {
+          "FluentAssertions": "8.11.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "9.0.8",
           "ONE_Classics_Nexus.Domain": "1.0.0"
         },
         "compile": {
@@ -116,6 +132,10 @@
       },
       "ONE_Classics_Nexus.Domain/1.0.0": {
         "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "FluentAssertions": "8.11.0"
+        },
         "compile": {
           "bin/placeholder/ONE_Classics_Nexus.Domain.dll": {}
         },
@@ -145,6 +165,31 @@
         "lib/netstandard2.0/Dapper.dll",
         "lib/netstandard2.0/Dapper.xml",
         "readme.md"
+      ]
+    },
+    "FluentAssertions/8.11.0": {
+      "sha512": "dZqOxys9uY/0vO5BAwFtDECkFNSr9vWGwHa1fwZyuM1xAMbI4wiPTUBR2nH5e6R2/bQkXegxFY1B/oU1yqNNOw==",
+      "type": "package",
+      "path": "fluentassertions/8.11.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "FluentAssertions.png",
+        "LICENSE",
+        "fluentassertions.8.11.0.nupkg.sha512",
+        "fluentassertions.nuspec",
+        "lib/net47/FluentAssertions.dll",
+        "lib/net47/FluentAssertions.pdb",
+        "lib/net47/FluentAssertions.xml",
+        "lib/net6.0/FluentAssertions.dll",
+        "lib/net6.0/FluentAssertions.pdb",
+        "lib/net6.0/FluentAssertions.xml",
+        "lib/netstandard2.0/FluentAssertions.dll",
+        "lib/netstandard2.0/FluentAssertions.pdb",
+        "lib/netstandard2.0/FluentAssertions.xml",
+        "lib/netstandard2.1/FluentAssertions.dll",
+        "lib/netstandard2.1/FluentAssertions.pdb",
+        "lib/netstandard2.1/FluentAssertions.xml"
       ]
     },
     "Microsoft.Extensions.Configuration.Abstractions/9.0.8": {
@@ -351,6 +396,7 @@
   "projectFileDependencyGroups": {
     "net8.0": [
       "Dapper >= 2.1.72",
+      "FluentAssertions >= 8.11.0",
       "Microsoft.Extensions.Configuration.Abstractions >= 9.0.8",
       "Microsoft.Extensions.DependencyInjection.Abstractions >= 9.0.8",
       "MySqlConnector >= 2.6.2",
@@ -365,11 +411,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj",
+      "projectUniqueName": "R:\\Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj",
       "projectName": "ONE_Classics_Nexus.Infrastructure",
-      "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj",
+      "projectPath": "R:\\Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj",
       "packagesPath": "C:\\Users\\kentk\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Infrastructure\\obj\\",
+      "outputPath": "R:\\Nexus_App\\ONE_Classics_Nexus.Infrastructure\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -389,13 +435,14 @@
       },
       "frameworks": {
         "net8.0": {
+          "framework": "net8.0",
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj": {
-              "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj"
+            "R:\\Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj": {
+              "projectPath": "R:\\Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj"
             },
-            "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj": {
-              "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj"
+            "R:\\Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj": {
+              "projectPath": "R:\\Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj"
             }
           }
         }
@@ -410,15 +457,20 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.300"
+      "SdkAnalysisLevel": "11.0.100"
     },
     "frameworks": {
       "net8.0": {
+        "framework": "net8.0",
         "targetAlias": "net8.0",
         "dependencies": {
           "Dapper": {
             "target": "Package",
             "version": "[2.1.72, )"
+          },
+          "FluentAssertions": {
+            "target": "Package",
+            "version": "[8.11.0, )"
           },
           "Microsoft.Extensions.Configuration.Abstractions": {
             "target": "Package",
@@ -449,7 +501,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.321/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

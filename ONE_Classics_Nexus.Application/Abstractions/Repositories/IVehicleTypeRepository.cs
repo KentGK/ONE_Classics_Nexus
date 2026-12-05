@@ -1,4 +1,5 @@
 namespace ONE_Classics_Nexus.Application.Abstractions.Repositories;
+using System.Threading;
 
 public interface IVehicleTypeRepository
 {

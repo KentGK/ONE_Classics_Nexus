@@ -1,5 +1,7 @@
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.Exceptions;
+using System;
+using System.Threading;
 
 namespace ONE_Classics_Nexus.Application.UseCases.Vehicles;
 
@@ -22,10 +24,16 @@ public sealed class ArchiveVehicleHandler
             throw new ArgumentException("Vehicle ID is required.", nameof(vehicleId));
         }
 
-        var archived = await _vehicleRepository.ArchiveAsync(vehicleId, cancellationToken);
-        if (!archived)
+        var vehicle = await _vehicleRepository.GetByIdAsync(vehicleId, cancellationToken);
+        if (vehicle is null)
         {
             throw new NotFoundException($"Vehicle '{vehicleId}' was not found.");
+        }
+
+        var archived = await _vehicleRepository.ArchiveAsync(vehicleId, vehicle.RowVersion, cancellationToken);
+        if (!archived)
+        {
+            throw new ConflictException($"Vehicle '{vehicleId}' was modified by another request.");
         }
     }
 }

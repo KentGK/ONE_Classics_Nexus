@@ -1652,6 +1652,8 @@ POST   /api/vehicles/{vehicleId}/archive
 POST   /api/vehicles/{vehicleId}/merge
 ```
 
+The vehicle inspections endpoint returns an `items` list containing inspections from all appraisals for the vehicle. An existing vehicle with no inspections returns an empty list; an unknown vehicle returns 404.
+
 ---
 
 # 45. HTTP RESPONSE SEMANTICS

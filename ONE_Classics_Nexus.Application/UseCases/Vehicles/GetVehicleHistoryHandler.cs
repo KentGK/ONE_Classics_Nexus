@@ -1,6 +1,10 @@
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.DTOs;
 using ONE_Classics_Nexus.Application.Exceptions;
+using System;
+using System.Threading;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace ONE_Classics_Nexus.Application.UseCases.Vehicles;
 
@@ -102,7 +106,7 @@ public sealed class GetVehicleHistoryHandler
                     events.Add(new VehicleHistoryEventDto(
                         EventType: "InspectionCreated",
                         OccurredAtUtc: inspection.CreatedAtUtc,
-                        Description: $"Inspection created with status '{inspection.Status}'.",
+                        Description: $"Inspection created with type '{inspection.InspectionType}'.",
                         AppraisalId: appraisal.AppraisalId,
                         InspectionId: inspection.InspectionId));
 
@@ -111,7 +115,7 @@ public sealed class GetVehicleHistoryHandler
                         events.Add(new VehicleHistoryEventDto(
                             EventType: "InspectionUpdated",
                             OccurredAtUtc: inspection.UpdatedAtUtc,
-                            Description: $"Inspection updated with status '{inspection.Status}'.",
+                            Description: $"Inspection updated with type '{inspection.InspectionType}'.",
                             AppraisalId: appraisal.AppraisalId,
                             InspectionId: inspection.InspectionId));
                     }

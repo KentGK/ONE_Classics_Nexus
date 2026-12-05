@@ -7,6 +7,6 @@ namespace ONE_Classics_Nexus.Application.DTOs;
 public sealed record ClientListItemDto(
     Guid ClientId,
     string DisplayName,
-    string? Email,
+    string Email,
     string ClientTypeCode,
     string StatusCode);

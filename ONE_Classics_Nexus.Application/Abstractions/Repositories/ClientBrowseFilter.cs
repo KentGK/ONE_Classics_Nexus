@@ -35,7 +35,7 @@ public sealed record ClientBrowseFilter
     public string? ClientTypeCode { get; init; }
 
     /// <summary>
-    /// Exact Status_Code match. Defaults to Active so the Client List opens on
+    /// Exact status match. Defaults to Active so the Client List opens on
     /// active records only; set to null explicitly to return all statuses.
     /// </summary>
     public string? StatusCode { get; init; } = ClientStatusCodes.Active;

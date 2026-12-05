@@ -439,18 +439,17 @@ public sealed class AppraisalRequestPartyIdentificationController : IDisposable
         return new ClientContactSnapshot(
             contact.ClientContactId,
             name,
-            contact.JobTitle,
-            contact.ContactType,
+            contact.Title,
+            null,
             contact.Email,
             contact.Phone,
             null,
-            (ulong)Math.Max(0, contact.RowVersion));
+            contact.RowVersion);
     }
 
     private static string BuildContactName(ClientContact contact)
     {
-        var fullName = $"{contact.FirstName} {contact.LastName}".Trim();
-        return string.IsNullOrWhiteSpace(fullName) ? contact.Email ?? contact.Phone ?? contact.ClientContactId.ToString() : fullName;
+        return string.IsNullOrWhiteSpace(contact.DisplayName) ? $"{contact.FirstName} {contact.LastName}".Trim() : contact.DisplayName;
     }
 
     private void ShowInfo(string message)

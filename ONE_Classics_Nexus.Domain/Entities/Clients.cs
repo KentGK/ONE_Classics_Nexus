@@ -1,9 +1,10 @@
 using System;
+using System.Collections.Generic;
 namespace ONE_Classics_Nexus.Domain.Entities;
 
 /// <summary>
-/// Client master record, aligned to locked schema v2.0
-/// (docs/04_Data/SQL/Clients/Clients_v2.0.sql).
+/// Client master record, aligned to schema v2.1
+/// (docs/04_Data/SQL/Clients/Clients_v2.1.sql).
 /// </summary>
 public sealed class Clients
 {
@@ -39,7 +40,7 @@ public sealed class Clients
 
     public string? Notes { get; set; }
 
-    public long RowVersion { get; set; }
+    public ulong RowVersion { get; set; }
 
     public DateTime CreatedAtUtc { get; set; }
 
@@ -90,7 +91,7 @@ public sealed class Clients
             throw new ArgumentException("ClientTypeCode is required.", nameof(clientTypeCode));
         }
 
-        // email and phone are NOT NULL in schema v2.0.
+        // email and phone are NOT NULL in schema v2.1.
         if (string.IsNullOrWhiteSpace(email))
         {
             throw new ArgumentException("Email is required.", nameof(email));
@@ -105,6 +106,8 @@ public sealed class Clients
         {
             throw new ArgumentException("StatusCode is required.", nameof(statusCode));
         }
+
+        string normalizedStatusCode = ClientStatusCodes.Normalize(statusCode);
 
         var resolvedDisplayName = ResolveDisplayName(
             displayName,
@@ -134,7 +137,7 @@ public sealed class Clients
             Phone = phone.Trim(),
             OrganizationName = Normalize(organizationName),
             OrganizationType = Normalize(organizationType),
-            StatusCode = statusCode.Trim(),
+            StatusCode = normalizedStatusCode,
             AddressLine1 = Normalize(addressLine1),
             AddressLine2 = Normalize(addressLine2),
             City = Normalize(city),
@@ -194,13 +197,28 @@ public static class ClientStatusCodes
 {
     public const string Active = "Active";
     public const string Inactive = "Inactive";
-    public const string Archived = "Archived";
+    public const string Merged = "Merged";
 
-    public static readonly IReadOnlyList<string> All = [Active, Inactive, Archived];
+    public static readonly IReadOnlyList<string> All = [Active, Inactive, Merged];
 
     public static bool IsValid(string? value) =>
         value is not null
         && All.Any(code => string.Equals(code, value.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    public static string Normalize(string value)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(value);
+
+        foreach (string statusCode in All)
+        {
+            if (string.Equals(statusCode, value.Trim(), StringComparison.OrdinalIgnoreCase))
+                return statusCode;
+        }
+
+        throw new ArgumentException(
+            $"StatusCode must be one of: {string.Join(", ", All)}.",
+            nameof(value));
+    }
 }
 
 /// <summary>

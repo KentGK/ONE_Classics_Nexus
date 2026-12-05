@@ -210,6 +210,9 @@ public sealed class ClientPickerDialog : Form
 
     private static string BuildContactName(ClientContact contact)
     {
+        if (!string.IsNullOrWhiteSpace(contact.DisplayName))
+            return contact.DisplayName;
+
         var fullName = $"{contact.FirstName} {contact.LastName}".Trim();
         if (!string.IsNullOrWhiteSpace(fullName))
             return fullName;

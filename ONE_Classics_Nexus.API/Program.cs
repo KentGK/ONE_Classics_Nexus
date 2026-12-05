@@ -1,5 +1,10 @@
 ﻿// Import custom middleware for centralized error handling
-using ONE_Classics_Nexus.API.Middleware;
+using ONE_Classics_Nexus.API.Middleware.GlobalExceptionHandling;
+using ONE_Classics_Nexus.API.ApplicationPorts;
+using ONE_Classics_Nexus.API.AppraisalRequests;
+using ONE_Classics_Nexus.API.DependencyInjection;
+using ONE_Classics_Nexus.API.Services;
+using ONE_Classics_Nexus.API.Validation.Vehicles;
 
 // Import Infrastructure DI extension (registers DB, repositories, handlers)
 using ONE_Classics_Nexus.Infrastructure.DependencyInjection;
@@ -26,6 +31,11 @@ builder.Services.AddSwaggerGen();
 // - Repositories (Vehicle, Appraisal, Inspection)
 // - Application Handlers (CreateVehicle, etc.)
 builder.Services.AddNexusInfrastructure();
+builder.Services.AddAppraisalRequestsApi();
+builder.Services.AddInspectionApiServices();
+builder.Services.AddScoped<IClientApiService, ClientApiService>();
+builder.Services.AddScoped<CreateVehicleRequestValidator>();
+builder.Services.AddScoped<UpdateVehicleRequestValidator>();
 
 
 // ---------------------------------------------------------
@@ -46,13 +56,8 @@ app.UseSwagger();
 // Enable Swagger UI (interactive testing interface at /swagger)
 app.UseSwaggerUI();
 
-// Custom middleware to convert exceptions into ProblemDetails responses
-// Handles:
-//   - ValidationException → 400
-//   - NotFoundException → 404
-//   - ConflictException → 409
-//   - All others → 500
-app.UseMiddleware<ProblemDetailsMiddleware>();
+// Custom middleware returns ProblemDetails and includes exception details in Development.
+app.UseGlobalExceptionHandling();
 
 
 // ---------------------------------------------------------
@@ -69,3 +74,5 @@ app.MapControllers();
 
 // Starts the web server (Kestrel) and begins listening for HTTP requests
 app.Run();
+
+public partial class Program { }

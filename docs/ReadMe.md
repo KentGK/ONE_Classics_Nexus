@@ -194,6 +194,7 @@ This directory contains all documentation for the **ONE Classics Nexus** platfor
 
 # 09 Deployment & Operations
 
+- [Volume Allocation Plan](09_Deployment_Operations/Volume_Allocation_Plan.md)
 - [Environments](09_Deployment_Operations/Environments.md)
 - [Deployment Guide](09_Deployment_Operations/Deployment_Guide.md)
 - [Logging & Monitoring](09_Deployment_Operations/Logging_Monitoring.md)

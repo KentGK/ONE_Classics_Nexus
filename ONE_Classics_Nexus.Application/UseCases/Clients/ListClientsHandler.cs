@@ -3,6 +3,8 @@ using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.DTOs;
 using ONE_Classics_Nexus.Application.Requests;
 using ONE_Classics_Nexus.Domain.Entities;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace ONE_Classics_Nexus.Application.UseCases.Clients;
 
@@ -75,7 +77,7 @@ public sealed class ListClientsHandler
             ListClientsRequest.AllStatuses,
             StringComparison.OrdinalIgnoreCase)
             ? null
-            : statusCode.Trim();
+            : ClientStatusCodes.Normalize(statusCode);
     }
 
     private static string? NormalizeFilterValue(string? value) =>

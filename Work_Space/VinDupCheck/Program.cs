@@ -1,6 +1,6 @@
 using MySqlConnector;
 
-const string cs = "Server=localhost;Port=3309;Database=one_classics_nexus_test;User=root;Password=KentK1015;AllowUserVariables=true;";
+const string cs = "Server=localhost;Port=3306;Database=one_classics_nexus_test;User=root;Password=KentK1015;AllowUserVariables=true;";
 
 await using var conn = new MySqlConnection(cs);
 await conn.OpenAsync();

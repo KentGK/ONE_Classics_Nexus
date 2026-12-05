@@ -16,7 +16,7 @@ public sealed class VehicleHandlersTests
         var vehicleTypeId = Guid.NewGuid();
         var repository = new InMemoryVehicleRepository();
         var vehicleTypeRepository = new StubVehicleTypeRepository(vehicleTypeId, exists: true);
-        var handler = new CreateVehicleHandler(repository, vehicleTypeRepository);
+        var handler = new CreateVehicleHandler(repository);
 
         var request = new CreateVehicleRequest
         {
@@ -238,20 +238,65 @@ public sealed class VehicleHandlersTests
 
         public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> SearchAsync(SearchVehiclesRequest request, CancellationToken cancellationToken = default)
         {
-            throw new NotImplementedException();
+            IEnumerable<Vehicle> query = _vehicles;
+            if (!string.IsNullOrWhiteSpace(request.Search))
+            {
+                query = query.Where(vehicle =>
+                    vehicle.Make.Contains(request.Search, StringComparison.OrdinalIgnoreCase)
+                    || vehicle.Model.Contains(request.Search, StringComparison.OrdinalIgnoreCase)
+                    || vehicle.Vin?.Contains(request.Search, StringComparison.OrdinalIgnoreCase) == true);
+            }
+
+            if (!string.IsNullOrWhiteSpace(request.Make))
+            {
+                query = query.Where(vehicle => vehicle.Make.Contains(request.Make, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (request.YearFrom.HasValue)
+            {
+                query = query.Where(vehicle => vehicle.Year >= request.YearFrom.Value);
+            }
+
+            if (request.YearTo.HasValue)
+            {
+                query = query.Where(vehicle => vehicle.Year <= request.YearTo.Value);
+            }
+
+            var filtered = query.ToList();
+            var items = filtered
+                .Skip((Math.Max(request.Page, 1) - 1) * Math.Max(request.PageSize, 1))
+                .Take(Math.Max(request.PageSize, 1))
+                .ToList();
+
+            return Task.FromResult(((IReadOnlyList<Vehicle>)items, filtered.Count));
         }
 
-        public Task<bool> ArchiveAsync(Guid vehicleId, CancellationToken cancellationToken = default)
+        public Task<bool> ArchiveAsync(Guid vehicleId, long expectedRowVersion, CancellationToken cancellationToken = default)
         {
-            throw new NotImplementedException();
+            var vehicle = _vehicles.FirstOrDefault(v => v.VehicleId == vehicleId);
+            if (vehicle is null || vehicle.RowVersion != expectedRowVersion)
+            {
+                return Task.FromResult(false);
+            }
+
+            vehicle.ChangeStatus("Archived");
+            return Task.FromResult(true);
         }
 
         public Task<bool> MergeAsync(Guid sourceVehicleId, Guid targetVehicleId, CancellationToken cancellationToken = default)
         {
-            throw new NotImplementedException();
+            var source = _vehicles.FirstOrDefault(v => v.VehicleId == sourceVehicleId);
+            var targetExists = _vehicles.Any(v => v.VehicleId == targetVehicleId);
+            if (source is null || !targetExists)
+            {
+                return Task.FromResult(false);
+            }
+
+            source.ChangeStatus("Merged");
+            return Task.FromResult(true);
         }
 
-        public Task<(IReadOnlyList<Vehicle> items, int totalCount)> ListAsync(int page, int pageSize, string make, string model, int? year, string titleStatus, CancellationToken cancellationToken)
+        public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> ListAsync(int page, int pageSize, string make, string model, int? year, string titleStatus, CancellationToken cancellationToken)
         {
             IEnumerable<Vehicle> query = _vehicles;
 

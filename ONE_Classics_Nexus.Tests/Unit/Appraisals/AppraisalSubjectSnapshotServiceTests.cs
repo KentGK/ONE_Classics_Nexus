@@ -3,6 +3,7 @@ using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.Services;
 using ONE_Classics_Nexus.Domain.Entities;
 using FluentAssertions;
+using ONE_Classics_Nexus.Application.Requests;
 
 namespace ONE_Classics_Nexus.Tests.Unit.Appraisals;
 
@@ -176,6 +177,11 @@ public sealed class AppraisalSubjectSnapshotServiceTests
             throw new NotImplementedException();
         }
 
+        public Task<Appraisal> CreateWithSnapshotAsync(Appraisal appraisal, AppraisalSubjectSnapshot snapshot, CancellationToken cancellationToken)
+        {
+            throw new NotImplementedException();
+        }
+
         public Task<Appraisal?> UpdateAsync(Appraisal appraisal, CancellationToken cancellationToken)
         {
             throw new NotImplementedException();
@@ -224,6 +230,18 @@ public sealed class AppraisalSubjectSnapshotServiceTests
         public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> ListAsync(
             int page,
             int pageSize,
+            string make,
+            string model,
+            int? year,
+            string titleStatus,
+            CancellationToken cancellationToken)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> ListAsync(
+            int page,
+            int pageSize,
             string? search = null,
             string? vin = null,
             int? yearFrom = null,
@@ -245,24 +263,12 @@ public sealed class AppraisalSubjectSnapshotServiceTests
             throw new NotImplementedException();
         }
 
-        public Task<(IReadOnlyList<Vehicle> items, int totalCount)> ListAsync(
-            int page,
-            int pageSize,
-            string make,
-            string model,
-            int? year,
-            string titleStatus,
-            CancellationToken cancellationToken)
+        public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> SearchAsync(SearchVehiclesRequest request, CancellationToken cancellationToken = default)
         {
             throw new NotImplementedException();
         }
 
-        public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> SearchAsync(ONE_Classics_Nexus.Application.Requests.SearchVehiclesRequest request, CancellationToken cancellationToken = default)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<bool> ArchiveAsync(Guid vehicleId, CancellationToken cancellationToken = default)
+        public Task<bool> ArchiveAsync(Guid vehicleId, long expectedRowVersion, CancellationToken ct)
         {
             throw new NotImplementedException();
         }

@@ -7,17 +7,23 @@ public sealed class ClientContact
 
     public Guid ClientId { get; set; }
 
-    public string ContactType { get; set; } = "Primary";
+    public string DisplayName { get; set; } = string.Empty;
 
-    public string? FirstName { get; set; }
+    public string FirstName { get; set; } = string.Empty;
 
-    public string? LastName { get; set; }
+    public string LastName { get; set; } = string.Empty;
 
-    public string? JobTitle { get; set; }
+    public string? Title { get; set; }
 
-    public string? Email { get; set; }
+    public string? Department { get; set; }
 
-    public string? Phone { get; set; }
+    public string Email { get; set; } = string.Empty;
+
+    public string Phone { get; set; } = string.Empty;
+
+    public string? AlternatePhone { get; set; }
+
+    public string? PreferredContactMethod { get; set; }
 
     public bool IsPrimary { get; set; }
 
@@ -25,20 +31,29 @@ public sealed class ClientContact
 
     public string? Notes { get; set; }
 
-    public long RowVersion { get; set; } = 1;
+    public ulong RowVersion { get; set; } = 1;
 
     public DateTime CreatedAtUtc { get; set; }
 
+    public Guid CreatedByUserId { get; set; }
+
     public DateTime UpdatedAtUtc { get; set; }
+
+    public Guid UpdatedByUserId { get; set; }
 
     public static ClientContact Create(
         Guid clientId,
-        string contactType = "Primary",
-        string? firstName = null,
-        string? lastName = null,
-        string? jobTitle = null,
-        string? email = null,
-        string? phone = null,
+        string firstName,
+        string lastName,
+        string email,
+        string phone,
+        Guid createdByUserId,
+        string? displayName = null,
+        string? title = null,
+        string? department = null,
+        string? alternatePhone = null,
+        string? preferredContactMethod = null,
+        string? notes = null,
         bool isPrimary = false)
     {
         if (clientId == Guid.Empty)
@@ -48,55 +63,66 @@ public sealed class ClientContact
                 nameof(clientId));
         }
 
-        if (string.IsNullOrWhiteSpace(contactType))
+        ArgumentException.ThrowIfNullOrWhiteSpace(email);
+        ArgumentException.ThrowIfNullOrWhiteSpace(phone);
+        if (createdByUserId == Guid.Empty)
         {
-            throw new ArgumentException(
-                "ContactType is required.",
-                nameof(contactType));
+            throw new ArgumentException("An acting user is required.", nameof(createdByUserId));
         }
 
         var now = DateTime.UtcNow;
 
-        return new ClientContact
+        var contact = new ClientContact
         {
             ClientContactId = Guid.NewGuid(),
             ClientId = clientId,
-            ContactType = contactType.Trim(),
-            FirstName = Normalize(firstName),
-            LastName = Normalize(lastName),
-            JobTitle = Normalize(jobTitle),
-            Email = Normalize(email),
-            Phone = Normalize(phone),
+            Title = Normalize(title),
+            Department = Normalize(department),
+            Email = email.Trim(),
+            Phone = phone.Trim(),
+            AlternatePhone = Normalize(alternatePhone),
+            PreferredContactMethod = Normalize(preferredContactMethod),
+            Notes = Normalize(notes),
             IsPrimary = isPrimary,
-            IsActive = true,
-            RowVersion = 1,
             CreatedAtUtc = now,
-            UpdatedAtUtc = now
+            CreatedByUserId = createdByUserId,
+            UpdatedAtUtc = now,
+            UpdatedByUserId = createdByUserId
         };
+        contact.SetName(firstName, lastName, displayName);
+        return contact;
     }
 
-    public void Touch()
+    public void SetName(string firstName, string lastName, string? displayName = null)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(firstName);
+        ArgumentException.ThrowIfNullOrWhiteSpace(lastName);
+        var name = Normalize(displayName) ?? $"{firstName.Trim()} {lastName.Trim()}";
+        if (name.Length > 200)
+        {
+            throw new ArgumentException("DisplayName must not exceed 200 characters. Supply a shorter display name.", nameof(displayName));
+        }
+
+        FirstName = firstName.Trim();
+        LastName = lastName.Trim();
+        DisplayName = name;
+    }
+
+    public void Touch(Guid updatedByUserId)
+    {
+        if (updatedByUserId == Guid.Empty)
+        {
+            throw new ArgumentException("An acting user is required.", nameof(updatedByUserId));
+        }
+
         UpdatedAtUtc = DateTime.UtcNow;
-        RowVersion++;
+        UpdatedByUserId = updatedByUserId;
     }
 
-    public void SetPrimary(bool isPrimary)
+    public void SetPrimary(bool isPrimary, Guid updatedByUserId)
     {
+        Touch(updatedByUserId);
         IsPrimary = isPrimary;
-        Touch();
-    }
-
-    public void Deactivate()
-    {
-        IsActive = false;
-        Touch();
-    }
-
-    public void Activate()
-    {
-        IsActive = true;
-        Touch();
     }
 
     private static string? Normalize(string? value) =>
