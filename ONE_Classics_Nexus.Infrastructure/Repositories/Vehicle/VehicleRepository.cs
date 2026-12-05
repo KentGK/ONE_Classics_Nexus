@@ -416,7 +416,7 @@ namespace ONE_Classics_Nexus.Infrastructure.Repositories.Vehicle
             return (items, totalCount);
         }
 
-        public Task<(IReadOnlyList<VehicleEntity> items, int totalCount)> ListAsync(
+        public Task<(IReadOnlyList<VehicleEntity> Items, int TotalCount)> ListAsync(
             int page,
             int pageSize,
             string make,
@@ -580,6 +580,7 @@ namespace ONE_Classics_Nexus.Infrastructure.Repositories.Vehicle
 
         public async Task<bool> ArchiveAsync(
             Guid vehicleId,
+            long expectedRowVersion,
             CancellationToken cancellationToken = default)
         {
             if (vehicleId == Guid.Empty)
@@ -593,7 +594,8 @@ namespace ONE_Classics_Nexus.Infrastructure.Repositories.Vehicle
                     vehicle_status = @VehicleStatus,
                     updated_at_utc = @UpdatedAtUtc,
                     row_version = row_version + 1
-                WHERE vehicle_id = @VehicleId;
+                WHERE vehicle_id = @VehicleId
+                  AND row_version = @ExpectedRowVersion;
                 """;
 
             using var connection = await _connectionFactory.CreateOpenConnectionAsync(cancellationToken);
@@ -604,6 +606,7 @@ namespace ONE_Classics_Nexus.Infrastructure.Repositories.Vehicle
                     new
                     {
                         VehicleId = vehicleId,
+                        ExpectedRowVersion = expectedRowVersion,
                         VehicleStatus = VehicleStatuses.Archived,
                         UpdatedAtUtc = DateTime.UtcNow
                     },
@@ -729,41 +732,43 @@ namespace ONE_Classics_Nexus.Infrastructure.Repositories.Vehicle
         {
             var normalizedMileage = row.Mileage is < 0 ? null : row.Mileage;
 
-            return VehicleEntity.Rehydrate(
-                vehicleId: row.VehicleId,
-                vehicleTypeId: row.VehicleTypeId,
-                vin: row.Vin,
-                year: row.Year,
-                make: row.Make,
-                marque: row.Marque,
-                model: row.Model,
-                trim: row.Trim,
-                seriesName: row.SeriesName,
-                bodyStyle: row.BodyStyle,
-                chassisNumber: row.ChassisNumber,
-                bodyNumber: row.BodyNumber,
-                engineNumber: row.EngineNumber,
-                engine: row.Engine,
-                transmission: row.Transmission,
-                drivetrain: row.Drivetrain,
-                mileage: normalizedMileage,
-                odometerUnit: row.OdometerUnit,
-                odometerStatus: row.OdometerStatus,
-                exteriorColor: row.ExteriorColor,
-                interiorColor: row.InteriorColor,
-                titleStatus: row.TitleStatus,
-                authenticityProfile: row.AuthenticityProfile,
-                originalityProfile: row.OriginalityProfile,
-                restorationLevel: row.RestorationLevel,
-                documentationLevel: row.DocumentationLevel,
-                overallConditionScore: row.OverallConditionScore,
-                hasRedFlags: row.HasRedFlags,
-                notes: row.Notes,
-                ownershipNotes: row.OwnershipNotes,
-                vehicleStatus: row.VehicleStatus,
-                rowVersion: row.RowVersion,
-                createdAtUtc: row.CreatedAtUtc,
-                updatedAtUtc: row.UpdatedAtUtc);
+            return new VehicleEntity
+            {
+                VehicleId = row.VehicleId,
+                VehicleTypeId = row.VehicleTypeId,
+                Vin = row.Vin,
+                Year = row.Year,
+                Make = row.Make,
+                Marque = row.Marque,
+                Model = row.Model,
+                Trim = row.Trim,
+                SeriesName = row.SeriesName,
+                BodyStyle = row.BodyStyle,
+                ChassisNumber = row.ChassisNumber,
+                BodyNumber = row.BodyNumber,
+                EngineNumber = row.EngineNumber,
+                Engine = row.Engine,
+                Transmission = row.Transmission,
+                Drivetrain = row.Drivetrain,
+                Mileage = normalizedMileage,
+                OdometerUnit = row.OdometerUnit,
+                OdometerStatus = row.OdometerStatus,
+                ExteriorColor = row.ExteriorColor,
+                InteriorColor = row.InteriorColor,
+                TitleStatus = row.TitleStatus,
+                AuthenticityProfile = row.AuthenticityProfile,
+                OriginalityProfile = row.OriginalityProfile,
+                RestorationLevel = row.RestorationLevel,
+                DocumentationLevel = row.DocumentationLevel,
+                OverallConditionScore = row.OverallConditionScore,
+                HasRedFlags = row.HasRedFlags,
+                Notes = row.Notes,
+                OwnershipNotes = row.OwnershipNotes,
+                VehicleStatus = row.VehicleStatus ?? VehicleStatuses.Active,
+                RowVersion = row.RowVersion,
+                CreatedAtUtc = row.CreatedAtUtc,
+                UpdatedAtUtc = row.UpdatedAtUtc
+            };
         }
 
         private sealed class VehicleRow

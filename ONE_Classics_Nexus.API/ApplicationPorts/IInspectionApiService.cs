@@ -16,6 +16,10 @@ public interface IInspectionApiService
         Guid appraisalId,
         CancellationToken cancellationToken);
 
+    Task<InspectionListResponse> GetByVehicleIdAsync(
+        Guid vehicleId,
+        CancellationToken cancellationToken);
+
     Task<bool> UpdateAsync(
         Guid inspectionId,
         UpdateInspectionRequest request,

@@ -77,7 +77,7 @@ public sealed class ListClientsHandler
             ListClientsRequest.AllStatuses,
             StringComparison.OrdinalIgnoreCase)
             ? null
-            : statusCode.Trim();
+            : ClientStatusCodes.Normalize(statusCode);
     }
 
     private static string? NormalizeFilterValue(string? value) =>

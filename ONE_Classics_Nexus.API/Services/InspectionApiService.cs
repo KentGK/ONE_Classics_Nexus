@@ -87,6 +87,24 @@ public sealed class InspectionApiService : IInspectionApiService
         return new InspectionListResponse { Items = responses };
     }
 
+    public async Task<InspectionListResponse> GetByVehicleIdAsync(
+        Guid vehicleId,
+        CancellationToken cancellationToken)
+    {
+        if (vehicleId == Guid.Empty)
+            throw new ArgumentException("VehicleId cannot be empty.", nameof(vehicleId));
+
+        var inspections = await _inspectionRepository.GetByVehicleIdAsync(vehicleId, cancellationToken);
+        var responses = new List<InspectionResponse>(inspections.Count);
+
+        foreach (var inspection in inspections)
+        {
+            responses.Add(await MapToResponseAsync(inspection, cancellationToken));
+        }
+
+        return new InspectionListResponse { Items = responses };
+    }
+
     public async Task<bool> UpdateAsync(
         Guid inspectionId,
         UpdateInspectionRequest request,

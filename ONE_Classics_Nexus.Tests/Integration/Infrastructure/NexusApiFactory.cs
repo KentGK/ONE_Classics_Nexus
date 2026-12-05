@@ -13,7 +13,9 @@ public sealed class NexusApiFactory : WebApplicationFactory<Program>
         builder.ConfigureAppConfiguration((context, config) =>
         {
             config.AddJsonFile("appsettings.json", optional: true);
-            config.AddJsonFile("appsettings.Test.json", optional: true);
+            config.AddJsonFile(
+                Path.Combine(AppContext.BaseDirectory, "appsettings.Test.json"),
+                optional: false);
             config.AddEnvironmentVariables();
         });
     }

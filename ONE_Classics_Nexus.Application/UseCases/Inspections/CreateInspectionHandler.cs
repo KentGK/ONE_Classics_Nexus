@@ -32,6 +32,9 @@ public sealed class CreateInspectionHandler
         if (request.AppraisalId == Guid.Empty)
             throw new ValidationException("AppraisalId is required.");
 
+        if (request.InspectionTemplateId == Guid.Empty)
+            throw new ValidationException("InspectionTemplateId is required.");
+
         if (string.IsNullOrWhiteSpace(request.InspectionType))
             throw new ValidationException("InspectionType is required.");
 
@@ -39,7 +42,14 @@ public sealed class CreateInspectionHandler
         if (appraisal is null)
             throw new NotFoundException("Appraisal not found.");
 
-        var inspection = Inspection.Create(request.AppraisalId, request.InspectionType);
+        var inspection = Inspection.Create(
+            request.AppraisalId,
+            request.InspectionTemplateId,
+            request.InspectionType,
+            inspectedByUserId: null,
+            status: "Draft",
+            inspectionLocation: null,
+            summaryNotes: null);
 
         foreach (var item in InspectionSystems.All)
         {

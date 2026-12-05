@@ -3,6 +3,7 @@ using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.DTOs;
 using ONE_Classics_Nexus.Application.Mappings;
 using ONE_Classics_Nexus.Application.Requests;
+using ONE_Classics_Nexus.Domain.Entities;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -44,8 +45,19 @@ public sealed class SearchVehiclesHandler
         request.Page = page;
         request.PageSize = pageSize;
 
-        var (items, totalCount) = await _repository.SearchAsync(request, cancellationToken);
-        var dtos = items.Select(v => v.ToSummaryDto()).ToList();
+        (IReadOnlyList<Vehicle> items, int totalCount) = await _repository.SearchAsync(
+            request,
+            cancellationToken);
+
+        var dtos = items.Select(v => new VehicleSummaryDto(
+            v.VehicleId,
+            v.Vin ?? string.Empty,
+            v.Year,
+            v.Make,
+            v.Model,
+            v.Trim,
+            v.BodyStyle,
+            v.TitleStatus)).ToList();
 
         return new PagedResult<VehicleSummaryDto>(dtos, page, pageSize, totalCount);
     }

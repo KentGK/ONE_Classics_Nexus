@@ -3,7 +3,7 @@ using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.DTOs;
 using ONE_Classics_Nexus.Application.Mappings;
 using ONE_Classics_Nexus.Application.Requests;
-using ONE_Classics_Nexus.Domain.Entities; // <-- Add this using directive
+using ONE_Classics_Nexus.Domain.Entities;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -28,22 +28,10 @@ public sealed class ListVehiclesHandler
         (IReadOnlyList<Vehicle> items, int totalCount) = await _repository.ListAsync(
             page,
             pageSize,
-            request.Search,
-            request.Vin,
-            request.YearFrom,
-            request.YearTo,
             request.Make,
             request.Model,
-            request.Series,
-            request.VehicleTypeId,
-            request.BodyStyle,
             request.Year,
-            null, // request.mileage,
-            null, // request.ExteriorColor,
-            request.HasRedFlags,
             request.TitleStatus,
-            request.SortBy,
-            request.SortDirection,
             cancellationToken);
 
         var dtos = items.Select(v => v.ToDto()).ToList();

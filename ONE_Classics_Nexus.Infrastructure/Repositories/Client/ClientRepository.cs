@@ -48,7 +48,7 @@ public sealed class ClientRepository : IClientRepository
                 updated_by_user_id,
                 organization_name,
                 organization_type,
-                Status_Code
+                `status`
             )
             VALUES
             (
@@ -119,7 +119,7 @@ public sealed class ClientRepository : IClientRepository
                 updated_by_user_id AS UpdatedByUserId,
                 organization_name AS OrganizationName,
                 organization_type AS OrganizationType,
-                Status_Code AS StatusCode
+                `status` AS StatusCode
             FROM clients
             WHERE client_id = @ClientId
             LIMIT 1;
@@ -163,7 +163,7 @@ public sealed class ClientRepository : IClientRepository
 
         if (!string.IsNullOrWhiteSpace(filter.StatusCode))
         {
-            conditions.Add("Status_Code = @StatusCode");
+            conditions.Add("`status` = @StatusCode");
         }
 
         var whereClause = conditions.Count == 0
@@ -176,7 +176,7 @@ public sealed class ClientRepository : IClientRepository
         var sortColumn = filter.SortBy switch
         {
             ClientSortBy.ClientTypeCode => "client_type_code",
-            ClientSortBy.StatusCode => "Status_Code",
+            ClientSortBy.StatusCode => "`status`",
             _ => "display_name"
         };
 
@@ -213,7 +213,7 @@ public sealed class ClientRepository : IClientRepository
                 updated_by_user_id AS UpdatedByUserId,
                 organization_name AS OrganizationName,
                 organization_type AS OrganizationType,
-                Status_Code AS StatusCode
+                `status` AS StatusCode
             FROM clients
             {whereClause}
             {orderClause}
@@ -275,7 +275,7 @@ public sealed class ClientRepository : IClientRepository
                 notes = @Notes,
                 organization_name = @OrganizationName,
                 organization_type = @OrganizationType,
-                Status_Code = @StatusCode,
+                `status` = @StatusCode,
                 row_version = row_version + 1,
                 updated_at_utc = @UpdatedAtUtc,
                 updated_by_user_id = @UpdatedByUserId
@@ -330,37 +330,45 @@ public sealed class ClientRepository : IClientRepository
             (
                 client_contact_id,
                 client_id,
-                contact_type,
+                display_name,
                 first_name,
                 last_name,
-                contact_role,
-                job_title,
+                title,
+                department,
                 email,
                 phone,
+                alternate_phone,
+                preferred_contact_method,
                 is_primary,
                 is_active,
                 notes,
                 row_version,
                 created_at_utc,
-                updated_at_utc
+                created_by_user_id,
+                updated_at_utc,
+                updated_by_user_id
             )
             VALUES
             (
                 @ClientContactId,
                 @ClientId,
-                @ContactType,
+                @DisplayName,
                 @FirstName,
                 @LastName,
-                @ContactRole,
-                @JobTitle,
+                @Title,
+                @Department,
                 @Email,
                 @Phone,
+                @AlternatePhone,
+                @PreferredContactMethod,
                 @IsPrimary,
                 @IsActive,
                 @Notes,
                 @RowVersion,
                 @CreatedAtUtc,
-                @UpdatedAtUtc
+                @CreatedByUserId,
+                @UpdatedAtUtc,
+                @UpdatedByUserId
             );
             """;
 
@@ -383,19 +391,23 @@ public sealed class ClientRepository : IClientRepository
             SELECT
                 client_contact_id AS ClientContactId,
                 client_id AS ClientId,
-                contact_type AS ContactType,
+                display_name AS DisplayName,
                 first_name AS FirstName,
                 last_name AS LastName,
-                contact_role AS ContactRole,
-                job_title AS JobTitle,
+                title AS Title,
+                department AS Department,
                 email AS Email,
                 phone AS Phone,
+                alternate_phone AS AlternatePhone,
+                preferred_contact_method AS PreferredContactMethod,
                 is_primary AS IsPrimary,
                 is_active AS IsActive,
                 notes AS Notes,
                 row_version AS RowVersion,
                 created_at_utc AS CreatedAtUtc,
-                updated_at_utc AS UpdatedAtUtc
+                created_by_user_id AS CreatedByUserId,
+                updated_at_utc AS UpdatedAtUtc,
+                updated_by_user_id AS UpdatedByUserId
             FROM client_contacts
             WHERE client_id = @ClientId
             ORDER BY is_primary DESC, created_at_utc;
@@ -421,18 +433,23 @@ public sealed class ClientRepository : IClientRepository
             SELECT
                 client_contact_id AS ClientContactId,
                 client_id AS ClientId,
-                contact_type AS ContactType,
+                display_name AS DisplayName,
                 first_name AS FirstName,
                 last_name AS LastName,
-                job_title AS JobTitle,
+                title AS Title,
+                department AS Department,
                 email AS Email,
                 phone AS Phone,
+                alternate_phone AS AlternatePhone,
+                preferred_contact_method AS PreferredContactMethod,
                 is_primary AS IsPrimary,
                 is_active AS IsActive,
                 notes AS Notes,
                 row_version AS RowVersion,
                 created_at_utc AS CreatedAtUtc,
-                updated_at_utc AS UpdatedAtUtc
+                created_by_user_id AS CreatedByUserId,
+                updated_at_utc AS UpdatedAtUtc,
+                updated_by_user_id AS UpdatedByUserId
             FROM client_contacts
             WHERE client_contact_id = @ClientContactId
             LIMIT 1;
@@ -457,18 +474,21 @@ public sealed class ClientRepository : IClientRepository
         const string sql = """
             UPDATE client_contacts
             SET
-                client_id = @ClientId,
-                contact_type = @ContactType,
+                display_name = @DisplayName,
                 first_name = @FirstName,
                 last_name = @LastName,
-                job_title = @JobTitle,
+                title = @Title,
+                department = @Department,
                 email = @Email,
                 phone = @Phone,
+                alternate_phone = @AlternatePhone,
+                preferred_contact_method = @PreferredContactMethod,
                 is_primary = @IsPrimary,
                 is_active = @IsActive,
                 notes = @Notes,
                 row_version = row_version + 1,
-                updated_at_utc = @UpdatedAtUtc
+                updated_at_utc = @UpdatedAtUtc,
+                updated_by_user_id = @UpdatedByUserId
             WHERE client_contact_id = @ClientContactId
               AND row_version = @RowVersion;
             """;
@@ -545,17 +565,22 @@ public sealed class ClientRepository : IClientRepository
         {
             ClientContactId = contact.ClientContactId.ToString(),
             ClientId = contact.ClientId.ToString(),
-            contact.ContactType,
+            contact.DisplayName,
             contact.FirstName,
             contact.LastName,
-            contact.JobTitle,
+            contact.Title,
+            contact.Department,
             contact.Email,
             contact.Phone,
+            contact.AlternatePhone,
+            contact.PreferredContactMethod,
             contact.IsPrimary,
             contact.IsActive,
             contact.Notes,
             contact.RowVersion,
             contact.CreatedAtUtc,
-            contact.UpdatedAtUtc
+            CreatedByUserId = contact.CreatedByUserId.ToString(),
+            contact.UpdatedAtUtc,
+            UpdatedByUserId = contact.UpdatedByUserId.ToString()
         };
 }

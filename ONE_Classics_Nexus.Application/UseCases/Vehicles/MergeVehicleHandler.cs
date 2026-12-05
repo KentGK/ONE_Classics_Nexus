@@ -48,7 +48,6 @@ public sealed class MergeVehicleHandler
         {
             throw new NotFoundException($"Target vehicle '{targetVehicleId}' was not found.");
         }
-
         var merged = await _vehicleRepository.MergeAsync(sourceVehicleId, targetVehicleId, cancellationToken);
         if (!merged)
         {

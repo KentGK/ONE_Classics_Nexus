@@ -36,7 +36,18 @@ public sealed class CreateAppraisalHandler
             throw new NotFoundException("Vehicle not found.");
 
         var appraisal = Appraisal.Create(request.VehicleId);
-        var created = await _appraisalRepository.CreateAsync(appraisal, ct);
+        appraisal.AppraisalRequestId = request.AppraisalRequestId;
+        appraisal.ClientId = request.ClientId;
+        appraisal.AssignedAppraiserId = request.AssignedAppraiserId;
+        appraisal.AppraisalType = request.AppraisalType;
+        appraisal.Status = request.Status;
+        appraisal.IntakeStatus = request.IntakeStatus;
+        appraisal.InspectionStatus = request.InspectionStatus;
+        appraisal.ValuationStatus = request.ValuationStatus;
+        appraisal.ReportStatus = request.ReportStatus;
+        appraisal.EffectiveDateUtc = request.EffectiveDateUtc;
+        var snapshot = AppraisalSubjectSnapshot.CreateDraft(appraisal.AppraisalId, vehicle);
+        var created = await _appraisalRepository.CreateWithSnapshotAsync(appraisal, snapshot, ct);
 
         return created.ToDto();
     }

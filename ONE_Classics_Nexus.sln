@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.37027.9
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
@@ -10,8 +10,8 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{8386F3D9-BDF5-44E9-B377-4C6264ADB985}"
 	ProjectSection(SolutionItems) = preProject
 		ONE_Classics_Nexus.WinForms — Visual Studio Build Sheet.md = ONE_Classics_Nexus.WinForms — Visual Studio Build Sheet.md
-		..\..\Tech Docs\ONE_Classics_Nexus_Phase_2_Build_Valuation_Math_Engine.md = ..\..\Tech Docs\ONE_Classics_Nexus_Phase_2_Build_Valuation_Math_Engine.md
-		..\..\Tech Docs\one_classics_platform_starter_file_tree.md = ..\..\Tech Docs\one_classics_platform_starter_file_tree.md
+		..\Tech Docs\ONE_Classics_Nexus_Phase_2_Build_Valuation_Math_Engine.md = ..\Tech Docs\ONE_Classics_Nexus_Phase_2_Build_Valuation_Math_Engine.md
+		..\Tech Docs\one_classics_platform_starter_file_tree.md = ..\Tech Docs\one_classics_platform_starter_file_tree.md
 		docs\ReadMe.md = docs\ReadMe.md
 	EndProjectSection
 EndProject
@@ -23,7 +23,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "03_Design", "03_Design", "{
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "00_Project_Governance", "00_Project_Governance", "{0C35D7D1-06D1-4909-946E-EF00985B754E}"
 	ProjectSection(SolutionItems) = preProject
-		..\..\DocBurialGround\ONE_Classics_Nexus_SDLC_Playbook.docx = ..\..\DocBurialGround\ONE_Classics_Nexus_SDLC_Playbook.docx
+		..\DocBurialGround\ONE_Classics_Nexus_SDLC_Playbook.docx = ..\DocBurialGround\ONE_Classics_Nexus_SDLC_Playbook.docx
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01_Requirements", "01_Requirements", "{F50AEDDD-D75B-442B-B1D7-6A84A99172EA}"
@@ -114,11 +114,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ERD", "ERD", "{6D31A519-F32
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Schema", "Schema", "{84D6C3B1-C311-4449-A122-12C4072A53D9}"
 	ProjectSection(SolutionItems) = preProject
-		docs\04_Data\Schema\CREATE TABLE clients.txt = docs\04_Data\Schema\CREATE TABLE clients.txt
-		docs\04_Data\Schema\CREATE TABLE Client_Contacts..txt = docs\04_Data\Schema\CREATE TABLE Client_Contacts..txt
-		docs\04_Data\Inspections_Data_Model_v1.3.md = docs\04_Data\Inspections_Data_Model_v1.3.md
 		docs\04_Data\04_Data_Inspections\seed\inspection_templates_test_data_v1.3.sql = docs\04_Data\04_Data_Inspections\seed\inspection_templates_test_data_v1.3.sql
-		docs\04_Data\Schema\Nexus_Full_Lock_Schema_v1.0.sql = docs\04_Data\Schema\Nexus_Full_Lock_Schema_v1.0.sql
 		docs\04_Data\Schema\Prepopulate_Appraisal_Requests_Test_Data_v1.0.sql = docs\04_Data\Schema\Prepopulate_Appraisal_Requests_Test_Data_v1.0.sql
 		docs\04_Data\Schema\Prepopulate_Clients_Test_Data_v1.0.sql = docs\04_Data\Schema\Prepopulate_Clients_Test_Data_v1.0.sql
 		docs\04_Data\Schema\Prepopulate_Client_Contacts_Test_Data_v1.0.sql = docs\04_Data\Schema\Prepopulate_Client_Contacts_Test_Data_v1.0.sql
@@ -127,10 +123,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Schema", "Schema", "{84D6C3
 		docs\04_Data\Schema\Prepopulate_User_Roles_Test_Data_v1.1.sql = docs\04_Data\Schema\Prepopulate_User_Roles_Test_Data_v1.1.sql
 		docs\04_Data\Schema\Prepopulate_User_Roles_Test_Data_v1.2.sql = docs\04_Data\Schema\Prepopulate_User_Roles_Test_Data_v1.2.sql
 		docs\04_Data\Schema\Prepopulate_Vehicle_Type_System_Weights_Test_Data_v1.0.sql = docs\04_Data\Schema\Prepopulate_Vehicle_Type_System_Weights_Test_Data_v1.0.sql
-		docs\04_Data\Schema\Update_Users_Add_Username_Column_v1.0.sql = docs\04_Data\Schema\Update_Users_Add_Username_Column_v1.0.sql
 	EndProjectSection
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tables", "Tables", "{D8FD5A66-BD16-4B36-9E4D-F69AEC7C0D4F}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{BDB91B2B-8440-49A1-8AD6-F66AA55A82BA}"
 EndProject
@@ -214,6 +207,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Code", "Code", "{9816F886-0
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Diagrams", "Diagrams", "{98B4FA60-0CE4-4087-B1F1-F3FB5F44EA8B}"
+	ProjectSection(SolutionItems) = preProject
+		docs\04_Data\Inspections_Data_Model_v1.3.md = docs\04_Data\Inspections_Data_Model_v1.3.md
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Inspection_Templates", "Inspection_Templates", "{ADD651F1-3C27-4934-A610-8FF98FB5047B}"
 	ProjectSection(SolutionItems) = preProject
@@ -221,26 +217,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Inspection_Templates", "Ins
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SQL", "SQL", "{231BE77B-CF1B-4310-ADC5-21BB2DF10D74}"
-	ProjectSection(SolutionItems) = preProject
-		docs\04_Data\SQL\CREATE_appraisals.sql = docs\04_Data\SQL\CREATE_appraisals.sql
-		docs\04_Data\SQL\CREATE_condition_scores.sql = docs\04_Data\SQL\CREATE_condition_scores.sql
-		docs\04_Data\SQL\CREATE_inspections.sql = docs\04_Data\SQL\CREATE_inspections.sql
-		docs\04_Data\SQL\CREATE_inspection_item_scores.sql = docs\04_Data\SQL\CREATE_inspection_item_scores.sql
-		docs\04_Data\SQL\CREATE_inspection_media.sql = docs\04_Data\SQL\CREATE_inspection_media.sql
-		docs\04_Data\SQL\CREATE_inspection_red_flag.sql = docs\04_Data\SQL\CREATE_inspection_red_flag.sql
-		docs\04_Data\SQL\CREATE_inspection_red_flags.sql = docs\04_Data\SQL\CREATE_inspection_red_flags.sql
-		docs\04_Data\SQL\CREATE_inspection_sections.sql = docs\04_Data\SQL\CREATE_inspection_sections.sql
-		docs\04_Data\SQL\CREATE_inspection_section_scores.sql = docs\04_Data\SQL\CREATE_inspection_section_scores.sql
-		docs\04_Data\SQL\CREATE_inspection_template.sql = docs\04_Data\SQL\CREATE_inspection_template.sql
-		docs\04_Data\SQL\CREATE_inspection_template_items.sql = docs\04_Data\SQL\CREATE_inspection_template_items.sql
-		docs\04_Data\SQL\CREATE_inspection_template_sections.sql = docs\04_Data\SQL\CREATE_inspection_template_sections.sql
-		docs\04_Data\SQL\CREATE_Users.sql = docs\04_Data\SQL\CREATE_Users.sql
-		docs\04_Data\SQL\CREATE_Vehicles.sql = docs\04_Data\SQL\CREATE_Vehicles.sql
-		docs\04_Data\SQL\CREATE_Vehicle_Types.sql = docs\04_Data\SQL\CREATE_Vehicle_Types.sql
-		docs\04_Data\SQL\CREATE_Vehicle_Type_System_Weights.sql = docs\04_Data\SQL\CREATE_Vehicle_Type_System_Weights.sql
-	EndProjectSection
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Stored_Procedures", "Stored_Procedures", "{63CABCDD-852C-41F4-9587-BFB8A3DF18BC}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test_Data", "Test_Data", "{388A1E33-2D08-42AA-BABA-8213847A0163}"
 	ProjectSection(SolutionItems) = preProject
@@ -275,6 +251,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Client", "Client", "{D3A1473E-69A3-4F57-A5B3-8C838DA49290}"
 	ProjectSection(SolutionItems) = preProject
 		docs\07_UI_UX\Mockups\Client\Client history audit trail.png = docs\07_UI_UX\Mockups\Client\Client history audit trail.png
+		C:\Users\kentk\OneDrive\Desktop\ClientWorkspace.zip = C:\Users\kentk\OneDrive\Desktop\ClientWorkspace.zip
 		docs\07_UI_UX\Mockups\Client\Client_List.png = docs\07_UI_UX\Mockups\Client\Client_List.png
 		docs\07_UI_UX\Mockups\Client\Individual_Client_Workspace.md = docs\07_UI_UX\Mockups\Client\Individual_Client_Workspace.md
 		docs\07_UI_UX\Mockups\Client\Organization Client Workspace.png = docs\07_UI_UX\Mockups\Client\Organization Client Workspace.png
@@ -368,7 +345,70 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Client", "Client", "{AD71F7
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Clients", "Clients", "{7C8FFA64-5EB2-4F92-A0BC-76013508BD1B}"
 	ProjectSection(SolutionItems) = preProject
-		docs\04_Data\SQL\Clients\Clients.sql = docs\04_Data\SQL\Clients\Clients.sql
+		docs\04_Data\SQL\Clients\Clients_v2.1.sql = docs\04_Data\SQL\Clients\Clients_v2.1.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Vehicles", "Vehicles", "{3C4A0B94-757A-4334-8F15-3593B596DEFA}"
+	ProjectSection(SolutionItems) = preProject
+		docs\04_Data\SQL\Vehicles\Vehicles_v2.0.sql = docs\04_Data\SQL\Vehicles\Vehicles_v2.0.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Appraisal_Requests", "Appraisal_Requests", "{0B2880FF-2864-425F-813C-80A74B01F812}"
+	ProjectSection(SolutionItems) = preProject
+		docs\04_Data\SQL\Appraisal Requests\appraisal_request_v1.0.sql = docs\04_Data\SQL\Appraisal Requests\appraisal_request_v1.0.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Appraisals", "Appraisals", "{419CD8DC-70BE-4E1E-948E-07D388D0C85A}"
+	ProjectSection(SolutionItems) = preProject
+		docs\04_Data\SQL\CREATE_appraisals.sql = docs\04_Data\SQL\CREATE_appraisals.sql
+		docs\04_Data\SQL\CREATE_condition_scores.sql = docs\04_Data\SQL\CREATE_condition_scores.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Inspections", "Inspections", "{64E425F7-8F75-4D62-B2D3-C702BE7B838D}"
+	ProjectSection(SolutionItems) = preProject
+		docs\04_Data\SQL\CREATE_inspections.sql = docs\04_Data\SQL\CREATE_inspections.sql
+		docs\04_Data\SQL\CREATE_inspection_item_scores.sql = docs\04_Data\SQL\CREATE_inspection_item_scores.sql
+		docs\04_Data\SQL\CREATE_inspection_media.sql = docs\04_Data\SQL\CREATE_inspection_media.sql
+		docs\04_Data\SQL\CREATE_inspection_red_flags.sql = docs\04_Data\SQL\CREATE_inspection_red_flags.sql
+		docs\04_Data\SQL\CREATE_inspection_sections.sql = docs\04_Data\SQL\CREATE_inspection_sections.sql
+		docs\04_Data\SQL\CREATE_inspection_section_scores.sql = docs\04_Data\SQL\CREATE_inspection_section_scores.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Inspection_Templates", "Inspection_Templates", "{2DEA5A6C-B6BA-4555-8076-7A6ECBEEABC7}"
+	ProjectSection(SolutionItems) = preProject
+		docs\04_Data\SQL\CREATE_inspection_template.sql = docs\04_Data\SQL\CREATE_inspection_template.sql
+		docs\04_Data\SQL\CREATE_inspection_template_items.sql = docs\04_Data\SQL\CREATE_inspection_template_items.sql
+		docs\04_Data\SQL\CREATE_inspection_template_sections.sql = docs\04_Data\SQL\CREATE_inspection_template_sections.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Vehicle_Type", "Vehicle_Type", "{57415C01-8525-4267-880B-BC2B6A70EB4D}"
+	ProjectSection(SolutionItems) = preProject
+		docs\04_Data\SQL\CREATE_Vehicle_Types.sql = docs\04_Data\SQL\CREATE_Vehicle_Types.sql
+		docs\04_Data\SQL\CREATE_Vehicle_Type_System_Weights.sql = docs\04_Data\SQL\CREATE_Vehicle_Type_System_Weights.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Users", "Users", "{F6070AC8-CF83-4DAC-BAA3-5F351DA8193D}"
+	ProjectSection(SolutionItems) = preProject
+		docs\04_Data\SQL\CREATE_Users.sql = docs\04_Data\SQL\CREATE_Users.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Inspections", "Inspections", "{0934879F-6DED-41A7-8A51-87F8BCEE8C8F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Appraisal_Request", "Appraisal_Request", "{2A793481-569C-4C94-82C1-1BF271C8F806}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Client_Contacts", "Client_Contacts", "{6698D876-507F-4D8B-87ED-74C0CBA4381C}"
+	ProjectSection(SolutionItems) = preProject
+		docs\04_Data\SQL\Client_Contacts\Client_Contacts_v1.0.sql = docs\04_Data\SQL\Client_Contacts\Client_Contacts_v1.0.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Inspection_Pipeline", "Inspection_Pipeline", "{3ED20E00-30D5-4117-B05F-3FF5E58FBE83}"
+	ProjectSection(SolutionItems) = preProject
+		docs\02_Architecture\Process_Flows\Vehicle Inspection Valuation Pipeline-2026-12-04-222310.svg = docs\02_Architecture\Process_Flows\Vehicle Inspection Valuation Pipeline-2026-12-04-222310.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Figma", "Figma", "{56094F57-13CA-40E8-91D3-17052066E001}"
+	ProjectSection(SolutionItems) = preProject
+		C:\Users\kentk\OneDrive\Desktop\ClientWorkspace.zip = C:\Users\kentk\OneDrive\Desktop\ClientWorkspace.zip
 	EndProjectSection
 EndProject
 Global
@@ -425,7 +465,6 @@ Global
 		{FB82B12F-D800-4310-8763-C2DE41F55BC5} = {8386F3D9-BDF5-44E9-B377-4C6264ADB985}
 		{6D31A519-F329-458E-8314-812A47994860} = {FB82B12F-D800-4310-8763-C2DE41F55BC5}
 		{84D6C3B1-C311-4449-A122-12C4072A53D9} = {FB82B12F-D800-4310-8763-C2DE41F55BC5}
-		{D8FD5A66-BD16-4B36-9E4D-F69AEC7C0D4F} = {FB82B12F-D800-4310-8763-C2DE41F55BC5}
 		{BDB91B2B-8440-49A1-8AD6-F66AA55A82BA} = {FB82B12F-D800-4310-8763-C2DE41F55BC5}
 		{D69AD743-11D0-46D7-ADAF-79A320A00916} = {8386F3D9-BDF5-44E9-B377-4C6264ADB985}
 		{E041981E-5070-4CB5-B39E-E559CD1D50B0} = {D69AD743-11D0-46D7-ADAF-79A320A00916}
@@ -455,7 +494,6 @@ Global
 		{98B4FA60-0CE4-4087-B1F1-F3FB5F44EA8B} = {FB82B12F-D800-4310-8763-C2DE41F55BC5}
 		{ADD651F1-3C27-4934-A610-8FF98FB5047B} = {FB82B12F-D800-4310-8763-C2DE41F55BC5}
 		{231BE77B-CF1B-4310-ADC5-21BB2DF10D74} = {FB82B12F-D800-4310-8763-C2DE41F55BC5}
-		{63CABCDD-852C-41F4-9587-BFB8A3DF18BC} = {FB82B12F-D800-4310-8763-C2DE41F55BC5}
 		{388A1E33-2D08-42AA-BABA-8213847A0163} = {FB82B12F-D800-4310-8763-C2DE41F55BC5}
 		{C1ED2F28-244A-408B-9410-DB107656E37B} = {8386F3D9-BDF5-44E9-B377-4C6264ADB985}
 		{7BB51D5B-156D-403E-BB6D-790EDED979BA} = {C1ED2F28-244A-408B-9410-DB107656E37B}
@@ -479,6 +517,18 @@ Global
 		{3597314F-514D-4178-8CCE-E8E29C26B4E8} = {C1ED2F28-244A-408B-9410-DB107656E37B}
 		{AD71F7A2-4FDA-4B85-B9C4-854A8177D45F} = {DB034B02-9A31-46E0-99A9-DBF3D75EA759}
 		{7C8FFA64-5EB2-4F92-A0BC-76013508BD1B} = {231BE77B-CF1B-4310-ADC5-21BB2DF10D74}
+		{3C4A0B94-757A-4334-8F15-3593B596DEFA} = {231BE77B-CF1B-4310-ADC5-21BB2DF10D74}
+		{0B2880FF-2864-425F-813C-80A74B01F812} = {231BE77B-CF1B-4310-ADC5-21BB2DF10D74}
+		{419CD8DC-70BE-4E1E-948E-07D388D0C85A} = {231BE77B-CF1B-4310-ADC5-21BB2DF10D74}
+		{64E425F7-8F75-4D62-B2D3-C702BE7B838D} = {231BE77B-CF1B-4310-ADC5-21BB2DF10D74}
+		{2DEA5A6C-B6BA-4555-8076-7A6ECBEEABC7} = {231BE77B-CF1B-4310-ADC5-21BB2DF10D74}
+		{57415C01-8525-4267-880B-BC2B6A70EB4D} = {231BE77B-CF1B-4310-ADC5-21BB2DF10D74}
+		{F6070AC8-CF83-4DAC-BAA3-5F351DA8193D} = {231BE77B-CF1B-4310-ADC5-21BB2DF10D74}
+		{0934879F-6DED-41A7-8A51-87F8BCEE8C8F} = {6D31A519-F329-458E-8314-812A47994860}
+		{2A793481-569C-4C94-82C1-1BF271C8F806} = {6D31A519-F329-458E-8314-812A47994860}
+		{6698D876-507F-4D8B-87ED-74C0CBA4381C} = {231BE77B-CF1B-4310-ADC5-21BB2DF10D74}
+		{3ED20E00-30D5-4117-B05F-3FF5E58FBE83} = {AE6F63F7-2183-4C53-8269-ECF591AFE400}
+		{56094F57-13CA-40E8-91D3-17052066E001} = {D3A1473E-69A3-4F57-A5B3-8C838DA49290}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {F6A3C419-B12B-473C-8EBB-F4FDFCBA1EE2}

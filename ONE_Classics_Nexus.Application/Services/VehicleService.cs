@@ -2,6 +2,9 @@
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.Abstractions.Services;
 using ONE_Classics_Nexus.Application.Contracts.Vehicles;
+using ONE_Classics_Nexus.Application.Exceptions;
+using ONE_Classics_Nexus.Application.Requests;
+using ONE_Classics_Nexus.Domain.Constants;
 using ONE_Classics_Nexus.Domain.Entities;
 
 namespace ONE_Classics_Nexus.Application.Services
@@ -42,7 +45,7 @@ namespace ONE_Classics_Nexus.Application.Services
                 transmission: Normalize(command.Transmission),
                 drivetrain: Normalize(command.Drivetrain),
                 mileage: command.Mileage,
-                odometerUnit: NormalizeRequired(command.OdometerUnit),
+                odometerUnit: Normalize(command.OdometerUnit),
                 odometerStatus: Normalize(command.OdometerStatus),
                 exteriorColor: Normalize(command.ExteriorColor),
                 interiorColor: Normalize(command.InteriorColor),
@@ -59,7 +62,8 @@ namespace ONE_Classics_Nexus.Application.Services
 
             if (!string.IsNullOrWhiteSpace(command.VehicleStatus))
             {
-                vehicle.ChangeStatus(command.VehicleStatus, utcNow);
+                vehicle.VehicleStatus = VehicleStatuses.Normalize(command.VehicleStatus)
+                    ?? throw new ArgumentException("Unsupported vehicle status.", nameof(command.VehicleStatus));
             }
 
             var inserted = await _vehicleRepository.CreateAsync(vehicle, cancellationToken);
@@ -105,8 +109,12 @@ namespace ONE_Classics_Nexus.Application.Services
                 return null;
             }
 
-            var updatedCandidate = Vehicle.Rehydrate(
-                vehicleId: existing.VehicleId,
+            if (command.RowVersion <= 0 || command.RowVersion != existing.RowVersion)
+            {
+                throw new ConflictException($"Vehicle '{command.VehicleId}' was modified by another request.");
+            }
+
+            var updatedCandidate = Vehicle.Create(
                 vehicleTypeId: command.VehicleTypeId ?? existing.VehicleTypeId,
                 vin: Normalize(command.Vin),
                 year: command.Year,
@@ -123,7 +131,7 @@ namespace ONE_Classics_Nexus.Application.Services
                 transmission: Normalize(command.Transmission),
                 drivetrain: Normalize(command.Drivetrain),
                 mileage: command.Mileage,
-                odometerUnit: NormalizeRequired(command.OdometerUnit),
+                odometerUnit: Normalize(command.OdometerUnit) ?? existing.OdometerUnit,
                 odometerStatus: Normalize(command.OdometerStatus) ?? existing.OdometerStatus,
                 exteriorColor: Normalize(command.ExteriorColor),
                 interiorColor: Normalize(command.InteriorColor),
@@ -136,10 +144,16 @@ namespace ONE_Classics_Nexus.Application.Services
                 hasRedFlags: command.HasRedFlags,
                 notes: NormalizeLarge(command.Notes),
                 ownershipNotes: NormalizeLarge(command.OwnershipNotes),
-                vehicleStatus: Normalize(command.VehicleStatus) ?? existing.VehicleStatus,
-                rowVersion: existing.RowVersion,
-                createdAtUtc: existing.CreatedAtUtc,
-                updatedAtUtc: DateTime.UtcNow);
+                nowUtc: DateTime.UtcNow
+            );
+            // Set additional properties to preserve identity and concurrency
+            updatedCandidate.VehicleId = existing.VehicleId;
+            updatedCandidate.RowVersion = existing.RowVersion;
+            updatedCandidate.CreatedAtUtc = existing.CreatedAtUtc;
+            updatedCandidate.VehicleStatus = string.IsNullOrWhiteSpace(command.VehicleStatus)
+                ? existing.VehicleStatus
+                : VehicleStatuses.Normalize(command.VehicleStatus)
+                    ?? throw new ArgumentException("Unsupported vehicle status.", nameof(command.VehicleStatus));
 
             var updated = await _vehicleRepository.UpdateAsync(updatedCandidate, cancellationToken);
             return updated is null ? null : MapToDto(updated);
@@ -155,10 +169,15 @@ namespace ONE_Classics_Nexus.Application.Services
                 throw new ArgumentException("VehicleId cannot be empty.", nameof(vehicleId));
             }
 
-            var archived = await _vehicleRepository.ArchiveAsync(vehicleId, cancellationToken);
+            var archived = await _vehicleRepository.ArchiveAsync(vehicleId, expectedRowVersion, cancellationToken);
             if (!archived)
             {
-                throw new InvalidOperationException("Failed to archive vehicle.");
+                if (await _vehicleRepository.GetByIdAsync(vehicleId, cancellationToken) is null)
+                {
+                    throw new NotFoundException($"Vehicle '{vehicleId}' was not found.");
+                }
+
+                throw new ConflictException($"Vehicle '{vehicleId}' was modified by another request.");
             }
         }
 
@@ -168,25 +187,19 @@ namespace ONE_Classics_Nexus.Application.Services
         {
             ArgumentNullException.ThrowIfNull(query);
 
-            var page = GetOptionalInt(query, defaultValue: 1, "Page", "PageNumber");
-            var pageSize = GetOptionalInt(query, defaultValue: 25, "PageSize");
-            var make = GetOptionalString(query, "Make") ?? string.Empty;
-            var model = GetOptionalString(query, "Model") ?? string.Empty;
-            var year = GetOptionalNullableInt(query, "Year");
-            var titleStatus = GetOptionalString(query, "TitleStatus") ?? string.Empty;
-
-            (IReadOnlyList<Vehicle> items, int totalCount) = await _vehicleRepository.ListAsync(
-                page,
-                pageSize,
-                make,
-                model,
-                year,
-                titleStatus,
-                cancellationToken);
+            var page = query.PageNumber < 1 ? 1 : query.PageNumber;
+            var pageSize = query.PageSize is < 1 or > 200 ? 20 : query.PageSize;
+            var (items, totalCount) = await _vehicleRepository.SearchAsync(new SearchVehiclesRequest
+            {
+                Search = query.Search,
+                Page = page,
+                PageSize = pageSize,
+                SortBy = query.SortBy,
+                SortDirection = query.SortDescending ? "desc" : "asc"
+            }, cancellationToken);
 
             var dtoItems = items.Select(MapToListItemDto).ToList();
-
-            return CreatePagedResult(dtoItems, totalCount, page, pageSize);
+            return new PagedResult<VehicleListItemDto>(dtoItems, page, pageSize, totalCount);
         }
 
         private static VehicleListItemDto MapToListItemDto(Vehicle vehicle)
@@ -196,82 +209,9 @@ namespace ONE_Classics_Nexus.Application.Services
                 vehicle.Make ?? string.Empty,
                 vehicle.Model ?? string.Empty,
                 vehicle.Year,
-                vehicle.TitleStatus,
-                vehicle.HasRedFlags,
+                vehicle.Vin,
+                string.Equals(vehicle.VehicleStatus, VehicleStatuses.Archived, StringComparison.OrdinalIgnoreCase),
                 vehicle.RowVersion);
-        }
-
-        private static PagedResult<VehicleListItemDto> CreatePagedResult(
-            IReadOnlyList<VehicleListItemDto> items,
-            int totalCount,
-            int page,
-            int pageSize)
-        {
-            return new PagedResult<VehicleListItemDto>(items, page, pageSize, totalCount);
-        }
-
-        private static int GetOptionalInt(object source, int defaultValue, params string[] propertyNames)
-        {
-            foreach (var propertyName in propertyNames)
-            {
-                var property = source.GetType().GetProperty(propertyName);
-                if (property is null)
-                {
-                    continue;
-                }
-
-                var value = property.GetValue(source);
-                if (value is int intValue)
-                {
-                    return intValue;
-                }
-            }
-
-            return defaultValue;
-        }
-
-        private static int? GetOptionalNullableInt(object source, params string[] propertyNames)
-        {
-            foreach (var propertyName in propertyNames)
-            {
-                var property = source.GetType().GetProperty(propertyName);
-                if (property is null)
-                {
-                    continue;
-                }
-
-                var value = property.GetValue(source);
-                if (value is int intValue)
-                {
-                    return intValue;
-                }
-
-                if (value is int nullableIntValue)
-                {
-                    return nullableIntValue;
-                }
-            }
-
-            return null;
-        }
-
-        private static string? GetOptionalString(object source, params string[] propertyNames)
-        {
-            foreach (var propertyName in propertyNames)
-            {
-                var property = source.GetType().GetProperty(propertyName);
-                if (property is null)
-                {
-                    continue;
-                }
-
-                if (property.GetValue(source) is string value)
-                {
-                    return Normalize(value);
-                }
-            }
-
-            return null;
         }
 
         private static void ValidateCreate(CreateVehicleCommand command)
@@ -289,11 +229,6 @@ namespace ONE_Classics_Nexus.Application.Services
             if (string.IsNullOrWhiteSpace(command.Model))
             {
                 throw new ArgumentException("Model is required.", nameof(command.Model));
-            }
-
-            if (string.IsNullOrWhiteSpace(command.OdometerUnit))
-            {
-                throw new ArgumentException("OdometerUnit is required.", nameof(command.OdometerUnit));
             }
 
             if (command.Mileage < 0)
@@ -317,11 +252,6 @@ namespace ONE_Classics_Nexus.Application.Services
             if (string.IsNullOrWhiteSpace(command.Model))
             {
                 throw new ArgumentException("Model is required.", nameof(command.Model));
-            }
-
-            if (string.IsNullOrWhiteSpace(command.OdometerUnit))
-            {
-                throw new ArgumentException("OdometerUnit is required.", nameof(command.OdometerUnit));
             }
 
             if (command.Mileage < 0)
@@ -351,7 +281,7 @@ namespace ONE_Classics_Nexus.Application.Services
                 Engine = vehicle.Engine,
                 Transmission = vehicle.Transmission,
                 Mileage = vehicle.Mileage,
-                OdometerUnit = vehicle.OdometerUnit ?? string.Empty,
+                OdometerUnit = vehicle.OdometerUnit,
                 OdometerStatus = vehicle.OdometerStatus,
                 ExteriorColor = vehicle.ExteriorColor,
                 InteriorColor = vehicle.InteriorColor,

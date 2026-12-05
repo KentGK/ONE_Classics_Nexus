@@ -6,6 +6,18 @@ Here's the improved `README.md` file incorporating the new content while maintai
 
 This project is designed to provide a comprehensive solution for managing appraisals within a WinForms application. The following sections detail the architecture, components, and workflows of the Appraisal module.
 
+## Local database
+
+The API's default local connections target the MariaDB database `one_classics_nexus_test` on `localhost:3306`. Swagger requests use this database, so changes made through the API affect the test database. Configure credentials locally and use the standard ASP.NET Core configuration overrides (such as `ConnectionStrings__DefaultConnection` and `ConnectionStrings__MariaDb`) when a different connection is needed; environment variables take precedence over `appsettings.json`. If `MariaDb` is not configured, its connection factory uses `DefaultConnection`.
+
+### Client contacts
+
+Contact persistence matches the live `one_classics_nexus_test.client_contacts` schema: `display_name`, `first_name`, `last_name`, `title`, `department`, communication fields, lifecycle flags, `row_version`, and user-audit fields. No database migration is required. Older SQL exports and design baselines using `contact_name` / `contact_role` are not the runtime contract; inspect `SHOW CREATE TABLE client_contacts` before applying schema changes.
+
+Contact JSON uses `displayName` and `title`, not the nonexistent `contactType`, `jobTitle`, `contactName`, or `contactRole` fields. POST and PUT require `firstName` and `lastName` (up to 100 characters each), `email` (254), and `phone` (40). Optional fields are `displayName` (200, defaults to the full name), `title` (120), `department` (100), `alternatePhone` (40), `preferredContactMethod` (`EMAIL`, `PHONE`, `SMS`, `MAIL`, `OTHER`), `notes`, and `isPrimary`. PUT also accepts `isActive` and requires the `rowVersion` returned by GET. Stale updates return 409; a primary contact must be active. Contact ownership is not editable.
+
+For example, POST `/api/clients/{clientId}/contacts` with `{"firstName":"Ada","lastName":"Lovelace","title":"Owner","email":"ada@example.com","phone":"555-0100","isPrimary":false}`. Writes require an authenticated user ID for audit fields, following the existing client-write policy; absent identity returns 401 rather than writing a placeholder actor. POST generates the contact ID, timestamps, initial version and actor fields. GET and successful PUT return the stored fields, including lifecycle, version and audit information. Contact pickers continue to exclude inactive contacts. Request snapshots have no separate contact role or address because the live contact table has neither.
+
 ## Appraisal Module Map (`ONE_Classics_Nexus.WinForms`)
 
 This section documents the Appraisal module as it is currently hosted in the active WinForms shell architecture.

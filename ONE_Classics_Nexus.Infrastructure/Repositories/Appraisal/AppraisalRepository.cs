@@ -1,7 +1,9 @@
 using Dapper;
+using MySqlConnector;
 using ONE_Classics_Nexus.Application.Abstractions.Paging;
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.Exceptions;
+using ONE_Classics_Nexus.Domain.Entities;
 using ONE_Classics_Nexus.Infrastructure.Database;
 using System.Text;
 using AppraisalEntity = ONE_Classics_Nexus.Domain.Entities.Appraisal;
@@ -19,6 +21,40 @@ public sealed class AppraisalRepository : IAppraisalRepository
 
     public async Task<AppraisalEntity> InsertAsync(
         AppraisalEntity appraisal,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(appraisal);
+        await using var conn = _factory.Create();
+        await conn.OpenAsync(cancellationToken);
+        return await InsertAsync(appraisal, conn, null, cancellationToken);
+    }
+
+    public async Task<AppraisalEntity> CreateWithSnapshotAsync(
+        AppraisalEntity appraisal,
+        AppraisalSubjectSnapshot snapshot,
+        CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(appraisal);
+        ArgumentNullException.ThrowIfNull(snapshot);
+        if (appraisal.AppraisalId == Guid.Empty || snapshot.AppraisalId != appraisal.AppraisalId ||
+            snapshot.VehicleId != appraisal.VehicleId)
+        {
+            throw new ArgumentException("The snapshot must belong to the appraisal and its vehicle.", nameof(snapshot));
+        }
+
+        await using var conn = _factory.Create();
+        await conn.OpenAsync(cancellationToken);
+        await using var transaction = await conn.BeginTransactionAsync(cancellationToken);
+        await InsertAsync(appraisal, conn, transaction, cancellationToken);
+        await AppraisalSubjectSnapshotRepository.InsertAsync(snapshot, conn, transaction, cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return appraisal;
+    }
+
+    private static async Task<AppraisalEntity> InsertAsync(
+        AppraisalEntity appraisal,
+        MySqlConnection conn,
+        MySqlTransaction? transaction,
         CancellationToken cancellationToken)
     {
         if (appraisal is null) throw new ArgumentNullException(nameof(appraisal));
@@ -80,12 +116,10 @@ public sealed class AppraisalRepository : IAppraisalRepository
             );
             """;
 
-        await using var conn = _factory.Create();
-        await conn.OpenAsync(cancellationToken);
-
         await conn.ExecuteAsync(new CommandDefinition(
             sql,
-            ToParameters(appraisal),
+            ToParametersStatic(appraisal),
+            transaction: transaction,
             cancellationToken: cancellationToken));
 
         return appraisal;

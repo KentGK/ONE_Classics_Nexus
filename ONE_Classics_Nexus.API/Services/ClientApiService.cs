@@ -108,7 +108,7 @@ public sealed class ClientApiService(
         client.Phone = request.Phone;
         client.OrganizationName = request.OrganizationName;
         client.OrganizationType = request.OrganizationType;
-        client.StatusCode = request.StatusCode;
+        client.StatusCode = ClientStatusCodes.Normalize(request.StatusCode);
         client.AddressLine1 = request.AddressLine1;
         client.AddressLine2 = request.AddressLine2;
         client.City = request.City;
@@ -126,7 +126,7 @@ public sealed class ClientApiService(
     }
 
     /// <summary>
-    /// Resolves the acting user for the audit columns, which schema v2.0
+    /// Resolves the acting user for the audit columns, which schema v2.1
     /// declares NOT NULL. Fails closed rather than writing a placeholder id.
     /// </summary>
     private Guid RequireCurrentUserId() =>
@@ -153,10 +153,17 @@ public sealed class ClientApiService(
 
         var contact = ClientContact.Create(
             clientId: clientId,
-            firstName: request.ContactName,
-            jobTitle: request.ContactRole,
+            firstName: request.FirstName,
+            lastName: request.LastName,
             email: request.Email,
             phone: request.Phone,
+            createdByUserId: RequireCurrentUserId(),
+            displayName: request.DisplayName,
+            title: request.Title,
+            department: request.Department,
+            alternatePhone: request.AlternatePhone,
+            preferredContactMethod: request.PreferredContactMethod,
+            notes: request.Notes,
             isPrimary: request.IsPrimary);
 
         var createdContact = await _clientRepository.CreateContactAsync(
@@ -208,18 +215,38 @@ public sealed class ClientApiService(
             return false;
         }
 
-        contact.FirstName = request.ContactName;
-        contact.JobTitle = request.ContactRole;
-        contact.Email = request.Email;
-        contact.Phone = request.Phone;
+        if (contact.RowVersion != request.RowVersion)
+        {
+            throw new ONE_Classics_Nexus.Application.Exceptions.ConflictException("The contact has been modified. Reload it before saving.");
+        }
+
+        if (request.IsPrimary && !request.IsActive)
+        {
+            throw new ArgumentException("A primary contact must be active.", nameof(request));
+        }
+
+        contact.SetName(request.FirstName, request.LastName, request.DisplayName);
+        contact.Title = request.Title;
+        contact.Department = request.Department;
+        contact.Email = request.Email.Trim();
+        contact.Phone = request.Phone.Trim();
+        contact.AlternatePhone = request.AlternatePhone;
+        contact.PreferredContactMethod = request.PreferredContactMethod;
+        contact.Notes = request.Notes;
         contact.IsPrimary = request.IsPrimary;
-        contact.Touch();
+        contact.IsActive = request.IsActive;
+        contact.Touch(RequireCurrentUserId());
 
         var updatedContact = await _clientRepository.UpdateContactAsync(
             contact,
             cancellationToken);
 
-        return updatedContact is not null;
+        if (updatedContact is null)
+        {
+            throw new ONE_Classics_Nexus.Application.Exceptions.ConflictException("The contact has been modified. Reload it before saving.");
+        }
+
+        return true;
     }
 
     public Task<bool> DeleteContactAsync(
@@ -237,17 +264,25 @@ public sealed class ClientApiService(
     private static ClientContactResponse MapContactResponse(
         ClientContact contact)
     {
-        var contactName = $"{contact.FirstName} {contact.LastName}".Trim();
-
         return new ClientContactResponse(
             contact.ClientContactId,
             contact.ClientId,
-            contactName,
-            contact.JobTitle,
+            contact.DisplayName,
+            contact.FirstName,
+            contact.LastName,
+            contact.Title,
+            contact.Department,
             contact.Email,
             contact.Phone,
+            contact.AlternatePhone,
+            contact.PreferredContactMethod,
             contact.IsPrimary,
+            contact.IsActive,
+            contact.Notes,
+            contact.RowVersion,
             contact.CreatedAtUtc,
-            contact.UpdatedAtUtc);
+            contact.CreatedByUserId,
+            contact.UpdatedAtUtc,
+            contact.UpdatedByUserId);
     }
 }

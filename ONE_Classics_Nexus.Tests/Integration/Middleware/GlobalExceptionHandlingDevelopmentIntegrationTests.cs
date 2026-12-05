@@ -42,7 +42,8 @@ public sealed class GlobalExceptionHandlingDevelopmentIntegrationTests
             configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Missing ConnectionStrings:DefaultConnection for integration tests.");
 
-        var vehicleTypeId = await _db.GetAnyVehicleTypeIdAsync();
+        var vehicleTypeId = await _db.GetAnyVehicleTypeIdAsync(
+            TestContext.Current.CancellationToken);
         vehicleTypeId.Should().NotBeNull();
 
         using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
@@ -63,13 +64,18 @@ public sealed class GlobalExceptionHandlingDevelopmentIntegrationTests
 
         try
         {
-            var created = await client.PostAsJsonAsync("/api/vehicles", request);
+            var created = await client.PostAsJsonAsync(
+                "/api/vehicles", request, 
+                cancellationToken: TestContext.Current.CancellationToken);
             created.StatusCode.Should().BeOneOf(HttpStatusCode.Created, HttpStatusCode.OK);
 
-            var duplicate = await client.PostAsJsonAsync("/api/vehicles", request);
+            var duplicate = await client.PostAsJsonAsync(
+                "/api/vehicles", request, 
+                cancellationToken: TestContext.Current.CancellationToken);
             duplicate.StatusCode.Should().Be(HttpStatusCode.Conflict);
 
-            var body = await duplicate.Content.ReadAsStringAsync();
+            var body = await duplicate.Content.ReadAsStringAsync(
+                TestContext.Current.CancellationToken);
             using var doc = JsonDocument.Parse(body);
             var root = doc.RootElement;
 
@@ -89,7 +95,9 @@ public sealed class GlobalExceptionHandlingDevelopmentIntegrationTests
         {
             if (!string.IsNullOrEmpty(request.Vin))
             {
-                await _db.DeleteVehicleByVinAsync(request.Vin);
+                await _db.DeleteVehicleByVinAsync(
+                    request.Vin, 
+                    TestContext.Current.CancellationToken);
             }
         }
     }

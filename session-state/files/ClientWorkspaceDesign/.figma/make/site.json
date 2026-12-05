@@ -1,0 +1,10 @@
+{
+  "description": "Collect and manage client information efficiently through an intuitive form designed to streamline data entry and improve record accuracy.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

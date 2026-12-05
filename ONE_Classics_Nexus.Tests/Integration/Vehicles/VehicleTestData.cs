@@ -76,7 +76,7 @@ namespace ONE_Classics_Nexus.Tests.Integration.Vehicles
                 false,
                 "Integration test vehicle",
                 "Test ownership notes",
-                Vehicle.DefaultVehicleStatus,
+                "Active",
                 0,
                 now,
                 now);
@@ -125,15 +125,33 @@ namespace ONE_Classics_Nexus.Tests.Integration.Vehicles
             {
                 VehicleTypeId = vehicleTypeId,
                 Vin = GenerateVin(),
+                ChassisNumber = "CHS-TEST-001",
+                BodyNumber = "BDY-TEST-001",
+                EngineNumber = "ENG-TEST-001",
                 Year = 2020,
                 Make = "TestMake",
+                Marque = "TestMarque",
                 Model = "TestModel",
                 Trim = "Base",
+                SeriesName = "TestSeries",
                 BodyStyle = "Sedan",
                 Engine = "2.0L I4",
                 Transmission = "Automatic",
                 Drivetrain = "FWD",
-                Mileage = 1000
+                Mileage = 1000,
+                OdometerUnit = "miles",
+                OdometerStatus = "Actual",
+                ExteriorColor = "Blue",
+                InteriorColor = "Black",
+                TitleStatus = "Clean",
+                AuthenticityProfile = "Original",
+                OriginalityProfile = "Original",
+                RestorationLevel = "Full Restoration",
+                DocumentationLevel = "Extensive",
+                OverallConditionScore = 82.5m,
+                HasRedFlags = true,
+                Notes = "Vehicle integration test notes",
+                OwnershipNotes = "Single-owner test record"
             };
         }
 

@@ -298,7 +298,7 @@ revisions is `docs/04_Data/SQL/Clients/Update_Clients_To_v2.0.sql`.
 | updated_by_user_id       | CHAR(36)         | No       | Authenticated actor identifier.                              |
 | organization_name        | VARCHAR(200)     | Yes      | Legal or commonly used organization name.                    |
 | organization_type        | VARCHAR(100)     | Yes      | Organization classification.                                 |
-| Status_Code              | VARCHAR(20)      | No       | Active, Inactive, Archived. Defaults to Active. Stored in mixed case and displayed verbatim. |
+| Status_Code              | VARCHAR(20)      | No       | Active, Inactive, Merged. Defaults to Active. Stored in mixed case and displayed verbatim. |
 
 **Changes from v1.1**
 

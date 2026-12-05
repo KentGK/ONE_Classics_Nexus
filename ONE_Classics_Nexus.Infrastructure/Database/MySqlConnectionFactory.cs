@@ -1,9 +1,10 @@
 ﻿using Microsoft.Extensions.Configuration;
 using MySqlConnector;
+using System.Data;
 
 namespace ONE_Classics_Nexus.Infrastructure.Database;
 
-public sealed class MySqlConnectionFactory
+public sealed class MySqlConnectionFactory : IDbConnectionFactory
 {
     private readonly string _connectionString;
 
@@ -16,5 +17,20 @@ public sealed class MySqlConnectionFactory
     public MySqlConnection Create()
     {
         return new MySqlConnection(_connectionString);
+    }
+
+    public async Task<IDbConnection> CreateOpenConnectionAsync(CancellationToken cancellationToken = default)
+    {
+        var connection = Create();
+        try
+        {
+            await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
+            return connection;
+        }
+        catch
+        {
+            await connection.DisposeAsync().ConfigureAwait(false);
+            throw;
+        }
     }
 }

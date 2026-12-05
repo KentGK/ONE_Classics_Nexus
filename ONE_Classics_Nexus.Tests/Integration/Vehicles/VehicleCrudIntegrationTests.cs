@@ -1,4 +1,5 @@
 ﻿using FluentAssertions;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using ONE_Classics_Nexus.API.Contracts.Appraisals;
 using ONE_Classics_Nexus.API.Contracts.Inspections;
@@ -23,6 +24,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         _client = factory.CreateClient();
 
         var configuration = new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: true)
             .AddJsonFile("appsettings.Test.json", optional: true)
             .AddEnvironmentVariables()
@@ -47,30 +49,69 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var created = await CreateVehicleAsync(request);
 
             created.VehicleId.Should().NotBeEmpty();
+            created.VehicleTypeId.Should().Be(request.VehicleTypeId);
             created.Vin.Should().Be(request.Vin);
+            created.ChassisNumber.Should().Be(request.ChassisNumber);
+            created.BodyNumber.Should().Be(request.BodyNumber);
+            created.EngineNumber.Should().Be(request.EngineNumber);
             created.Year.Should().Be(request.Year);
             created.Make.Should().Be(request.Make);
+            created.Marque.Should().Be(request.Marque);
             created.Model.Should().Be(request.Model);
             created.Trim.Should().Be(request.Trim);
+            created.SeriesName.Should().Be(request.SeriesName);
             created.BodyStyle.Should().Be(request.BodyStyle);
             created.Engine.Should().Be(request.Engine);
             created.Transmission.Should().Be(request.Transmission);
             created.Drivetrain.Should().Be(request.Drivetrain);
             created.Mileage.Should().Be(request.Mileage);
+            created.OdometerUnit.Should().Be(request.OdometerUnit);
+            created.OdometerStatus.Should().Be(request.OdometerStatus);
+            created.ExteriorColor.Should().Be(request.ExteriorColor);
+            created.InteriorColor.Should().Be(request.InteriorColor);
+            created.TitleStatus.Should().Be(request.TitleStatus);
+            created.AuthenticityProfile.Should().Be(request.AuthenticityProfile);
+            created.OriginalityProfile.Should().Be(request.OriginalityProfile);
+            created.RestorationLevel.Should().Be(request.RestorationLevel);
+            created.DocumentationLevel.Should().Be(request.DocumentationLevel);
+            created.OverallConditionScore.Should().Be(request.OverallConditionScore);
+            created.HasRedFlags.Should().Be(request.HasRedFlags);
+            created.Notes.Should().Be(request.Notes);
+            created.OwnershipNotes.Should().Be(request.OwnershipNotes);
 
             var dbRow = await _db.GetVehicleRowAsync(created.VehicleId);
 
             dbRow.Should().NotBeNull("the API returned a vehicle ID, so the row should exist in the test database");
 
             dbRow!.Vin.Should().Be(request.Vin);
+            dbRow.Vehicle_Type_Id.Should().Be(request.VehicleTypeId);
+            dbRow.Chassis_Number.Should().Be(request.ChassisNumber);
+            dbRow.Body_Number.Should().Be(request.BodyNumber);
+            dbRow.Engine_Number.Should().Be(request.EngineNumber);
             dbRow.Year.Should().Be(request.Year);
             dbRow.Make.Should().Be(request.Make);
+            dbRow.Marque.Should().Be(request.Marque);
             dbRow.Model.Should().Be(request.Model);
             dbRow.Trim.Should().Be(request.Trim);
+            dbRow.Series_Name.Should().Be(request.SeriesName);
+            dbRow.Body_Style.Should().Be(request.BodyStyle);
             dbRow.Engine.Should().Be(request.Engine);
             dbRow.Transmission.Should().Be(request.Transmission);
             dbRow.Drivetrain.Should().Be(request.Drivetrain);
             dbRow.Mileage.Should().Be(request.Mileage);
+            dbRow.Odometer_Unit.Should().Be(request.OdometerUnit);
+            dbRow.Odometer_Status.Should().Be(request.OdometerStatus);
+            dbRow.Exterior_Color.Should().Be(request.ExteriorColor);
+            dbRow.Interior_Color.Should().Be(request.InteriorColor);
+            dbRow.Title_Status.Should().Be(request.TitleStatus);
+            dbRow.Authenticity_Profile.Should().Be(request.AuthenticityProfile);
+            dbRow.Originality_Profile.Should().Be(request.OriginalityProfile);
+            dbRow.Restoration_Level.Should().Be(request.RestorationLevel);
+            dbRow.Documentation_Level.Should().Be(request.DocumentationLevel);
+            dbRow.Overall_Condition_Score.Should().Be(request.OverallConditionScore);
+            dbRow.Has_Red_Flags.Should().Be(request.HasRedFlags);
+            dbRow.Notes.Should().Be(request.Notes);
+            dbRow.Ownership_Notes.Should().Be(request.OwnershipNotes);
         }
         finally
         {
@@ -81,20 +122,35 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         }
     }
 
-    [Fact(DisplayName = "VC-C-002 Create vehicle missing VIN returns validation error")]
-    public async Task VC_C_002_CreateVehicle_MissingVin_ShouldReturnBadRequest()
+    [Fact(DisplayName = "VC-C-002 Create vehicle without VIN persists a null VIN")]
+    public async Task VC_C_002_CreateVehicle_WithoutVin_ShouldPersistNullVin()
     {
         var vehicleTypeId = Guid.NewGuid();
         var request = VehicleTestData.CreateValidRequest(vehicleTypeId);
         request.Vin = string.Empty;
+        var vehicleId = Guid.Empty;
 
-        var response = await _client.PostAsJsonAsync("/api/vehicles", request);
+        try
+        {
+            var response = await PostVehicleAsync(request);
+            response.StatusCode.Should().Be(HttpStatusCode.Created);
 
-        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            var created = await response.Content.ReadAsAsync<VehicleResponse>();
+            created.Should().NotBeNull();
+            vehicleId = created!.VehicleId;
+            created.Vin.Should().BeNull();
 
-        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>();
-        problem.Should().NotBeNull();
-        problem!.Status.Should().Be((int)HttpStatusCode.BadRequest);
+            var dbRow = await _db.GetVehicleRowAsync(vehicleId);
+            dbRow.Should().NotBeNull();
+            dbRow!.Vin.Should().BeNull();
+        }
+        finally
+        {
+            if (vehicleId != Guid.Empty)
+            {
+                await _db.DeleteVehicleAsync(vehicleId);
+            }
+        }
     }
 
     [Fact(DisplayName = "VC-C-003 Create vehicle duplicate VIN is rejected")]
@@ -107,17 +163,17 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
 
         try
         {
-            var first = await _client.PostAsJsonAsync("/api/vehicles", request);
+            var first = await PostVehicleAsync(request);
             first.StatusCode.Should().BeOneOf(HttpStatusCode.Created, HttpStatusCode.OK);
 
-            var second = await _client.PostAsJsonAsync("/api/vehicles", request);
+            var second = await PostVehicleAsync(request);
 
             second.StatusCode.Should().BeOneOf(
                 HttpStatusCode.BadRequest,
                 HttpStatusCode.Conflict,
                 HttpStatusCode.InternalServerError);
 
-            var count = await _db.CountByVinAsync(vin);
+            var count = await _db.CountByVinAsync(vin, TestContext.Current.CancellationToken);
             count.Should().Be(1);
         }
         finally
@@ -137,12 +193,12 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
 
         try
         {
-            var first = await _client.PostAsJsonAsync("/api/vehicles", request);
+            var first = await PostVehicleAsync(request);
             first.StatusCode.Should().BeOneOf(
                 HttpStatusCode.Created,
                 HttpStatusCode.OK);
 
-            var second = await _client.PostAsJsonAsync("/api/vehicles", request);
+            var second = await PostVehicleAsync(request);
 
             second.StatusCode.Should().Be(
                 HttpStatusCode.Conflict,
@@ -163,7 +219,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             ?? throw new InvalidOperationException("The generated vehicle test request must contain a VIN.");
         request.Mileage = -1;
 
-        var response = await _client.PostAsJsonAsync("/api/vehicles", request);
+        var response = await PostVehicleAsync(request);
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
@@ -171,8 +227,8 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         count.Should().Be(0);
     }
 
-    [Fact(DisplayName = "VC-C-011 Create vehicle with unsupported documentation level returns validation error")]
-    public async Task VC_C_011_CreateVehicle_UnsupportedDocumentationLevel_ShouldReturnBadRequest()
+    [Fact(DisplayName = "VC-C-011 Create vehicle with legacy documentation level normalizes")]
+    public async Task VC_C_011_CreateVehicle_LegacyDocumentationLevel_ShouldNormalize()
     {
         var vehicleTypeId = Guid.NewGuid();
         var request = VehicleTestData.CreateValidRequest(vehicleTypeId);
@@ -180,12 +236,16 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             ?? throw new InvalidOperationException("The generated vehicle test request must contain a VIN.");
         request.DocumentationLevel = "Complete";
 
-        var response = await _client.PostAsJsonAsync("/api/vehicles", request);
+        try
+        {
+            var created = await CreateVehicleAsync(request);
 
-        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-
-        var count = await _db.CountByVinAsync(vin);
-        count.Should().Be(0);
+            created.DocumentationLevel.Should().Be("Exceptional");
+        }
+        finally
+        {
+            await _db.DeleteVehicleByVinAsync(vin);
+        }
     }
 
     [Fact(DisplayName = "VC-C-012 Create vehicle with unsupported authenticity profile returns validation error")]
@@ -197,7 +257,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             ?? throw new InvalidOperationException("The generated vehicle test request must contain a VIN.");
         request.AuthenticityProfile = "Factory Certified";
 
-        var response = await _client.PostAsJsonAsync("/api/vehicles", request);
+        var response = await PostVehicleAsync(request);
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
@@ -214,12 +274,22 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             ?? throw new InvalidOperationException("The generated vehicle test request must contain a VIN.");
         request.RestorationLevel = "Partial";
 
-        var response = await _client.PostAsJsonAsync("/api/vehicles", request);
+        try
+        {
+            var response = await PostVehicleAsync(request);
 
-        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+            problem.Should().NotBeNull();
+            problem!.Errors.Should().ContainKey(nameof(CreateVehicleRequest.RestorationLevel));
 
-        var count = await _db.CountByVinAsync(vin);
-        count.Should().Be(0);
+            var count = await _db.CountByVinAsync(vin);
+            count.Should().Be(0);
+        }
+        finally
+        {
+            await _db.DeleteVehicleByVinAsync(vin);
+        }
     }
 
     [Fact(DisplayName = "VC-C-009 Create vehicle with unsupported originality profile returns validation error")]
@@ -231,7 +301,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             ?? throw new InvalidOperationException("The generated vehicle test request must contain a VIN.");
         request.OriginalityProfile = "Survivor";
 
-        var response = await _client.PostAsJsonAsync("/api/vehicles", request);
+        var response = await PostVehicleAsync(request);
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
@@ -248,7 +318,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             ?? throw new InvalidOperationException("The generated vehicle test request must contain a VIN.");
         request.TitleStatus = "Lien";
 
-        var response = await _client.PostAsJsonAsync("/api/vehicles", request);
+        var response = await PostVehicleAsync(request);
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
@@ -265,7 +335,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             ?? throw new InvalidOperationException("The generated vehicle test request must contain a VIN.");
         request.OdometerStatus = "Estimated";
 
-        var response = await _client.PostAsJsonAsync("/api/vehicles", request);
+        var response = await PostVehicleAsync(request);
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
@@ -282,12 +352,95 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             ?? throw new InvalidOperationException("The generated vehicle test request must contain a VIN.");
         request.OdometerUnit = "km";
 
-        var response = await _client.PostAsJsonAsync("/api/vehicles", request);
+        try
+        {
+            var response = await PostVehicleAsync(request);
+
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+            problem.Should().NotBeNull();
+            problem!.Errors.Should().ContainKey(nameof(CreateVehicleRequest.OdometerUnit));
+
+            var count = await _db.CountByVinAsync(vin);
+            count.Should().Be(0);
+        }
+        finally
+        {
+            await _db.DeleteVehicleByVinAsync(vin);
+        }
+    }
+
+    [Theory]
+    [InlineData("km")]
+    [InlineData("mi")]
+    [InlineData("league")]
+    public async Task UpdateVehicle_UnsupportedOdometerUnit_ShouldReturnValidationError(string unit)
+    {
+        var request = VehicleTestData.CreateValidUpdate(VehicleTestData.GenerateVin());
+        request.OdometerUnit = unit;
+
+        var response = await _client.PutAsJsonAsync($"/api/vehicles/{Guid.NewGuid()}", request);
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+        problem.Should().NotBeNull();
+        problem!.Errors.Should().ContainKey(nameof(UpdateVehicleRequest.OdometerUnit));
+    }
 
-        var count = await _db.CountByVinAsync(vin);
-        count.Should().Be(0);
+    [Fact]
+    public async Task UpdateVehicle_UnsupportedRestorationLevel_ShouldReturnValidationErrorWithoutUpdating()
+    {
+        var createRequest = VehicleTestData.CreateValidRequest(Guid.NewGuid());
+        var vin = VehicleTestData.GetRequiredVin(createRequest);
+
+        try
+        {
+            var created = await CreateVehicleAsync(createRequest);
+            var request = VehicleTestData.CreateValidUpdate(vin, created.RowVersion);
+            request.RestorationLevel = "Partial";
+
+            var response = await _client.PutAsJsonAsync($"/api/vehicles/{created.VehicleId}", request);
+
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+            problem.Should().NotBeNull();
+            problem!.Errors.Should().ContainKey(nameof(UpdateVehicleRequest.RestorationLevel));
+
+            var unchanged = await GetVehicleAsync(created.VehicleId);
+            unchanged.RestorationLevel.Should().Be(created.RestorationLevel);
+            unchanged.RowVersion.Should().Be(created.RowVersion);
+        }
+        finally
+        {
+            await _db.DeleteVehicleByVinAsync(vin);
+        }
+    }
+
+    [Fact]
+    public async Task UpdateVehicle_AllowedOdometerUnit_ShouldPersistCanonicalValue()
+    {
+        var createRequest = VehicleTestData.CreateValidRequest(Guid.NewGuid());
+        var vin = VehicleTestData.GetRequiredVin(createRequest);
+
+        try
+        {
+            var created = await CreateVehicleAsync(createRequest);
+            var request = VehicleTestData.CreateValidUpdate(vin, created.RowVersion);
+            request.VehicleTypeId = null;
+            request.OdometerUnit = "KILOMETERS";
+            request.RestorationLevel = "  preserved  ";
+
+            var response = await _client.PutAsJsonAsync($"/api/vehicles/{created.VehicleId}", request);
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
+            var updated = await GetVehicleAsync(created.VehicleId);
+            updated.OdometerUnit.Should().Be("kilometers");
+            updated.RestorationLevel.Should().Be("Preserved");
+        }
+        finally
+        {
+            await _db.DeleteVehicleByVinAsync(vin);
+        }
     }
 
     [Fact(DisplayName = "VC-R-001 Get existing vehicle by id returns exact data")]
@@ -346,8 +499,10 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         Guid secondVehicleId = Guid.Empty;
         Guid firstAppraisalId = Guid.Empty;
         Guid secondAppraisalId = Guid.Empty;
+        Guid additionalAppraisalId = Guid.Empty;
         Guid firstInspectionId = Guid.Empty;
         Guid secondInspectionId = Guid.Empty;
+        Guid additionalInspectionId = Guid.Empty;
 
         try
         {
@@ -363,11 +518,17 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var secondAppraisal = await CreateAppraisalAsync(secondVehicleId);
             secondAppraisalId = secondAppraisal.AppraisalId;
 
+            var additionalAppraisal = await CreateAppraisalAsync(firstVehicleId);
+            additionalAppraisalId = additionalAppraisal.AppraisalId;
+
             var firstInspection = await CreateInspectionAsync(firstAppraisalId);
             firstInspectionId = firstInspection.InspectionId;
 
             var secondInspection = await CreateInspectionAsync(secondAppraisalId);
             secondInspectionId = secondInspection.InspectionId;
+
+            var additionalInspection = await CreateInspectionAsync(additionalAppraisalId);
+            additionalInspectionId = additionalInspection.InspectionId;
 
             var response = await _client.GetAsync($"/api/vehicles/{firstVehicleId}/inspections");
 
@@ -375,9 +536,10 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
 
             var payload = await response.Content.ReadAsAsync<InspectionListResponse>();
             payload.Should().NotBeNull();
-            payload!.Items.Should().Contain(item => item.InspectionId == firstInspectionId);
+            payload!.Items.Should().HaveCount(2);
+            payload.Items.Should().Contain(item => item.InspectionId == firstInspectionId && item.AppraisalId == firstAppraisalId);
+            payload.Items.Should().Contain(item => item.InspectionId == additionalInspectionId && item.AppraisalId == additionalAppraisalId);
             payload.Items.Should().NotContain(item => item.InspectionId == secondInspectionId);
-            payload.Items.Should().OnlyContain(item => item.AppraisalId == firstAppraisalId);
         }
         finally
         {
@@ -391,6 +553,11 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
                 await _db.DeleteInspectionAsync(secondInspectionId);
             }
 
+            if (additionalInspectionId != Guid.Empty)
+            {
+                await _db.DeleteInspectionAsync(additionalInspectionId);
+            }
+
             if (firstAppraisalId != Guid.Empty)
             {
                 await _db.DeleteAppraisalAsync(firstAppraisalId);
@@ -401,8 +568,35 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
                 await _db.DeleteAppraisalAsync(secondAppraisalId);
             }
 
+            if (additionalAppraisalId != Guid.Empty)
+            {
+                await _db.DeleteAppraisalAsync(additionalAppraisalId);
+            }
+
             await CleanupVehicleAsync(firstVehicleId, firstVin);
             await CleanupVehicleAsync(secondVehicleId, secondVin);
+        }
+    }
+
+    [Fact]
+    public async Task GetInspectionsByVehicleId_WithoutInspections_ShouldReturnEmptyList()
+    {
+        var request = VehicleTestData.CreateValidRequest(Guid.NewGuid());
+        var vin = VehicleTestData.GetRequiredVin(request);
+
+        try
+        {
+            var vehicle = await CreateVehicleAsync(request);
+            var response = await _client.GetAsync($"/api/vehicles/{vehicle.VehicleId}/inspections");
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
+            var payload = await response.Content.ReadAsAsync<InspectionListResponse>();
+            payload.Should().NotBeNull();
+            payload!.Items.Should().BeEmpty();
+        }
+        finally
+        {
+            await _db.DeleteVehicleByVinAsync(vin);
         }
     }
 
@@ -537,6 +731,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var current = await GetVehicleAsync(vehicleId);
 
             var updateRequest = VehicleTestData.CreateValidUpdate(vin, current.RowVersion);
+            updateRequest.VehicleTypeId = current.VehicleTypeId;
 
             var updateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", updateRequest);
             updateResponse.StatusCode.Should().BeOneOf(HttpStatusCode.OK, HttpStatusCode.NoContent);
@@ -610,7 +805,8 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var second = await CreateVehicleAsync(secondRequest);
             secondId = second.VehicleId;
 
-            var duplicateUpdate = VehicleTestData.CreateValidUpdate(firstVin);
+            var duplicateUpdate = VehicleTestData.CreateValidUpdate(firstVin, second.RowVersion);
+            duplicateUpdate.VehicleTypeId = second.VehicleTypeId;
 
             var response = await _client.PutAsJsonAsync($"/api/vehicles/{secondId}", duplicateUpdate);
 
@@ -711,12 +907,17 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
 
             var targetAppraisalCount = await _db.CountAppraisalsByVehicleAsync(targetVehicleId);
             targetAppraisalCount.Should().BeGreaterThan(0);
+
+            var snapshot = await _db.GetSnapshotByAppraisalIdAsync(appraisalId);
+            snapshot.Should().NotBeNull();
+            snapshot!.Vehicle_Id.Should().Be(sourceVehicleId.ToString());
         }
         finally
         {
             if (appraisalId != Guid.Empty)
             {
                 await _db.DeleteInspectionsByAppraisalAsync(appraisalId);
+                await _db.DeleteAppraisalAsync(appraisalId);
             }
 
             await CleanupVehicleAsync(sourceVehicleId, sourceVin);
@@ -861,6 +1062,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var current = await GetVehicleAsync(vehicleId);
 
             var updateRequest = VehicleTestData.CreateValidUpdate(createVin, current.RowVersion);
+            updateRequest.VehicleTypeId = current.VehicleTypeId;
 
             var updateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", updateRequest);
             updateResponse.StatusCode.Should().BeOneOf(HttpStatusCode.OK, HttpStatusCode.NoContent);
@@ -868,6 +1070,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var updated = await GetVehicleAsync(vehicleId);
 
             updated.VehicleId.Should().Be(vehicleId);
+            updated.VehicleTypeId.Should().Be(current.VehicleTypeId);
             updated.Vin.Should().Be(updateRequest.Vin);
             updated.Year.Should().Be(updateRequest.Year);
             updated.Make.Should().Be(updateRequest.Make);
@@ -880,6 +1083,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             updated.Mileage.Should().Be(updateRequest.Mileage);
 
             var staleUpdateRequest = VehicleTestData.CreateValidUpdate(createVin, current.RowVersion);
+            staleUpdateRequest.VehicleTypeId = current.VehicleTypeId;
             staleUpdateRequest.Make = "StaleUpdate";
 
             var staleUpdateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", staleUpdateRequest);
@@ -907,7 +1111,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             Mileage = -1
         };
 
-        var response = await _client.PostAsJsonAsync("/api/vehicles", request);
+        var response = await PostVehicleAsync(request);
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
@@ -1071,16 +1275,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
 
     private async Task<VehicleResponse> CreateVehicleAsync(ONE_Classics_Nexus.API.Contracts.Vehicles.CreateVehicleRequest request)
     {
-        if (request.VehicleTypeId == Guid.Empty)
-        {
-            var vehicleTypeId = await _db.GetAnyVehicleTypeIdAsync();
-            if (vehicleTypeId.HasValue)
-            {
-                request.VehicleTypeId = vehicleTypeId.Value;
-            }
-        }
-
-        var response = await _client.PostAsJsonAsync("/api/vehicles", request);
+        var response = await PostVehicleAsync(request);
         var body = await response.Content.ReadAsStringAsync();
 
         response.StatusCode.Should().Match(
@@ -1092,6 +1287,14 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         created!.VehicleId.Should().NotBeEmpty();
 
         return created;
+    }
+
+    private async Task<HttpResponseMessage> PostVehicleAsync(CreateVehicleRequest request)
+    {
+        request.VehicleTypeId = await _db.GetAnyVehicleTypeIdAsync()
+            ?? throw new InvalidOperationException("The test database must contain at least one vehicle type.");
+
+        return await _client.PostAsJsonAsync("/api/vehicles", request);
     }
 
     private async Task<VehicleResponse> GetVehicleAsync(Guid vehicleId)
@@ -1142,10 +1345,12 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
     private async Task<InspectionResponse> CreateInspectionAsync(Guid appraisalId)
     {
         var now = DateTime.UtcNow;
+        var inspectionTemplateId = await _db.GetAnyInspectionTemplateIdAsync()
+            ?? throw new InvalidOperationException("The test database must contain at least one inspection template.");
 
         var request = new CreateInspectionRequest(
             appraisalId,
-            Guid.Parse("11111111-1111-1111-1111-111111111111"),
+            inspectionTemplateId,
             null,
             "Standard",
             "Draft",

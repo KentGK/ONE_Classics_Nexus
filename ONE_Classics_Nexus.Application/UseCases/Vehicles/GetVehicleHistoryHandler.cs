@@ -106,7 +106,7 @@ public sealed class GetVehicleHistoryHandler
                     events.Add(new VehicleHistoryEventDto(
                         EventType: "InspectionCreated",
                         OccurredAtUtc: inspection.CreatedAtUtc,
-                        Description: $"Inspection created with status '{inspection.Status}'.",
+                        Description: $"Inspection created with type '{inspection.InspectionType}'.",
                         AppraisalId: appraisal.AppraisalId,
                         InspectionId: inspection.InspectionId));
 
@@ -115,7 +115,7 @@ public sealed class GetVehicleHistoryHandler
                         events.Add(new VehicleHistoryEventDto(
                             EventType: "InspectionUpdated",
                             OccurredAtUtc: inspection.UpdatedAtUtc,
-                            Description: $"Inspection updated with status '{inspection.Status}'.",
+                            Description: $"Inspection updated with type '{inspection.InspectionType}'.",
                             AppraisalId: appraisal.AppraisalId,
                             InspectionId: inspection.InspectionId));
                     }

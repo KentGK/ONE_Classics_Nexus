@@ -1,7 +1,12 @@
 using FluentAssertions;
 using Microsoft.Extensions.Configuration;
+using MySqlConnector;
 using ONE_Classics_Nexus.API.Contracts.Appraisals;
 using ONE_Classics_Nexus.API.Contracts.Vehicles;
+using ONE_Classics_Nexus.Domain.Entities;
+using ONE_Classics_Nexus.Infrastructure.Database;
+using ONE_Classics_Nexus.Infrastructure.Repositories.Appraisal;
+using ONE_Classics_Nexus.Infrastructure.Repositories.Vehicle;
 using ONE_Classics_Nexus.Tests.Integration.Infrastructure;
 using System.Net;
 using System.Net.Http.Json;
@@ -12,12 +17,14 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
 {
     private readonly HttpClient _client;
     private readonly TestDatabaseHelper _db;
+    private readonly MySqlConnectionFactory _connectionFactory;
 
     public VehicleSnapshotIntegrityIntegrationTests(NexusApiFactory factory)
     {
         _client = factory.CreateClient();
 
         var configuration = new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: true)
             .AddJsonFile("appsettings.Test.json", optional: true)
             .AddEnvironmentVariables()
@@ -29,12 +36,14 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
                 "Missing ConnectionStrings:DefaultConnection for integration tests.");
 
         _db = new TestDatabaseHelper(connectionString);
+        _connectionFactory = new MySqlConnectionFactory(configuration);
     }
 
     [Fact(DisplayName = "VSI-001 Create appraisal from vehicle creates subject snapshot")]
     public async Task CreateAppraisal_FromVehicle_CreatesSubjectSnapshot()
     {
-        var vehicleTypeId = Guid.NewGuid();
+        var vehicleTypeId = await _db.GetAnyVehicleTypeIdAsync(TestContext.Current.CancellationToken)
+            ?? throw new InvalidOperationException("The test database must contain at least one vehicle type.");
         var vehicleRequest = VehicleTestData.CreateValidRequest(vehicleTypeId);
         var vin = VehicleTestData.GetRequiredVin(vehicleRequest);
 
@@ -56,12 +65,62 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
             snapshot.Appraisal_Id.Should().Be(appraisalId.ToString());
             snapshot.Vin.Should().Be(vin);
             snapshot.Snapshot_Status.Should().Be("Draft");
+
+            var repository = new AppraisalSubjectSnapshotRepository(_connectionFactory);
+            var persistedSnapshot = await repository.GetByAppraisalIdAsync(appraisalId, TestContext.Current.CancellationToken);
+            persistedSnapshot.Should().NotBeNull();
+            persistedSnapshot!.AppraisalId.Should().Be(appraisalId);
+            persistedSnapshot.VehicleId.Should().Be(vehicleId);
+            persistedSnapshot.Vin.Should().Be(vin);
+            persistedSnapshot.SnapshotStatus.Should().Be("Draft");
         }
         finally
         {
             if (appraisalId != Guid.Empty)
             {
                 await _db.DeleteInspectionsByAppraisalAsync(appraisalId);
+                await _db.DeleteAppraisalAsync(appraisalId);
+            }
+
+            await CleanupVehicleAsync(vehicleId, vin);
+        }
+    }
+
+    [Fact(DisplayName = "Appraisal creation rolls back when snapshot insertion fails")]
+    public async Task CreateAppraisal_WhenSnapshotInsertFails_RollsBackAppraisal()
+    {
+        var cancellationToken = TestContext.Current.CancellationToken;
+        var vehicleTypeId = await _db.GetAnyVehicleTypeIdAsync(cancellationToken)
+            ?? throw new InvalidOperationException("The test database must contain at least one vehicle type.");
+        var request = VehicleTestData.CreateValidRequest(vehicleTypeId);
+        var vin = VehicleTestData.GetRequiredVin(request);
+        var vehicleId = Guid.Empty;
+        var appraisalId = Guid.Empty;
+
+        try
+        {
+            var createdVehicle = await CreateVehicleAsync(request);
+            vehicleId = createdVehicle.VehicleId;
+            var vehicleRepository = new VehicleRepository(_connectionFactory);
+            var vehicle = await vehicleRepository.GetByIdAsync(vehicleId, cancellationToken);
+            vehicle.Should().NotBeNull();
+
+            var appraisal = Appraisal.Create(vehicleId);
+            appraisalId = appraisal.AppraisalId;
+            var snapshot = AppraisalSubjectSnapshot.CreateDraft(appraisalId, vehicle!);
+            snapshot.Approve(Guid.NewGuid());
+
+            var appraisalRepository = new AppraisalRepository(_connectionFactory);
+            Func<Task> create = async () => await appraisalRepository.CreateWithSnapshotAsync(appraisal, snapshot, cancellationToken);
+            var error = await create.Should().ThrowAsync<MySqlException>();
+            error.Which.Number.Should().Be(1452);
+            (await appraisalRepository.GetByIdAsync(appraisalId, cancellationToken)).Should().BeNull();
+            (await _db.GetSnapshotByAppraisalIdAsync(appraisalId, cancellationToken)).Should().BeNull();
+        }
+        finally
+        {
+            if (appraisalId != Guid.Empty)
+            {
                 await _db.DeleteAppraisalAsync(appraisalId);
             }
 
@@ -72,7 +131,8 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
     [Fact(DisplayName = "VSI-002 Vehicle update after snapshot approval does not change snapshot")]
     public async Task VehicleUpdate_AfterSnapshotApproval_DoesNotChangeSnapshot()
     {
-        var vehicleTypeId = Guid.NewGuid();
+        var vehicleTypeId = await _db.GetAnyVehicleTypeIdAsync(TestContext.Current.CancellationToken)
+            ?? throw new InvalidOperationException("The test database must contain at least one vehicle type.");
         var vehicleRequest = VehicleTestData.CreateValidRequest(vehicleTypeId);
         var vin = VehicleTestData.GetRequiredVin(vehicleRequest);
 
@@ -87,18 +147,18 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
             var appraisal = await CreateAppraisalAsync(vehicleId);
             appraisalId = appraisal.AppraisalId;
 
-            var originalSnapshot = await _db.GetSnapshotByAppraisalIdAsync(appraisalId);
+            var originalSnapshot = await _db.GetSnapshotByAppraisalIdAsync(appraisalId, TestContext.Current.CancellationToken);
             originalSnapshot.Should().NotBeNull();
 
-            await _db.SetSnapshotStatusAsync(appraisalId, "Approved");
+            await _db.SetSnapshotStatusAsync(appraisalId, "Approved", TestContext.Current.CancellationToken);
 
             var current = await GetVehicleAsync(vehicleId);
             var updateRequest = BuildUpdateRequest(current, make: "UpdatedMasterMake");
 
-            var updateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", updateRequest);
+            var updateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", updateRequest, cancellationToken: TestContext.Current.CancellationToken);
             updateResponse.StatusCode.Should().BeOneOf(HttpStatusCode.OK, HttpStatusCode.NoContent);
 
-            var snapshotAfterVehicleUpdate = await _db.GetSnapshotByAppraisalIdAsync(appraisalId);
+            var snapshotAfterVehicleUpdate = await _db.GetSnapshotByAppraisalIdAsync(appraisalId, TestContext.Current.CancellationToken);
             snapshotAfterVehicleUpdate.Should().NotBeNull();
             snapshotAfterVehicleUpdate!.Make.Should().Be(originalSnapshot!.Make);
             snapshotAfterVehicleUpdate.Vin.Should().Be(originalSnapshot.Vin);
@@ -108,8 +168,8 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
         {
             if (appraisalId != Guid.Empty)
             {
-                await _db.DeleteInspectionsByAppraisalAsync(appraisalId);
-                await _db.DeleteAppraisalAsync(appraisalId);
+                await _db.DeleteInspectionsByAppraisalAsync(appraisalId, TestContext.Current.CancellationToken);
+                await _db.DeleteAppraisalAsync(appraisalId, TestContext.Current.CancellationToken);
             }
 
             await CleanupVehicleAsync(vehicleId, vin);
@@ -119,7 +179,8 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
     [Fact(DisplayName = "VSI-003 Snapshot refresh for draft appraisal requires explicit action")]
     public async Task SnapshotRefresh_DraftAppraisal_RequiresExplicitAction()
     {
-        var vehicleTypeId = Guid.NewGuid();
+        var vehicleTypeId = await _db.GetAnyVehicleTypeIdAsync(TestContext.Current.CancellationToken)
+            ?? throw new InvalidOperationException("The test database must contain at least one vehicle type.");
         var vehicleRequest = VehicleTestData.CreateValidRequest(vehicleTypeId);
         var vin = VehicleTestData.GetRequiredVin(vehicleRequest);
 
@@ -134,16 +195,18 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
             var appraisal = await CreateAppraisalAsync(vehicleId);
             appraisalId = appraisal.AppraisalId;
 
-            var snapshotBeforeUpdate = await _db.GetSnapshotByAppraisalIdAsync(appraisalId);
+            var snapshotBeforeUpdate = await _db.GetSnapshotByAppraisalIdAsync(
+                appraisalId, 
+                TestContext.Current.CancellationToken);
             snapshotBeforeUpdate.Should().NotBeNull();
 
             var current = await GetVehicleAsync(vehicleId);
             var updateRequest = BuildUpdateRequest(current, make: "DraftMasterUpdate");
 
-            var updateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", updateRequest);
+            var updateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", updateRequest, cancellationToken: TestContext.Current.CancellationToken);
             updateResponse.StatusCode.Should().BeOneOf(HttpStatusCode.OK, HttpStatusCode.NoContent);
 
-            var snapshotAfterUpdate = await _db.GetSnapshotByAppraisalIdAsync(appraisalId);
+            var snapshotAfterUpdate = await _db.GetSnapshotByAppraisalIdAsync(appraisalId, TestContext.Current.CancellationToken);
             snapshotAfterUpdate.Should().NotBeNull();
             snapshotAfterUpdate!.Make.Should().Be(snapshotBeforeUpdate!.Make);
             snapshotAfterUpdate.Snapshot_Status.Should().Be("Draft");
@@ -152,8 +215,8 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
         {
             if (appraisalId != Guid.Empty)
             {
-                await _db.DeleteInspectionsByAppraisalAsync(appraisalId);
-                await _db.DeleteAppraisalAsync(appraisalId);
+                await _db.DeleteInspectionsByAppraisalAsync(appraisalId, TestContext.Current.CancellationToken);
+                await _db.DeleteAppraisalAsync(appraisalId, TestContext.Current.CancellationToken);
             }
 
             await CleanupVehicleAsync(vehicleId, vin);
@@ -193,15 +256,6 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
 
     private async Task<VehicleResponse> CreateVehicleAsync(CreateVehicleRequest request)
     {
-        if (request.VehicleTypeId == Guid.Empty)
-        {
-            var vehicleTypeId = await _db.GetAnyVehicleTypeIdAsync();
-            if (vehicleTypeId.HasValue)
-            {
-                request.VehicleTypeId = vehicleTypeId.Value;
-            }
-        }
-
         var response = await _client.PostAsJsonAsync("/api/vehicles", request);
         var body = await response.Content.ReadAsStringAsync();
 

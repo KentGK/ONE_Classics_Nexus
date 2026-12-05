@@ -35,6 +35,26 @@ public sealed class GetAppraisalHandler
         if (vehicle is null)
             throw new NotFoundException("Vehicle not found.");
 
-        return appraisal.ToDetailDto(vehicle);
+        // Use the constructor instead of object initializer
+        return new AppraisalDetailDto(
+            appraisal.AppraisalId, // AppraisalId
+            appraisal.VehicleId,   // VehicleId
+            appraisal.AppraisalNumber,
+            appraisal.AppraisalRequestId,
+            appraisal.ClientId,
+            appraisal.AssignedAppraiserId,
+            appraisal.AssignedReviewerId,
+            appraisal.AppraisalType,
+            appraisal.Status,      // Status
+            appraisal.IntakeStatus,
+            appraisal.InspectionStatus,
+            appraisal.ValuationStatus,
+            appraisal.ReportStatus,
+            appraisal.EffectiveDateUtc,
+            appraisal.RowVersion,  // RowVersion
+            appraisal.CreatedAtUtc,// CreatedAtUtc
+            appraisal.UpdatedAtUtc,// UpdatedAtUtc
+            vehicle.ToDto()
+        );
     }
 }

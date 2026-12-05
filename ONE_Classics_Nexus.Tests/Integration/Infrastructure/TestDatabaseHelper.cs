@@ -49,6 +49,26 @@ public sealed class TestDatabaseHelper
             : null;
     }
 
+    public async Task<Guid?> GetAnyInspectionTemplateIdAsync(CancellationToken cancellationToken = default)
+    {
+        const string sql = """
+        SELECT CAST(inspection_template_id AS CHAR)
+        FROM inspection_templates
+        ORDER BY inspection_template_id
+        LIMIT 1;
+        """;
+
+        await using var conn = new MySqlConnection(_connectionString);
+        await conn.OpenAsync(cancellationToken);
+
+        var raw = await conn.QuerySingleOrDefaultAsync<string>(
+            new CommandDefinition(sql, cancellationToken: cancellationToken));
+
+        return Guid.TryParse(raw, out var id)
+            ? id
+            : null;
+    }
+
     public async Task DeleteVehicleByVinAsync(string vin, CancellationToken cancellationToken = default)
     {
         const string sql = """
@@ -68,18 +88,40 @@ public sealed class TestDatabaseHelper
     {
         const string sql = """
         SELECT
-            vehicle_id   AS Vehicle_Id,
-            vin          AS Vin,
-            year         AS Year,
-            make         AS Make,
-            model        AS Model,
-            trim         AS Trim,
-            body_style   AS Body_Style,
-            engine       AS Engine,
+            vehicle_id AS Vehicle_Id,
+            vehicle_type_id AS Vehicle_Type_Id,
+            vin AS Vin,
+            chassis_number AS Chassis_Number,
+            body_number AS Body_Number,
+            engine_number AS Engine_Number,
+            year AS Year,
+            make AS Make,
+            marque AS Marque,
+            model AS Model,
+            trim AS Trim,
+            series_name AS Series_Name,
+            body_style AS Body_Style,
+            drivetrain AS Drivetrain,
+            engine AS Engine,
             transmission AS Transmission,
-            drivetrain   AS Drivetrain,
-            mileage      AS Mileage,
-            vehicle_status AS Vehicle_Status
+            mileage AS Mileage,
+            odometer_unit AS Odometer_Unit,
+            odometer_status AS Odometer_Status,
+            exterior_color AS Exterior_Color,
+            interior_color AS Interior_Color,
+            title_status AS Title_Status,
+            authenticity_profile AS Authenticity_Profile,
+            originality_profile AS Originality_Profile,
+            restoration_level AS Restoration_Level,
+            documentation_level AS Documentation_Level,
+            overall_condition_score AS Overall_Condition_Score,
+            has_red_flags AS Has_Red_Flags,
+            notes AS Notes,
+            ownership_notes AS Ownership_Notes,
+            vehicle_status AS Vehicle_Status,
+            row_version AS Row_Version,
+            created_at_utc AS Created_At_Utc,
+            updated_at_utc AS Updated_At_Utc
         FROM vehicles
         WHERE vehicle_id = @VehicleId;
         """;
@@ -157,9 +199,9 @@ public sealed class TestDatabaseHelper
     {
         const string sql = """
         SELECT
-            appraisal_subject_snapshot_id AS Appraisal_Subject_Snapshot_Id,
-            appraisal_id AS Appraisal_Id,
-            vehicle_id AS Vehicle_Id,
+            CAST(appraisal_subject_snapshot_id AS CHAR) AS Appraisal_Subject_Snapshot_Id,
+            CAST(appraisal_id AS CHAR) AS Appraisal_Id,
+            CAST(vehicle_id AS CHAR) AS Vehicle_Id,
             vin AS Vin,
             year AS Year,
             make AS Make,

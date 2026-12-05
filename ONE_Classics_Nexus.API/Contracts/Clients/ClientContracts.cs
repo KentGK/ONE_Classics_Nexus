@@ -12,7 +12,7 @@ public sealed record CreateClientRequest(
     [Required, StringLength(40)] string Phone,
     [StringLength(200)] string? OrganizationName,
     [StringLength(100)] string? OrganizationType,
-    [Required, StringLength(20)] string StatusCode,
+    [Required, StringLength(20), RegularExpression("^(Active|Inactive|Merged)$", ErrorMessage = "StatusCode must be Active, Inactive, or Merged.")] string StatusCode,
     [StringLength(200)] string? AddressLine1,
     [StringLength(200)] string? AddressLine2,
     [StringLength(100)] string? City,
@@ -31,7 +31,7 @@ public sealed record UpdateClientRequest(
     [Required, StringLength(40)] string Phone,
     [StringLength(200)] string? OrganizationName,
     [StringLength(100)] string? OrganizationType,
-    [Required, StringLength(20)] string StatusCode,
+    [Required, StringLength(20), RegularExpression("^(Active|Inactive|Merged)$", ErrorMessage = "StatusCode must be Active, Inactive, or Merged.")] string StatusCode,
     [StringLength(200)] string? AddressLine1,
     [StringLength(200)] string? AddressLine2,
     [StringLength(100)] string? City,
@@ -60,36 +60,60 @@ public sealed record ClientResponse(
     string? PostalCode,
     string? PreferredContactMethod,
     string? Notes,
-    long RowVersion,
+    ulong RowVersion,
     DateTime CreatedAtUtc,
     Guid CreatedByUserId,
     DateTime UpdatedAtUtc,
     Guid UpdatedByUserId);
 
 public sealed record CreateClientContactRequest(
-    [StringLength(100)] string? ContactName,
-    [StringLength(100)] string? ContactRole,
-    [StringLength(200)] string? Email,
-    [StringLength(100)] string? Phone,
-    bool IsPrimary);
+    [Required, StringLength(100)] string FirstName,
+    [Required, StringLength(100)] string LastName,
+    [Required, StringLength(254), EmailAddress] string Email,
+    [Required, StringLength(40)] string Phone,
+    [StringLength(200)] string? DisplayName = null,
+    [StringLength(120)] string? Title = null,
+    [StringLength(100)] string? Department = null,
+    [StringLength(40)] string? AlternatePhone = null,
+    [RegularExpression("^(EMAIL|PHONE|SMS|MAIL|OTHER)$")] string? PreferredContactMethod = null,
+    string? Notes = null,
+    bool IsPrimary = false);
 
 public sealed record UpdateClientContactRequest(
-    [StringLength(100)] string? ContactName,
-    [StringLength(100)] string? ContactRole,
-    [StringLength(200)] string? Email,
-    [StringLength(100)] string? Phone,
-    bool IsPrimary);
+    [Required, StringLength(100)] string FirstName,
+    [Required, StringLength(100)] string LastName,
+    [Required, StringLength(254), EmailAddress] string Email,
+    [Required, StringLength(40)] string Phone,
+    ulong RowVersion,
+    [StringLength(200)] string? DisplayName = null,
+    [StringLength(120)] string? Title = null,
+    [StringLength(100)] string? Department = null,
+    [StringLength(40)] string? AlternatePhone = null,
+    [RegularExpression("^(EMAIL|PHONE|SMS|MAIL|OTHER)$")] string? PreferredContactMethod = null,
+    string? Notes = null,
+    bool IsPrimary = false,
+    bool IsActive = true);
 
 public sealed record ClientContactResponse(
     Guid ClientContactId,
     Guid ClientId,
-    string ContactName,
-    string? ContactRole,
-    string? Email,
-    string? Phone,
+    string DisplayName,
+    string FirstName,
+    string LastName,
+    string? Title,
+    string? Department,
+    string Email,
+    string Phone,
+    string? AlternatePhone,
+    string? PreferredContactMethod,
     bool IsPrimary,
+    bool IsActive,
+    string? Notes,
+    ulong RowVersion,
     DateTime CreatedAtUtc,
-    DateTime UpdatedAtUtc);
+    Guid CreatedByUserId,
+    DateTime UpdatedAtUtc,
+    Guid UpdatedByUserId);
 
 public static class ClientResponseMapper
 {

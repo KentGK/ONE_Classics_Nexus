@@ -1,0 +1,33 @@
+-- one_classics_nexus_test.client_contacts definition
+
+CREATE TABLE `client_contacts` (
+  `client_contact_id` char(36) NOT NULL,
+  `client_id` char(36) NOT NULL,
+  `display_name` varchar(200) NOT NULL,
+  `title` varchar(120) DEFAULT NULL,
+  `email` varchar(254) NOT NULL,
+  `phone` varchar(40) NOT NULL,
+  `alternate_phone` varchar(40) DEFAULT NULL,
+  `preferred_contact_method` varchar(20) DEFAULT NULL,
+  `is_primary` tinyint(1) NOT NULL DEFAULT 0,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `notes` text DEFAULT NULL,
+  `row_version` bigint(20) unsigned NOT NULL DEFAULT 1,
+  `created_at_utc` datetime(6) NOT NULL DEFAULT utc_timestamp(6),
+  `created_by_user_id` char(36) NOT NULL,
+  `updated_at_utc` datetime(6) NOT NULL DEFAULT utc_timestamp(6),
+  `updated_by_user_id` char(36) NOT NULL,
+  `first_name` varchar(100) NOT NULL,
+  `last_name` varchar(100) NOT NULL,
+  `department` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`client_contact_id`),
+  KEY `idx_client_contacts_client_id` (`client_id`,`is_active`,`is_primary`,`display_name`),
+  KEY `idx_client_contacts_email` (`email`),
+  KEY `idx_client_contacts_phone` (`phone`),
+  CONSTRAINT `ck_client_contacts_contact_id_uuid` CHECK (cast(`client_contact_id` as char charset binary) = cast(lcase(`client_contact_id`) as char charset binary) and cast(`client_contact_id` as char charset binary) regexp '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'),
+  CONSTRAINT `ck_client_contacts_client_id_uuid` CHECK (cast(`client_id` as char charset binary) = cast(lcase(`client_id`) as char charset binary) and cast(`client_id` as char charset binary) regexp '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'),
+  CONSTRAINT `ck_client_contacts_preferred_method` CHECK (`preferred_contact_method` is null or `preferred_contact_method` in ('EMAIL','PHONE','SMS','MAIL','OTHER')),
+  CONSTRAINT `ck_client_contacts_primary_active` CHECK (`is_primary` = 0 or `is_active` = 1),
+  CONSTRAINT `ck_client_contacts_row_version` CHECK (`row_version` >= 1),
+  CONSTRAINT `ck_client_contacts_audit_dates` CHECK (`updated_at_utc` >= `created_at_utc`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Reusable client-owned operational contacts for appraisal requests';
