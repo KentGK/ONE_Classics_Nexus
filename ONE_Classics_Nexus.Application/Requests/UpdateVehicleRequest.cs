@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 ﻿using System;
-=======
-using System;
->>>>>>> upgrade-to-NET8-1
 
 namespace ONE_Classics_Nexus.Application.Requests;
 

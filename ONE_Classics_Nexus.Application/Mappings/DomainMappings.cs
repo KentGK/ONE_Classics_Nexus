@@ -8,15 +8,20 @@ public static class DomainMappings
 {
     public static VehicleDto ToDto(this Vehicle vehicle) => new(
         vehicle.VehicleId,
-        vehicle.Vin,
+        vehicle.Vin ?? string.Empty,
         vehicle.Year,
         vehicle.Make,
         vehicle.Model,
         vehicle.Trim,
+        vehicle.SeriesName,
         vehicle.BodyStyle,
+        vehicle.Drivetrain,
         vehicle.Engine,
         vehicle.Transmission,
-        vehicle.Drivetrain,
+        vehicle.Mileage,
+        vehicle.OdometerUnit,
+        vehicle.ExteriorColor,
+        vehicle.InteriorColor,
         vehicle.TitleStatus,
         vehicle.CreatedAtUtc)
     {
@@ -56,16 +61,22 @@ public static class DomainMappings
 
     public static AppraisalDto ToDto(this Appraisal appraisal) => new(
         appraisal.AppraisalId,
+        appraisal.AppraisalNumber,
+        appraisal.AppraisalRequestId,
         appraisal.VehicleId,
+        appraisal.ClientId,
+        appraisal.AssignedAppraiserId,
+        appraisal.AssignedReviewerId,
+        appraisal.AppraisalType,
         appraisal.Status,
+        appraisal.IntakeStatus,
+        appraisal.InspectionStatus,
+        appraisal.ValuationStatus,
+        appraisal.ReportStatus,
+        appraisal.EffectiveDateUtc,
+        appraisal.RowVersion,
         appraisal.CreatedAtUtc,
-        appraisal.UpdatedAtUtc,
-        appraisal.RowVersion)
-    {
-        AppraisalNumber = appraisal.AppraisalNumber
-    };
-<<<<<<< HEAD
-=======
+        appraisal.UpdatedAtUtc);
 
     public static AppraisalDetailDto ToDetailDto(this Appraisal appraisal, Vehicle vehicle) => new(
         appraisal.AppraisalId,
@@ -86,7 +97,6 @@ public static class DomainMappings
         appraisal.CreatedAtUtc,
         appraisal.UpdatedAtUtc,
         vehicle.ToDto());
->>>>>>> upgrade-to-NET8-1
 
     public static ConditionScoreDto ToDto(this ConditionScore score) => new(
         score.ConditionScoreId,

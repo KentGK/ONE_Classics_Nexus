@@ -1,10 +1,6 @@
 using ONE_Classics_Nexus.Domain.Valuation.Abstractions;
 using ONE_Classics_Nexus.Domain.Valuation.Models;
 using ONE_Classics_Nexus.Domain.Valuation.Rules;
-<<<<<<< HEAD
-=======
-using System;
->>>>>>> upgrade-to-NET8-1
 using System.Collections.Generic;
 
 namespace ONE_Classics_Nexus.Domain.Valuation.Engines;

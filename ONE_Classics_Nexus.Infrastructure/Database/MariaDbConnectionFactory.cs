@@ -23,30 +23,4 @@ public sealed class MariaDbConnectionFactory
     {
         return new MySqlConnection(_connectionString);
     }
-<<<<<<< HEAD
 }
-=======
-
-    private static string BuildDefaultConnectionString()
-    {
-        var builder = new MySqlConnectionStringBuilder
-        {
-            Server = "localhost",
-            Port = 3309,
-            Database = "one_classics_nexus",
-            UserID = "root",
-            Password = "KentK1015",
-
-            // Recommended settings
-            AllowUserVariables = true,
-            SslMode = MySqlSslMode.None,
-
-            // Optional performance tuning
-            ConnectionTimeout = 15,
-            DefaultCommandTimeout = 30
-        };
-
-        return builder.ConnectionString;
-    }
-}
->>>>>>> upgrade-to-NET8-1

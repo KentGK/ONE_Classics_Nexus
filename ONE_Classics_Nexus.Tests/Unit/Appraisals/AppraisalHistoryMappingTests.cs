@@ -110,7 +110,7 @@ public sealed class AppraisalHistoryMappingTests
         public Task<Vehicle?> GetByIdAsync(Guid id, CancellationToken ct) => Task.FromResult<Vehicle?>(id == vehicle.VehicleId ? vehicle : null);
         public Task<Vehicle> CreateAsync(Vehicle value, CancellationToken ct) => throw new NotSupportedException();
         public Task<Vehicle?> UpdateAsync(Vehicle value, CancellationToken ct) => throw new NotSupportedException();
-        public Task<bool> ArchiveAsync(Guid id, CancellationToken ct) => throw new NotSupportedException();
+        public Task<bool> ArchiveAsync(Guid id, long expectedRowVersion, CancellationToken ct) => throw new NotSupportedException();
         public Task<bool> MergeAsync(Guid source, Guid target, CancellationToken ct) => throw new NotSupportedException();
         public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> ListAsync(int page, int pageSize, string make, string model, int? year, string titleStatus, CancellationToken ct) => throw new NotSupportedException();
         public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> ListAsync(
@@ -128,7 +128,17 @@ public sealed class AppraisalHistoryMappingTests
         private readonly List<Appraisal> _items = items.ToList();
 
         public Task<PagedResult<Appraisal>> BrowseAsync(AppraisalBrowseFilter filter, CancellationToken ct)
-            => throw new NotSupportedException();
+        {
+            Filters.Add(filter);
+            Tokens.Add(ct);
+            // Serve one item per page so callers exercise multi-page traversal.
+            var items = _items
+                .Where(a => !filter.VehicleId.HasValue || a.VehicleId == filter.VehicleId.Value)
+                .Skip(filter.Page - 1)
+                .Take(1)
+                .ToList();
+            return Task.FromResult(new PagedResult<Appraisal>(items, filter.Page, 1, _items.Count));
+        }
 
         public Task<Appraisal> CreateAsync(Appraisal appraisal, CancellationToken ct)
             => throw new NotSupportedException();
@@ -137,6 +147,9 @@ public sealed class AppraisalHistoryMappingTests
             => throw new NotSupportedException();
 
         public Task<Appraisal> InsertAsync(Appraisal appraisal, CancellationToken ct)
+            => throw new NotSupportedException();
+
+        public Task<Appraisal> CreateWithSnapshotAsync(Appraisal appraisal, AppraisalSubjectSnapshot snapshot, CancellationToken ct)
             => throw new NotSupportedException();
 
         public Task<Appraisal?> UpdateAsync(Appraisal appraisal, CancellationToken ct)
@@ -163,6 +176,8 @@ public sealed class AppraisalHistoryMappingTests
         }
 
         public Task<Inspection> CreateAsync(Inspection inspection, CancellationToken ct) => throw new NotSupportedException();
+        public Task<Inspection> InsertAsync(Inspection inspection, CancellationToken cancellationToken) => throw new NotSupportedException();
+        public Task<IReadOnlyList<Inspection>> GetByVehicleIdAsync(Guid vehicleId, CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task<Inspection?> GetByIdAsync(Guid id, CancellationToken ct) => throw new NotSupportedException();
         public Task SaveScoresAsync(Guid id, IReadOnlyList<ConditionScore> scores, CancellationToken ct) => throw new NotSupportedException();
         public Task<Inspection?> UpdateAsync(Inspection inspection, CancellationToken cancellationToken) => throw new NotSupportedException();

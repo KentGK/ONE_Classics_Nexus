@@ -28,10 +28,22 @@ public sealed class ListVehiclesHandler
         (IReadOnlyList<Vehicle> items, int totalCount) = await _repository.ListAsync(
             page,
             pageSize,
+            request.Search,
+            request.Vin,
+            request.YearFrom,
+            request.YearTo,
             request.Make,
             request.Model,
+            request.Series,
+            request.VehicleTypeId,
+            request.BodyStyle,
             request.Year,
+            null,
+            null,
+            request.HasRedFlags,
             request.TitleStatus,
+            request.SortBy,
+            request.SortDirection,
             cancellationToken);
 
         var dtos = items.Select(v => v.ToDto()).ToList();

@@ -1,12 +1,7 @@
-<<<<<<< HEAD
 ﻿using ONE_Classics_Nexus.Domain.AppraisalRequests;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-=======
-using ONE_Classics_Nexus.Domain.AppraisalRequests;
-using System;
->>>>>>> upgrade-to-NET8-1
 
 namespace ONE_Classics_Nexus.Application.AppraisalRequests;
 

@@ -33,11 +33,7 @@ public sealed class VehicleDbRow
     public string? Notes { get; set; }
     public string? Ownership_Notes { get; set; }
     public string? Vehicle_Status { get; set; }
-<<<<<<< HEAD
     public long Row_Version { get; set; }
     public DateTime Created_At_Utc { get; set; }
     public DateTime Updated_At_Utc { get; set; }
 }
-=======
-}
->>>>>>> upgrade-to-NET8-1

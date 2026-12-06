@@ -16,7 +16,7 @@ public sealed class VehicleHandlersTests
         var vehicleTypeId = Guid.NewGuid();
         var repository = new InMemoryVehicleRepository();
         var vehicleTypeRepository = new StubVehicleTypeRepository(vehicleTypeId, exists: true);
-        var handler = new CreateVehicleHandler(repository);
+        var handler = new CreateVehicleHandler(repository, vehicleTypeRepository);
 
         var request = new CreateVehicleRequest
         {
@@ -362,18 +362,7 @@ public sealed class VehicleHandlersTests
             return Task.FromResult(true);
         }
 
-<<<<<<< HEAD
         public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> ListAsync(int page, int pageSize, string make, string model, int? year, string titleStatus, CancellationToken cancellationToken)
-=======
-        public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> ListAsync(
-            int page,
-            int pageSize,
-            string make,
-            string model,
-            int? year,
-            string titleStatus,
-            CancellationToken cancellationToken)
->>>>>>> upgrade-to-NET8-1
         {
             LastListRequest = new ListVehiclesRequest
             {

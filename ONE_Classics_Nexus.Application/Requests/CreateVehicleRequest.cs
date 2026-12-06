@@ -2,16 +2,11 @@ namespace ONE_Classics_Nexus.Application.Requests;
 
 public sealed class CreateVehicleRequest
 {
-<<<<<<< HEAD
     public Guid? VehicleTypeId { get; set; }
     public string? Vin { get; set; }
     public string? ChassisNumber { get; set; }
     public string? BodyNumber { get; set; }
     public string? EngineNumber { get; set; }
-=======
-    public Guid VehicleTypeId { get; set; }
-    public string Vin { get; set; } = string.Empty;
->>>>>>> upgrade-to-NET8-1
     public int Year { get; set; }
     public string Make { get; set; } = string.Empty;
     public string? Marque { get; set; }
@@ -28,7 +23,6 @@ public sealed class CreateVehicleRequest
     public string? ExteriorColor { get; set; }
     public string? InteriorColor { get; set; }
     public string? TitleStatus { get; set; }
-<<<<<<< HEAD
     public string? AuthenticityProfile { get; set; }
     public string? OriginalityProfile { get; set; }
     public string? RestorationLevel { get; set; }
@@ -39,8 +33,3 @@ public sealed class CreateVehicleRequest
     public string? OwnershipNotes { get; set; }
     public string? VehicleStatus { get; set; }
 }
-=======
-    public int? Mileage { get; set; }
-    public string? OdometerUnit { get; set; }
-}
->>>>>>> upgrade-to-NET8-1

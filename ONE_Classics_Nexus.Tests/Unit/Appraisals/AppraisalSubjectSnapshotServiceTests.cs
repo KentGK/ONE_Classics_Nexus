@@ -229,7 +229,6 @@ public sealed class AppraisalSubjectSnapshotServiceTests
         }
 
         public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> ListAsync(
-<<<<<<< HEAD
             int page,
             int pageSize,
             string make,
@@ -261,37 +260,16 @@ public sealed class AppraisalSubjectSnapshotServiceTests
             string? sortBy = null,
             string? sortDirection = null,
             CancellationToken cancellationToken = default)
-=======
-            int page, int pageSize, string make, string model, int? year, string titleStatus, CancellationToken cancellationToken)
->>>>>>> upgrade-to-NET8-1
         {
             throw new NotImplementedException();
         }
 
-<<<<<<< HEAD
         public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> SearchAsync(SearchVehiclesRequest request, CancellationToken cancellationToken = default)
-=======
-        public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> ListAsync(
-            int page, int pageSize, string? search = null, string? vin = null, int? yearFrom = null, int? yearTo = null,
-            string? make = null, string? model = null, string? series = null, Guid? vehicleTypeId = null, string? bodyStyle = null,
-            int? year = null, int? mileage = null, string? exteriorColor = null, bool? hasRedFlags = null, string? titleStatus = null,
-            string? sortBy = null, string? sortDirection = null, CancellationToken cancellationToken = default)
->>>>>>> upgrade-to-NET8-1
         {
             throw new NotImplementedException();
         }
 
-<<<<<<< HEAD
         public Task<bool> ArchiveAsync(Guid vehicleId, long expectedRowVersion, CancellationToken ct)
-=======
-        public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> SearchAsync(
-            SearchVehiclesRequest request, CancellationToken cancellationToken = default)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<bool> ArchiveAsync(Guid vehicleId, CancellationToken cancellationToken = default)
->>>>>>> upgrade-to-NET8-1
         {
             throw new NotImplementedException();
         }

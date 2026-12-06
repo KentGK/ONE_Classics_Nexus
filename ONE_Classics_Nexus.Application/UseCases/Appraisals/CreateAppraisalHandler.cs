@@ -27,7 +27,9 @@ public sealed class CreateAppraisalHandler
         _autoNumberGenerator = autoNumberGenerator ?? throw new ArgumentNullException(nameof(autoNumberGenerator));
     }
 
-    public async Task<AppraisalDto> HandleAsync(CreateAppraisalRequest request, CancellationToken ct)
+    public async Task<AppraisalDto> HandleAsync(
+        CreateAppraisalRequest request, 
+        CancellationToken ct)
     {
         if (request is null)
             throw new ValidationException("Request is required.");
@@ -35,7 +37,10 @@ public sealed class CreateAppraisalHandler
         if (request.VehicleId == Guid.Empty)
             throw new ValidationException("VehicleId is required.");
 
-        var vehicle = await _vehicleRepository.GetByIdAsync(request.VehicleId, ct);
+        var vehicle = await _vehicleRepository.GetByIdAsync(
+            request.VehicleId,
+            ct);
+
         if (vehicle is null)
             throw new NotFoundException("Vehicle not found.");
 
@@ -44,13 +49,6 @@ public sealed class CreateAppraisalHandler
             : request.AppraisalNumber.Trim();
 
         var appraisal = Appraisal.Create(request.VehicleId);
-<<<<<<< HEAD
-        appraisal.AppraisalRequestId = request.AppraisalRequestId;
-        appraisal.ClientId = request.ClientId;
-        appraisal.AssignedAppraiserId = request.AssignedAppraiserId;
-        appraisal.AppraisalType = request.AppraisalType;
-        appraisal.Status = request.Status;
-=======
         appraisal.AppraisalNumber = appraisalNumber;
         appraisal.AppraisalRequestId = request.AppraisalRequestId;
         appraisal.ClientId = request.ClientId;
@@ -60,18 +58,12 @@ public sealed class CreateAppraisalHandler
             ? "Standard"
             : request.AppraisalType.Trim();
         appraisal.Status = string.IsNullOrWhiteSpace(request.Status) ? "Draft" : request.Status.Trim();
->>>>>>> upgrade-to-NET8-1
         appraisal.IntakeStatus = request.IntakeStatus;
         appraisal.InspectionStatus = request.InspectionStatus;
         appraisal.ValuationStatus = request.ValuationStatus;
         appraisal.ReportStatus = request.ReportStatus;
         appraisal.EffectiveDateUtc = request.EffectiveDateUtc;
-<<<<<<< HEAD
-        var snapshot = AppraisalSubjectSnapshot.CreateDraft(appraisal.AppraisalId, vehicle);
-        var created = await _appraisalRepository.CreateWithSnapshotAsync(appraisal, snapshot, ct);
-=======
         var created = await _appraisalRepository.CreateAsync(appraisal, ct);
->>>>>>> upgrade-to-NET8-1
 
         return created.ToDto();
     }

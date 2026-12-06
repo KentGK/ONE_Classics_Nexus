@@ -10,7 +10,6 @@ namespace ONE_Classics_Nexus.Domain.Entities
         public Guid InspectionTemplateId { get; set; }
         public Guid? InspectedByUserId { get; set; }
         public string InspectionType { get; set; } = "Standard";
-<<<<<<< HEAD
         public string Status { get; set; } = "Draft";
         public string? InspectionLocation { get; set; }
         public DateTime? InspectedOnUtc { get; set; }
@@ -19,18 +18,8 @@ namespace ONE_Classics_Nexus.Domain.Entities
         public bool HasRedFlags { get; set; }
         public string? SummaryNotes { get; set; }
         public long RowVersion { get; set; } = 1;
-=======
-        public string Status { get; set; } = string.Empty;
-        public string? InspectionLocation { get; set; }
-        public DateTime? InspectedOnUtc { get; set; }
-        public string? SummaryNotes { get; set; }
->>>>>>> upgrade-to-NET8-1
         public DateTime CreatedAtUtc { get; set; }
         public DateTime UpdatedAtUtc { get; set; }
-        public decimal? CompletionPercentage { get; set; }
-        public decimal? OverallConditionScore { get; set; }
-        public bool HasRedFlags { get; set; }
-        public long RowVersion { get; set; } = 1;
         public List<ConditionScore> ConditionScores { get; set; } = new List<ConditionScore>();
         public static Inspection Create(Guid appraisalId, string inspectionType = null)
         {
@@ -50,7 +39,6 @@ namespace ONE_Classics_Nexus.Domain.Entities
                 ConditionScores = new List<ConditionScore>()
             };
         }
-<<<<<<< HEAD
 
         public static Inspection Create(
             Guid appraisalId,
@@ -73,14 +61,11 @@ namespace ONE_Classics_Nexus.Domain.Entities
             return inspection;
         }
 
-=======
->>>>>>> upgrade-to-NET8-1
         public void ReplaceScores(IEnumerable<ConditionScore> scores)
         {
             if (scores is null)
                 throw new ArgumentNullException(nameof(scores));
 
-            // Avoid LINQ dependency by constructing a List directly
             ConditionScores = new List<ConditionScore>(scores);
             UpdatedAtUtc = DateTime.UtcNow;
         }

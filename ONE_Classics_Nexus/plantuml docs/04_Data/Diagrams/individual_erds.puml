@@ -1,0 +1,503 @@
+' PlantUML: Individual ERDs for ONE_Classics_Nexus (generated from Nexus_Full_Lock_Schema_v1.0.sql)
+' Run: plantuml -tsvg individual_erds.puml
+
+' 1) users / roles / user_roles
+@startuml users_roles
+title users / roles / user_roles
+skinparam dpi 150
+
+entity "users" as users {
+  * user_id : CHAR(36)
+  --
+  email : VARCHAR(255)
+  username : VARCHAR(100)
+  display_name : VARCHAR(150)
+  is_active : TINYINT(1)
+  created_at_utc : DATETIME
+  updated_at_utc : DATETIME
+}
+
+entity "roles" as roles {
+  * role_id : CHAR(36)
+  --
+  role_code : VARCHAR(50)
+  role_name : VARCHAR(100)
+  is_system_role : TINYINT(1)
+  created_at_utc : DATETIME
+}
+
+entity "user_roles" as user_roles {
+  * user_role_id : CHAR(36)
+  --
+  user_id : CHAR(36) FK
+  role_id : CHAR(36) FK
+  assigned_by_user_id : CHAR(36) FK
+  assigned_at_utc : DATETIME
+}
+
+users ||--o{ user_roles : "has"
+roles ||--o{ user_roles : "assigned"
+users ||--o{ user_roles : "assigned_by"
+@enduml
+
+' 2) clients / client_contacts
+@startuml clients_contacts
+title clients / client_contacts
+skinparam dpi 150
+
+entity "clients" as clients {
+  * client_id : CHAR(36)
+  --
+  client_type : VARCHAR(30)
+  legal_name : VARCHAR(200)
+  preferred_name : VARCHAR(200)
+  status : VARCHAR(30)
+  created_at_utc : DATETIME
+  updated_at_utc : DATETIME
+}
+
+entity "client_contacts" as client_contacts {
+  * client_contact_id : CHAR(36)
+  --
+  client_id : CHAR(36) FK
+  contact_name : VARCHAR(200)
+  contact_role : VARCHAR(50)
+  email : VARCHAR(255)
+  phone : VARCHAR(50)
+  is_primary : TINYINT(1)
+}
+
+clients ||--o{ client_contacts : "has"
+@enduml
+
+' 3) vehicle_types / vehicle_type_system_weights
+@startuml vehicle_types_weights
+title vehicle_types / vehicle_type_system_weights
+skinparam dpi 150
+
+entity "vehicle_types" as vehicle_types {
+  * vehicle_type_id : CHAR(36)
+  --
+  type_code : VARCHAR(30)
+  type_name : VARCHAR(100)
+  is_active : TINYINT(1)
+  created_at_utc : DATETIME
+  updated_at_utc : DATETIME
+}
+
+entity "vehicle_type_system_weights" as vehicle_type_system_weights {
+  * vehicle_type_system_weight_id : CHAR(36)
+  --
+  vehicle_type_id : CHAR(36) FK
+  system_number : INT
+  system_code : VARCHAR(30)
+  system_key : VARCHAR(50)
+  system_name : VARCHAR(100)
+  weight : DECIMAL(9,6)
+  is_critical_system : TINYINT(1)
+  is_active : TINYINT(1)
+  effective_from_utc : DATETIME
+  effective_to_utc : DATETIME
+  created_at_utc : DATETIME
+  updated_at_utc : DATETIME
+}
+
+vehicle_types ||--o{ vehicle_type_system_weights : "defines"
+@enduml
+
+' 4) vehicles
+@startuml vehicles
+title vehicles
+skinparam dpi 150
+
+entity "vehicles" as vehicles {
+  * vehicle_id : CHAR(36)
+  --
+  vehicle_type_id : CHAR(36) FK
+  vin : VARCHAR(50)
+  year : INT
+  make : VARCHAR(100)
+  model : VARCHAR(100)
+  trim : VARCHAR(100)
+  series_name : VARCHAR(100)
+  body_style : VARCHAR(100)
+  drivetrain : VARCHAR(100)
+  engine : VARCHAR(150)
+  transmission : VARCHAR(150)
+  mileage : INT
+  odometer_unit : VARCHAR(20)
+  overall_condition_score : DECIMAL(4,2)
+  has_red_flags : BOOLEAN
+  created_at_utc : DATETIME
+  updated_at_utc : DATETIME
+}
+
+vehicle_types ||--o{ vehicles : "has"
+@enduml
+
+' 5) inspection_templates / sections / items
+@startuml inspection_templates
+title inspection_templates / sections / items
+skinparam dpi 150
+
+entity "inspection_templates" as inspection_templates {
+  * inspection_template_id : CHAR(36)
+  --
+  template_code : VARCHAR(50)
+  template_family : VARCHAR(30)
+  template_name : VARCHAR(150)
+  version_label : VARCHAR(30)
+  total_system_count : INT
+  status : VARCHAR(30)
+  created_by_user_id : CHAR(36) FK
+  created_at_utc : DATETIME
+  updated_at_utc : DATETIME
+}
+
+entity "inspection_template_sections" as inspection_template_sections {
+  * inspection_template_section_id : CHAR(36)
+  --
+  inspection_template_id : CHAR(36) FK
+  system_number : INT
+  system_key : VARCHAR(50)
+  display_name : VARCHAR(150)
+  weight : DECIMAL(9,6)
+  sort_order : INT
+}
+
+entity "inspection_template_items" as inspection_template_items {
+  * inspection_template_item_id : CHAR(36)
+  --
+  inspection_template_section_id : CHAR(36) FK
+  item_key : VARCHAR(80)
+  display_name : VARCHAR(200)
+  response_type : VARCHAR(30)
+  default_weight : DECIMAL(9,6)
+  allows_red_flag : TINYINT(1)
+  is_required : TINYINT(1)
+  sort_order : INT
+  created_at_utc : DATETIME
+}
+
+inspection_templates ||--o{ inspection_template_sections : "contains"
+inspection_template_sections ||--o{ inspection_template_items : "contains"
+users ||--o{ inspection_templates : "created_by"
+@enduml
+
+' 6) appraisal_requests / appraisals / appraisal_assignments
+@startuml appraisals_requests_assignments
+title appraisal_requests / appraisals / appraisal_assignments
+skinparam dpi 150
+
+entity "appraisal_requests" as appraisal_requests {
+  * appraisal_request_id : CHAR(36)
+  --
+  client_id : CHAR(36) FK
+  requested_by_contact_id : CHAR(36) FK
+  created_appraisal_id : CHAR(36) FK NULL
+  requested_service : VARCHAR(50)
+  request_channel : VARCHAR(30)
+  request_status : VARCHAR(30)
+  requested_on_utc : DATETIME
+  target_due_date_utc : DATETIME
+  created_at_utc : DATETIME
+  updated_at_utc : DATETIME
+}
+
+entity "appraisals" as appraisals {
+  * appraisal_id : CHAR(36)
+  --
+  appraisal_number : VARCHAR(50)
+  appraisal_request_id : CHAR(36) FK NULL
+  vehicle_id : CHAR(36) FK
+  client_id : CHAR(36) FK NULL
+  assigned_appraiser_id : CHAR(36) FK NULL
+  assigned_reviewer_id : CHAR(36) FK NULL
+  appraisal_type : VARCHAR(50)
+  status : VARCHAR(30)
+  intake_status : VARCHAR(30)
+  inspection_status : VARCHAR(30)
+  valuation_status : VARCHAR(30)
+  report_status : VARCHAR(30)
+  effective_date_utc : DATETIME
+  row_version : BIGINT
+  created_at_utc : DATETIME
+  updated_at_utc : DATETIME
+}
+
+entity "appraisal_assignments" as appraisal_assignments {
+  * appraisal_assignment_id : CHAR(36)
+  --
+  appraisal_id : CHAR(36) FK
+  user_id : CHAR(36) FK
+  assignment_role : VARCHAR(30)
+  assignment_status : VARCHAR(30)
+  assigned_at_utc : DATETIME
+  released_at_utc : DATETIME
+  notes : TEXT
+}
+
+clients ||--o{ appraisal_requests : "requested_by"
+client_contacts ||--o{ appraisal_requests : "requested_by_contact"
+appraisal_requests ||--o{ appraisals : "may_create"
+vehicles ||--o{ appraisals : "for"
+clients ||--o{ appraisals : "for"
+users ||--o{ appraisals : "assigned_appraiser"
+users ||--o{ appraisals : "assigned_reviewer"
+appraisals ||--o{ appraisal_assignments : "has"
+users ||--o{ appraisal_assignments : "assigned_to"
+@enduml
+
+' 7) inspections / section_scores / item_scores / media / red_flags / condition_scores
+@startuml inspections_and_scores
+title inspections and scoring tables
+skinparam dpi 150
+
+entity "inspections" as inspections {
+  * inspection_id : CHAR(36)
+  --
+  appraisal_id : CHAR(36) FK
+  inspection_template_id : CHAR(36) FK
+  inspected_by_user_id : CHAR(36) FK NULL
+  inspection_type : VARCHAR(30)
+  status : VARCHAR(30)
+  inspection_location : VARCHAR(255)
+  inspected_on_utc : DATETIME
+  summary_notes : TEXT
+  created_at_utc : DATETIME
+  updated_at_utc : DATETIME
+}
+
+entity "inspection_section_scores" as inspection_section_scores {
+  * inspection_section_score_id : CHAR(36)
+  --
+  inspection_id : CHAR(36) FK
+  appraisal_id : CHAR(36) FK
+  inspection_template_section_id : CHAR(36) FK
+  system_number : INT
+  system_key : VARCHAR(50)
+  score_0_to_5 : DECIMAL(4,2)
+  normalized_score_0_to_100 : DECIMAL(6,2)
+  weight : DECIMAL(9,6)
+  weighted_score : DECIMAL(12,6)
+  red_flag_count : INT
+}
+
+entity "inspection_item_scores" as inspection_item_scores {
+  * inspection_item_score_id : CHAR(36)
+  --
+  inspection_id : CHAR(36) FK
+  appraisal_id : CHAR(36) FK
+  inspection_template_section_id : CHAR(36) FK
+  inspection_template_item_id : CHAR(36) FK
+  system_number : INT
+  item_key : VARCHAR(80)
+  score_0_to_5 : DECIMAL(4,2)
+  boolean_response : TINYINT(1)
+  numeric_response : DECIMAL(18,4)
+  text_response : TEXT
+  is_red_flag : TINYINT(1)
+  evidence_note : TEXT
+}
+
+entity "inspection_media" as inspection_media {
+  * inspection_media_id : CHAR(36)
+  --
+  inspection_id : CHAR(36) FK
+  appraisal_id : CHAR(36) FK
+  inspection_template_section_id : CHAR(36) FK NULL
+  inspection_template_item_id : CHAR(36) FK NULL
+  media_type : VARCHAR(20)
+  storage_provider : VARCHAR(50)
+  storage_path : VARCHAR(500)
+  file_name : VARCHAR(255)
+  mime_type : VARCHAR(100)
+  sort_order : INT
+  created_at_utc : DATETIME
+}
+
+entity "inspection_red_flags" as inspection_red_flags {
+  * inspection_red_flag_id : CHAR(36)
+  --
+  inspection_id : CHAR(36) FK
+  appraisal_id : CHAR(36) FK
+  inspection_template_section_id : CHAR(36) FK NULL
+  inspection_template_item_id : CHAR(36) FK NULL
+  system_number : INT
+  red_flag_code : VARCHAR(50)
+  title : VARCHAR(150)
+  severity : VARCHAR(20)
+  penalty_factor : DECIMAL(8,4)
+  requires_manual_review : TINYINT(1)
+  created_at_utc : DATETIME
+}
+
+entity "condition_scores" as condition_scores {
+  * condition_score_id : CHAR(36)
+  --
+  inspection_id : CHAR(36) FK
+  system_number : INT
+  system_key : VARCHAR(50)
+  score_0_to_5 : DECIMAL(3,2)
+  weight : DECIMAL(6,4)
+  is_red_flag : TINYINT(1)
+  created_at_utc : DATETIME
+  updated_at_utc : DATETIME
+}
+
+appraisals ||--o{ inspections : "has"
+inspection_templates ||--o{ inspections : "based_on"
+users ||--o{ inspections : "inspected_by"
+
+inspections ||--o{ inspection_section_scores : "has"
+appraisals ||--o{ inspection_section_scores : "for"
+inspection_template_sections ||--o{ inspection_section_scores : "section"
+
+inspections ||--o{ inspection_item_scores : "has"
+inspection_template_items ||--o{ inspection_item_scores : "item"
+appraisals ||--o{ inspection_item_scores : "for"
+
+inspections ||--o{ inspection_media : "has"
+appraisals ||--o{ inspection_media : "for"
+
+inspections ||--o{ inspection_red_flags : "has"
+appraisals ||--o{ inspection_red_flags : "for"
+
+inspections ||--o{ condition_scores : "has"
+@enduml
+
+' 8) comparables / comparable_adjustments
+@startuml comparables
+title comparable_sales / comparable_adjustments
+skinparam dpi 150
+
+entity "comparable_sales" as comparable_sales {
+  * comparable_id : CHAR(36)
+  --
+  appraisal_id : CHAR(36) FK
+  year : INT
+  make : VARCHAR(100)
+  model : VARCHAR(100)
+  sale_date_utc : DATETIME
+  sale_price : DECIMAL(18,2)
+  asking_price : DECIMAL(18,2)
+  currency_code : VARCHAR(10)
+  overall_condition_score : DECIMAL(6,2)
+  created_at_utc : DATETIME
+  updated_at_utc : DATETIME
+}
+
+entity "comparable_adjustments" as comparable_adjustments {
+  * comparable_adjustment_id : CHAR(36)
+  --
+  comparable_id : CHAR(36) FK
+  adjustment_category : VARCHAR(50)
+  adjustment_key : VARCHAR(80)
+  adjustment_delta : DECIMAL(18,2)
+  adjustment_factor : DECIMAL(12,6)
+  rationale : TEXT
+  sort_order : INT
+  created_at_utc : DATETIME
+}
+
+appraisals ||--o{ comparable_sales : "has"
+comparable_sales ||--o{ comparable_adjustments : "has"
+@enduml
+
+' 9) valuation_runs / comparable_links / trace_lines
+@startuml valuation
+title valuation_runs / valuation_comparable_links / valuation_trace_lines
+skinparam dpi 150
+
+entity "valuation_runs" as valuation_runs {
+  * valuation_run_id : CHAR(36)
+  --
+  appraisal_id : CHAR(36) FK
+  valuation_status : VARCHAR(30)
+  engine_version : VARCHAR(50)
+  rubric_version : VARCHAR(50)
+  ruleset_version : VARCHAR(50)
+  condition_index : DECIMAL(12,6)
+  market_factor : DECIMAL(12,6)
+  final_value : DECIMAL(18,2)
+  manual_review_required : TINYINT(1)
+  created_at_utc : DATETIME
+}
+
+entity "valuation_comparable_links" as valuation_comparable_links {
+  * valuation_comparable_link_id : CHAR(36)
+  --
+  valuation_run_id : CHAR(36) FK
+  comparable_id : CHAR(36) FK
+  selection_rank : INT
+  similarity_score : DECIMAL(12,6)
+  weighting_factor : DECIMAL(12,6)
+  adjusted_price : DECIMAL(18,2)
+  was_included_in_median : TINYINT(1)
+  created_at_utc : DATETIME
+}
+
+entity "valuation_trace_lines" as valuation_trace_lines {
+  * valuation_trace_line_id : CHAR(36)
+  --
+  valuation_run_id : CHAR(36) FK
+  sort_order : INT
+  trace_type : VARCHAR(30)
+  trace_key : VARCHAR(80)
+  amount : DECIMAL(18,4)
+  factor : DECIMAL(18,6)
+  message : VARCHAR(1000)
+  evidence_ref : VARCHAR(255)
+  created_at_utc : DATETIME
+}
+
+appraisals ||--o{ valuation_runs : "has"
+valuation_runs ||--o{ valuation_comparable_links : "has"
+comparable_sales ||--o{ valuation_comparable_links : "linked_to"
+valuation_runs ||--o{ valuation_trace_lines : "has"
+@enduml
+
+' 10) appraisal_reports / report_exports
+@startuml reports_exports
+title appraisal_reports / report_exports
+skinparam dpi 150
+
+entity "appraisal_reports" as appraisal_reports {
+  * appraisal_report_id : CHAR(36)
+  --
+  appraisal_id : CHAR(36) FK
+  valuation_run_id : CHAR(36) FK NULL
+  report_type : VARCHAR(50)
+  report_version : VARCHAR(50)
+  template_name : VARCHAR(150)
+  report_status : VARCHAR(30)
+  narrative_snapshot : MEDIUMTEXT
+  generated_by_user_id : CHAR(36) FK NULL
+  generated_on_utc : DATETIME
+  created_at_utc : DATETIME
+  updated_at_utc : DATETIME
+}
+
+entity "report_exports" as report_exports {
+  * report_export_id : CHAR(36)
+  --
+  appraisal_report_id : CHAR(36) FK
+  export_format : VARCHAR(20)
+  export_status : VARCHAR(30)
+  storage_provider : VARCHAR(50)
+  storage_path : VARCHAR(500)
+  file_name : VARCHAR(255)
+  file_size_bytes : BIGINT
+  checksum_sha256 : VARCHAR(64)
+  exported_by_user_id : CHAR(36) FK NULL
+  exported_on_utc : DATETIME
+}
+
+appraisals ||--o{ appraisal_reports : "has"
+valuation_runs ||--o{ appraisal_reports : "from"
+users ||--o{ appraisal_reports : "generated_by"
+appraisal_reports ||--o{ report_exports : "has"
+users ||--o{ report_exports : "exported_by"
+@enduml
+
+' End of file

@@ -1,10 +1,6 @@
-<<<<<<< HEAD
 ﻿using ONE_Classics_Nexus.Domain.Entities;
 using System.Threading;
 using System.Threading.Tasks;
-=======
-using ONE_Classics_Nexus.Domain.Entities;
->>>>>>> upgrade-to-NET8-1
 
 namespace ONE_Classics_Nexus.Application.Abstractions.Repositories;
 

@@ -1,9 +1,5 @@
-<<<<<<< HEAD
 ﻿using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
-=======
-using FluentAssertions;
->>>>>>> upgrade-to-NET8-1
 using Microsoft.Extensions.Configuration;
 using ONE_Classics_Nexus.API.Contracts.Appraisals;
 using ONE_Classics_Nexus.API.Contracts.Inspections;

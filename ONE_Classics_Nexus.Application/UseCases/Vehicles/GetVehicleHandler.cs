@@ -3,11 +3,8 @@ using ONE_Classics_Nexus.Application.DTOs;
 using ONE_Classics_Nexus.Application.Exceptions;
 using ONE_Classics_Nexus.Application.Mappings;
 using System;
-<<<<<<< HEAD
 using System.Threading;
 using System.Threading.Tasks;
-=======
->>>>>>> upgrade-to-NET8-1
 
 namespace ONE_Classics_Nexus.Application.UseCases.Vehicles;
 

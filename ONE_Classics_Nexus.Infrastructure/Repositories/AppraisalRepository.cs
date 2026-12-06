@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 ﻿using Dapper;
-=======
-using Dapper;
->>>>>>> upgrade-to-NET8-1
 using ONE_Classics_Nexus.Application.Abstractions.Paging;
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Infrastructure.Database;
@@ -19,33 +15,8 @@ public sealed class AppraisalRepository
         _factory = factory;
     }
 
-<<<<<<< HEAD
-    public async Task<AppraisalEntity> CreateAsync(AppraisalEntity appraisal, CancellationToken ct)
-    {
-        const string sql = """
-            INSERT INTO appraisals
-            (
-                appraisal_id,
-                vehicle_id,
-                status,
-                created_at_utc,
-                updated_at_utc,
-                row_version
-            )
-            VALUES
-            (
-                @AppraisalId,
-                @VehicleId,
-                @Status,
-                @CreatedAtUtc,
-                @UpdatedAtUtc,
-                @RowVersion
-            );
-            """;
-=======
     public Task<AppraisalEntity> CreateAsync(AppraisalEntity appraisal, CancellationToken ct) =>
         new Appraisal.AppraisalRepository(_factory).CreateAsync(appraisal, ct);
->>>>>>> upgrade-to-NET8-1
 
     public Task<AppraisalEntity> InsertAsync(AppraisalEntity appraisal, CancellationToken cancellationToken) =>
         new Appraisal.AppraisalRepository(_factory).InsertAsync(appraisal, cancellationToken);
@@ -53,12 +24,6 @@ public sealed class AppraisalRepository
     public Task<AppraisalEntity?> UpdateAsync(AppraisalEntity appraisal, CancellationToken cancellationToken) =>
         new Appraisal.AppraisalRepository(_factory).UpdateAsync(appraisal, cancellationToken);
 
-<<<<<<< HEAD
-        return appraisal;
-    }
-
-=======
->>>>>>> upgrade-to-NET8-1
     public async Task<AppraisalEntity?> GetByIdAsync(Guid appraisalId, CancellationToken ct)
     {
         const string sql = """
@@ -93,7 +58,6 @@ public sealed class AppraisalRepository
             cancellationToken: ct));
     }
 
-<<<<<<< HEAD
     public async Task<PagedResult<AppraisalEntity>> BrowseAsync(
         AppraisalBrowseFilter filter,
         CancellationToken cancellationToken)
@@ -155,15 +119,3 @@ public sealed class AppraisalRepository
         return affected > 0;
     }
 }
-=======
-    public Task<PagedResult<AppraisalEntity>> BrowseAsync(AppraisalBrowseFilter filter, CancellationToken ct)
-    {
-        // Share the existing filtered/paged query rather than duplicate its SQL.
-        var repository = new Appraisal.AppraisalRepository(_factory);
-        return repository.BrowseAsync(filter, ct);
-    }
-
-    public Task<bool> DeleteAsync(Guid appraisalId, CancellationToken ct) =>
-        new Appraisal.AppraisalRepository(_factory).DeleteAsync(appraisalId, ct);
-}
->>>>>>> upgrade-to-NET8-1

@@ -134,6 +134,7 @@ public sealed class AppraisalConversionContractTests
             Created = appraisal;
             return Task.FromResult(appraisal);
         }
+        public Task<Appraisal> CreateWithSnapshotAsync(Appraisal appraisal, AppraisalSubjectSnapshot snapshot, CancellationToken ct) => throw new NotSupportedException();
         public Task<Appraisal?> UpdateAsync(Appraisal appraisal, CancellationToken ct) => throw new NotSupportedException();
     }
 
@@ -143,7 +144,7 @@ public sealed class AppraisalConversionContractTests
             Task.FromResult<Vehicle?>(id == vehicleId ? new Vehicle { VehicleId = id } : null);
         public Task<Vehicle> CreateAsync(Vehicle vehicle, CancellationToken ct) => throw new NotSupportedException();
         public Task<Vehicle?> UpdateAsync(Vehicle vehicle, CancellationToken ct) => throw new NotSupportedException();
-        public Task<bool> ArchiveAsync(Guid id, CancellationToken ct) => throw new NotSupportedException();
+        public Task<bool> ArchiveAsync(Guid id, long expectedRowVersion, CancellationToken ct) => throw new NotSupportedException();
         public Task<bool> MergeAsync(Guid source, Guid target, CancellationToken ct) => throw new NotSupportedException();
         public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> ListAsync(int page, int pageSize, string make, string model, int? year, string status, CancellationToken ct) => throw new NotSupportedException();
         public Task<(IReadOnlyList<Vehicle> Items, int TotalCount)> ListAsync(

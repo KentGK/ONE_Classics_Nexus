@@ -163,20 +163,8 @@ public sealed class VehicleRepository : IVehicleRepository
         return affected == 0 ? null : await GetByIdAsync(vehicle.VehicleId, ct);
     }
 
-    public async Task<bool> ArchiveAsync(Guid vehicleId, CancellationToken ct)
-    {
-        const string sql = """
-            UPDATE vehicles SET vehicle_status = @Status
-            WHERE vehicle_id = @VehicleId;
-            """;
-        await using var conn = _factory.Create();
-        await conn.OpenAsync(ct);
-        return await conn.ExecuteAsync(new CommandDefinition(sql, new
-        {
-            VehicleId = vehicleId.ToString(),
-            Status = ONE_Classics_Nexus.Domain.Constants.VehicleStatuses.Archived
-        }, cancellationToken: ct)) > 0;
-    }
+    public Task<bool> ArchiveAsync(Guid vehicleId, long expectedRowVersion, CancellationToken ct) =>
+        _fullRepository.ArchiveAsync(vehicleId, expectedRowVersion, ct);
 
     public async Task<(IReadOnlyList<VehicleEntity> Items, int TotalCount)> ListAsync(
         int page, int pageSize, string make, string model, int? year,

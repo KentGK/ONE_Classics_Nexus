@@ -2,11 +2,7 @@ using Dapper;
 using System.Data;
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Infrastructure.Database;
-<<<<<<< HEAD
 using ConditionScoreEntity = ONE_Classics_Nexus.Domain.Entities.ConditionScore;
-=======
-using ConditionScore = ONE_Classics_Nexus.Domain.Entities.ConditionScore;
->>>>>>> upgrade-to-NET8-1
 using InspectionEntity = ONE_Classics_Nexus.Domain.Entities.Inspection;
 
 namespace ONE_Classics_Nexus.Infrastructure.Repositories.Inspection;
@@ -214,55 +210,6 @@ public sealed class InspectionRepository : IInspectionRepository
         return inspection;
     }
 
-    public async Task<InspectionEntity> CreateAsync(
-        InspectionEntity inspection,
-        CancellationToken ct)
-    {
-        ArgumentNullException.ThrowIfNull(inspection);
-        ArgumentNullException.ThrowIfNull(inspection.ConditionScores);
-
-        const string scoreSql = """
-            INSERT INTO condition_scores
-            (
-                condition_score_id, inspection_id, system_number, system_key,
-                score_0_to_5, weight, is_red_flag, notes
-            )
-            VALUES
-            (
-                @ConditionScoreId, @InspectionId, @SystemNumber, @SystemKey,
-                @Score0To5, @Weight, @IsRedFlag, @Notes
-            );
-            """;
-
-        await using var conn = _factory.Create();
-        await conn.OpenAsync(ct);
-        await using var transaction = await conn.BeginTransactionAsync(ct);
-
-        await InsertInspectionAsync(inspection, conn, transaction, ct);
-
-        foreach (var score in inspection.ConditionScores)
-        {
-            await conn.ExecuteAsync(new CommandDefinition(
-                scoreSql,
-                new
-                {
-                    ConditionScoreId = score.ConditionScoreId.ToString(),
-                    InspectionId = inspection.InspectionId.ToString(),
-                    score.SystemNumber,
-                    score.SystemKey,
-                    score.Score0To5,
-                    score.Weight,
-                    score.IsRedFlag,
-                    score.Notes
-                },
-                transaction: transaction,
-                cancellationToken: ct));
-        }
-
-        await transaction.CommitAsync(ct);
-        return inspection;
-    }
-
     private static async Task InsertInspectionAsync(
         InspectionEntity inspection,
         IDbConnection conn,
@@ -367,7 +314,7 @@ public sealed class InspectionRepository : IInspectionRepository
         if (inspection is null)
             return null;
 
-        var scores = await conn.QueryAsync<ConditionScore>(
+        var scores = await conn.QueryAsync<ConditionScoreEntity>(
             new CommandDefinition(
                 scoresSql,
                 new { InspectionId = inspectionId.ToString() },
@@ -579,13 +526,6 @@ public sealed class InspectionRepository : IInspectionRepository
 
         return await GetByIdAsync(inspectionId, cancellationToken);
     }
-
-    public Task SaveScoresAsync(
-        Guid inspectionId,
-        IReadOnlyList<ConditionScore> scores,
-        CancellationToken ct) =>
-        new global::ONE_Classics_Nexus.Infrastructure.Repositories.InspectionRepository(_factory)
-            .SaveScoresAsync(inspectionId, scores, ct);
 
     private static object ToParameters(InspectionEntity inspection)
     {
