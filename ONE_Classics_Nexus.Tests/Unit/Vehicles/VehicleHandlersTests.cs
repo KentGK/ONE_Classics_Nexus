@@ -11,6 +11,21 @@ namespace ONE_Classics_Nexus.Tests.Unit.Vehicles;
 public sealed class VehicleHandlersTests
 {
     [Fact]
+    public void VehicleDto_ConstructorPreservesVehicleDetails()
+    {
+        var dto = new VehicleDto(
+            Guid.NewGuid(), "VIN", 1967, "Ford", "Mustang", null, "GT",
+            "Coupe", null, null, null, 1234, "miles", "Red", "Black",
+            null, DateTime.UtcNow);
+
+        dto.SeriesName.Should().Be("GT");
+        dto.Mileage.Should().Be(1234);
+        dto.OdometerUnit.Should().Be("miles");
+        dto.ExteriorColor.Should().Be("Red");
+        dto.InteriorColor.Should().Be("Black");
+    }
+
+    [Fact]
     public async Task CreateVehicleHandler_ValidRequest_ReturnsVehicle()
     {
         var vehicleTypeId = Guid.NewGuid();

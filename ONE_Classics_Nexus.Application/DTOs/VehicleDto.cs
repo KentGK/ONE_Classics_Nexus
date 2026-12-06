@@ -24,12 +24,7 @@ public sealed record VehicleDto(
     public string? BodyNumber { get; init; }
     public string? EngineNumber { get; init; }
     public string? Marque { get; init; }
-    public string? SeriesName { get; init; }
-    public int? Mileage { get; init; }
-    public string? OdometerUnit { get; init; }
     public string? OdometerStatus { get; init; }
-    public string? ExteriorColor { get; init; }
-    public string? InteriorColor { get; init; }
     public string? AuthenticityProfile { get; init; }
     public string? OriginalityProfile { get; init; }
     public string? RestorationLevel { get; init; }
