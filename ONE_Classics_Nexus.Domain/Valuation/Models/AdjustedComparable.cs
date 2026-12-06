@@ -1,4 +1,9 @@
+<<<<<<< HEAD
 ﻿namespace ONE_Classics_Nexus.Domain.Valuation.Models;
+=======
+namespace ONE_Classics_Nexus.Domain.Valuation.Models;
+
+>>>>>>> upgrade-to-NET8-1
 using System.Collections.Generic;
 
 /// <summary>

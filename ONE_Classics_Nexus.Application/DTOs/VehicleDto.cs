@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace ONE_Classics_Nexus.Application.DTOs;
 
@@ -14,6 +14,7 @@ public sealed record VehicleDto(
     string? Transmission,
     string? Drivetrain,
     string? TitleStatus,
+<<<<<<< HEAD
     DateTime CreatedAtUtc)
 {
     public Guid? VehicleTypeId { get; init; }
@@ -39,3 +40,6 @@ public sealed record VehicleDto(
     public long RowVersion { get; init; }
     public DateTime UpdatedAtUtc { get; init; }
 }
+=======
+    DateTime CreatedAtUtc);
+>>>>>>> upgrade-to-NET8-1

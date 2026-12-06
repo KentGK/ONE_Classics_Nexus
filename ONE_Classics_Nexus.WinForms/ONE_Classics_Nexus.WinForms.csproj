@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -10,14 +10,20 @@
 
   <ItemGroup>
     <PackageReference Include="FluentAssertions" Version="8.11.0" />
+<<<<<<< HEAD
+=======
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+>>>>>>> upgrade-to-NET8-1
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.5" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\ONE_Classics_Nexus.API\ONE_Classics_Nexus.API.csproj" />
     <ProjectReference Include="..\ONE_Classics_Nexus.Application\ONE_Classics_Nexus.Application.csproj" />
+    <ProjectReference Include="..\ONE_Classics_Nexus.API\ONE_Classics_Nexus.API.csproj" />
   </ItemGroup>
 
+<<<<<<< HEAD
   <ItemGroup>
     <Compile Remove="Forms\Inspections\2BDelInspectionWorkspaceForm.cs" />
     <Compile Remove="Forms\Inspections\2BDelInspectionWorkspaceForm.Design.cs" />
@@ -33,3 +39,6 @@
   </ItemGroup>
 
 </Project>
+=======
+</Project>
+>>>>>>> upgrade-to-NET8-1

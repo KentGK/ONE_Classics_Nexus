@@ -1,4 +1,9 @@
 using System;
+<<<<<<< HEAD
+=======
+using System.Collections.Generic;
+
+>>>>>>> upgrade-to-NET8-1
 namespace ONE_Classics_Nexus.Domain.Constants;
 
 public static class OdometerStatuses

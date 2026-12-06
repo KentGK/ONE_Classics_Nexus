@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿// Import custom middleware for centralized error handling
 using ONE_Classics_Nexus.API.Middleware.GlobalExceptionHandling;
 using ONE_Classics_Nexus.API.ApplicationPorts;
@@ -5,6 +6,10 @@ using ONE_Classics_Nexus.API.AppraisalRequests;
 using ONE_Classics_Nexus.API.DependencyInjection;
 using ONE_Classics_Nexus.API.Services;
 using ONE_Classics_Nexus.API.Validation.Vehicles;
+=======
+// Import custom middleware for centralized error handling
+using ONE_Classics_Nexus.API.Middleware;
+>>>>>>> upgrade-to-NET8-1
 
 // Import Infrastructure DI extension (registers DB, repositories, handlers)
 using ONE_Classics_Nexus.Infrastructure.DependencyInjection;

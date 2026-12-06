@@ -1,7 +1,11 @@
 {
   "version": 2,
 <<<<<<< HEAD
+<<<<<<< HEAD
   "dgSpecHash": "lEivWcS1OT0=",
+=======
+  "dgSpecHash": "PXV8KI37O18=",
+>>>>>>> upgrade-to-NET8-1
   "success": true,
   "projectFilePath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.WinForms\\ONE_Classics_Nexus.WinForms.csproj",
 =======
@@ -12,7 +16,11 @@
   "expectedPackageFiles": [
     "C:\\Users\\kentk\\.nuget\\packages\\dapper\\2.1.72\\dapper.2.1.72.nupkg.sha512",
     "C:\\Users\\kentk\\.nuget\\packages\\fluentassertions\\8.11.0\\fluentassertions.8.11.0.nupkg.sha512",
+<<<<<<< HEAD
     "C:\\Users\\kentk\\.nuget\\packages\\fluentvalidation\\11.11.0\\fluentvalidation.11.11.0.nupkg.sha512",
+=======
+    "C:\\Users\\kentk\\.nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
+>>>>>>> upgrade-to-NET8-1
     "C:\\Users\\kentk\\.nuget\\packages\\microsoft.extensions.apidescription.server\\6.0.5\\microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
     "C:\\Users\\kentk\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\9.0.8\\microsoft.extensions.configuration.abstractions.9.0.8.nupkg.sha512",
     "C:\\Users\\kentk\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.5\\microsoft.extensions.dependencyinjection.10.0.5.nupkg.sha512",

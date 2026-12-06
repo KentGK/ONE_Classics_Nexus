@@ -1,6 +1,10 @@
 {
   "version": 2,
+<<<<<<< HEAD
   "dgSpecHash": "3tFAd7DArBI=",
+=======
+  "dgSpecHash": "8JUPCWAMbtI=",
+>>>>>>> upgrade-to-NET8-1
   "success": true,
   "projectFilePath": "R:\\Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj",
   "expectedPackageFiles": [

@@ -9,6 +9,10 @@
       "ONE_Classics_Nexus.WinForms/1.0.0": {
         "dependencies": {
           "FluentAssertions": "8.11.0",
+<<<<<<< HEAD
+=======
+          "FluentValidation": "12.2.0",
+>>>>>>> upgrade-to-NET8-1
           "Microsoft.Extensions.DependencyInjection": "10.0.5",
           "ONE_Classics_Nexus.API": "1.0.0",
           "ONE_Classics_Nexus.Application": "1.0.0"
@@ -21,8 +25,12 @@
         "runtime": {
           "lib/net8.0/Dapper.dll": {
             "assemblyVersion": "2.0.0.0",
+<<<<<<< HEAD
             "fileVersion": "2.1.72.10375",
             "localPath": "Dapper.dll"
+=======
+            "fileVersion": "2.1.72.10375"
+>>>>>>> upgrade-to-NET8-1
           }
         }
       },
@@ -30,6 +38,7 @@
         "runtime": {
           "lib/net6.0/FluentAssertions.dll": {
             "assemblyVersion": "8.11.0.0",
+<<<<<<< HEAD
             "fileVersion": "8.11.0.0",
             "localPath": "FluentAssertions.dll"
           }
@@ -44,6 +53,21 @@
           }
         }
       },
+=======
+            "fileVersion": "8.11.0.0"
+          }
+        }
+      },
+      "FluentValidation/12.2.0": {
+        "runtime": {
+          "lib/net8.0/FluentValidation.dll": {
+            "assemblyVersion": "12.0.0.0",
+            "fileVersion": "12.2.0.0"
+          }
+        }
+      },
+      "Microsoft.Extensions.ApiDescription.Server/6.0.5": {},
+>>>>>>> upgrade-to-NET8-1
       "Microsoft.Extensions.Configuration.Abstractions/9.0.8": {
         "dependencies": {
           "Microsoft.Extensions.Primitives": "9.0.8"
@@ -51,8 +75,12 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll": {
             "assemblyVersion": "9.0.0.0",
+<<<<<<< HEAD
             "fileVersion": "9.0.825.36511",
             "localPath": "Microsoft.Extensions.Configuration.Abstractions.dll"
+=======
+            "fileVersion": "9.0.825.36511"
+>>>>>>> upgrade-to-NET8-1
           }
         }
       },
@@ -176,9 +204,104 @@
           }
         }
       },
+      "Microsoft.Extensions.Logging.Abstractions/8.0.2": {
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.5"
+        },
+        "runtime": {
+          "lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.1024.46610"
+          }
+        }
+      },
+      "Microsoft.Extensions.Primitives/9.0.8": {
+        "runtime": {
+          "lib/net8.0/Microsoft.Extensions.Primitives.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.825.36511"
+          }
+        }
+      },
+      "Microsoft.OpenApi/1.6.14": {
+        "runtime": {
+          "lib/netstandard2.0/Microsoft.OpenApi.dll": {
+            "assemblyVersion": "1.6.14.0",
+            "fileVersion": "1.6.14.0"
+          }
+        }
+      },
+      "MySqlConnector/2.6.2": {
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.5",
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.2"
+        },
+        "runtime": {
+          "lib/net8.0/MySqlConnector.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.6.2.0"
+          }
+        }
+      },
+      "Swashbuckle.AspNetCore/6.6.2": {
+        "dependencies": {
+          "Microsoft.Extensions.ApiDescription.Server": "6.0.5",
+          "Swashbuckle.AspNetCore.Swagger": "6.6.2",
+          "Swashbuckle.AspNetCore.SwaggerGen": "6.6.2",
+          "Swashbuckle.AspNetCore.SwaggerUI": "6.6.2"
+        }
+      },
+      "Swashbuckle.AspNetCore.Swagger/6.6.2": {
+        "dependencies": {
+          "Microsoft.OpenApi": "1.6.14"
+        },
+        "runtime": {
+          "lib/net8.0/Swashbuckle.AspNetCore.Swagger.dll": {
+            "assemblyVersion": "6.6.2.0",
+            "fileVersion": "6.6.2.401"
+          }
+        }
+      },
+      "Swashbuckle.AspNetCore.SwaggerGen/6.6.2": {
+        "dependencies": {
+          "Swashbuckle.AspNetCore.Swagger": "6.6.2"
+        },
+        "runtime": {
+          "lib/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll": {
+            "assemblyVersion": "6.6.2.0",
+            "fileVersion": "6.6.2.401"
+          }
+        }
+      },
+      "Swashbuckle.AspNetCore.SwaggerUI/6.6.2": {
+        "runtime": {
+          "lib/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll": {
+            "assemblyVersion": "6.6.2.0",
+            "fileVersion": "6.6.2.401"
+          }
+        }
+      },
+      "ONE_Classics_Nexus.API/1.0.0": {
+        "dependencies": {
+          "FluentValidation": "12.2.0",
+          "MySqlConnector": "2.6.2",
+          "ONE_Classics_Nexus.Application": "1.0.0",
+          "ONE_Classics_Nexus.Infrastructure": "1.0.0",
+          "Swashbuckle.AspNetCore": "6.6.2"
+        },
+        "runtime": {
+          "ONE_Classics_Nexus.API.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
       "ONE_Classics_Nexus.Application/1.0.0": {
         "dependencies": {
+<<<<<<< HEAD
           "FluentAssertions": "8.11.0",
+=======
+>>>>>>> upgrade-to-NET8-1
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.5",
           "ONE_Classics_Nexus.Domain": "1.0.0"
         },
@@ -203,7 +326,10 @@
       "ONE_Classics_Nexus.Infrastructure/1.0.0": {
         "dependencies": {
           "Dapper": "2.1.72",
+<<<<<<< HEAD
           "FluentAssertions": "8.11.0",
+=======
+>>>>>>> upgrade-to-NET8-1
           "Microsoft.Extensions.Configuration.Abstractions": "9.0.8",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.5",
           "MySqlConnector": "2.6.2",
@@ -239,12 +365,28 @@
       "path": "fluentassertions/8.11.0",
       "hashPath": "fluentassertions.8.11.0.nupkg.sha512"
     },
+<<<<<<< HEAD
     "FluentValidation/11.11.0": {
       "type": "package",
       "serviceable": true,
       "sha512": "sha512-cyIVdQBwSipxWG8MA3Rqox7iNbUNUTK5bfJi9tIdm4CAfH71Oo5ABLP4/QyrUwuakqpUEPGtE43BDddvEehuYw==",
       "path": "fluentvalidation/11.11.0",
       "hashPath": "fluentvalidation.11.11.0.nupkg.sha512"
+=======
+    "FluentValidation/12.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-DR3lFbdnKucaaj1/8zMNOACMz/64igzox1yVZSFVsLxYB5mxAB+wFP1WZ8fjwrZnbU1KA1DoMzHKYKxUfuZ4wQ==",
+      "path": "fluentvalidation/12.2.0",
+      "hashPath": "fluentvalidation.12.2.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.ApiDescription.Server/6.0.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Ckb5EDBUNJdFWyajfXzUIMRkhf52fHZOQuuZg/oiu8y7zDCVwD0iHhew6MnThjHmevanpxL3f5ci2TtHQEN6bw==",
+      "path": "microsoft.extensions.apidescription.server/6.0.5",
+      "hashPath": "microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512"
+>>>>>>> upgrade-to-NET8-1
     },
     "Microsoft.Extensions.Configuration.Abstractions/9.0.8": {
       "type": "package",

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace ONE_Classics_Nexus.Domain.Entities;
 
@@ -39,8 +39,12 @@ public sealed class ConditionScore
         if (weight < 0m)
             throw new ArgumentOutOfRangeException(nameof(weight), "Weight cannot be negative.");
 
+<<<<<<< HEAD
         var now = DateTime.UtcNow;
 
+=======
+        var nowUtc = DateTime.UtcNow;
+>>>>>>> upgrade-to-NET8-1
         return new ConditionScore
         {
             ConditionScoreId = Guid.NewGuid(),
@@ -51,8 +55,13 @@ public sealed class ConditionScore
             Weight = weight,
             IsRedFlag = isRedFlag,
             Notes = string.IsNullOrWhiteSpace(notes) ? null : notes.Trim(),
+<<<<<<< HEAD
             CreatedAtUtc = now,
             UpdatedAtUtc = now
+=======
+            CreatedAtUtc = nowUtc,
+            UpdatedAtUtc = nowUtc
+>>>>>>> upgrade-to-NET8-1
         };
     }
 

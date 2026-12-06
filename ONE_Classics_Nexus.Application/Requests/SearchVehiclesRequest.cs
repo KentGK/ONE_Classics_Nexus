@@ -2,6 +2,8 @@ using System;
 
 namespace ONE_Classics_Nexus.Application.Requests;
 
+using System;
+
 public sealed class SearchVehiclesRequest
 {
     public string? Search { get; set; }

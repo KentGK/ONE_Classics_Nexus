@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration;
 using MySqlConnector;
 using System.Data;
 
@@ -18,6 +18,7 @@ public sealed class MySqlConnectionFactory : IDbConnectionFactory
     {
         return new MySqlConnection(_connectionString);
     }
+<<<<<<< HEAD
 
     public async Task<IDbConnection> CreateOpenConnectionAsync(CancellationToken cancellationToken = default)
     {
@@ -34,3 +35,6 @@ public sealed class MySqlConnectionFactory : IDbConnectionFactory
         }
     }
 }
+=======
+}
+>>>>>>> upgrade-to-NET8-1

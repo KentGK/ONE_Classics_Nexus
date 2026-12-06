@@ -1,8 +1,15 @@
+<<<<<<< HEAD
 ﻿using Dapper;
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Infrastructure.Database;
 using InspectionEntity = ONE_Classics_Nexus.Domain.Entities.Inspection;
 using ConditionScoreEntity = ONE_Classics_Nexus.Domain.Entities.ConditionScore;
+=======
+using Dapper;
+using ONE_Classics_Nexus.Domain.Entities;
+using ONE_Classics_Nexus.Infrastructure.Database;
+using InspectionEntity = ONE_Classics_Nexus.Domain.Entities.Inspection;
+>>>>>>> upgrade-to-NET8-1
 
 namespace ONE_Classics_Nexus.Infrastructure.Repositories;
 
@@ -108,6 +115,7 @@ public sealed class InspectionRepository
                 inspection_id     AS InspectionId,
                 appraisal_id      AS AppraisalId,
                 inspection_type   AS InspectionType,
+                status            AS Status,
                 created_at_utc    AS CreatedAtUtc,
                 updated_at_utc    AS UpdatedAtUtc
             FROM inspections
@@ -149,6 +157,7 @@ public sealed class InspectionRepository
         return inspection;
     }
 
+<<<<<<< HEAD
     public async Task<IReadOnlyList<InspectionEntity>> GetByAppraisalIdAsync(
         Guid appraisalId,
         CancellationToken cancellationToken)
@@ -172,11 +181,38 @@ public sealed class InspectionRepository
             sql,
             new { AppraisalId = appraisalId.ToString() },
             cancellationToken: cancellationToken));
+=======
+    public async Task<IReadOnlyList<InspectionEntity>> GetByAppraisalIdAsync(Guid appraisalId, CancellationToken ct)
+    {
+        const string sql = """
+            SELECT
+                inspection_id   AS InspectionId,
+                appraisal_id    AS AppraisalId,
+                inspection_type AS InspectionType,
+                status          AS Status,
+                created_at_utc  AS CreatedAtUtc,
+                updated_at_utc  AS UpdatedAtUtc
+            FROM inspections
+            WHERE appraisal_id = @AppraisalId
+            ORDER BY created_at_utc DESC, inspection_id;
+            """;
+
+        await using var conn = _factory.Create();
+        await conn.OpenAsync(ct);
+        var inspections = await conn.QueryAsync<InspectionEntity>(new CommandDefinition(
+            sql,
+            new { AppraisalId = appraisalId.ToString() },
+            cancellationToken: ct));
+>>>>>>> upgrade-to-NET8-1
 
         return inspections.ToArray();
     }
 
+<<<<<<< HEAD
     public async Task SaveScoresAsync(Guid inspectionId, IReadOnlyList<ConditionScoreEntity> scores, CancellationToken ct)
+=======
+    public async Task SaveScoresAsync(Guid inspectionId, IReadOnlyList<ConditionScore> scores, CancellationToken ct)
+>>>>>>> upgrade-to-NET8-1
     {
         const string deleteScoresSql = """
             DELETE FROM condition_scores

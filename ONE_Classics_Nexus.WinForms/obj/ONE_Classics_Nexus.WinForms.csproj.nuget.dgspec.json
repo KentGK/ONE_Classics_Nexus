@@ -5,24 +5,14 @@
     "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.WinForms\\ONE_Classics_Nexus.WinForms.csproj": {}
   },
   "projects": {
-    "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj": {
-      "restore": {
-        "projectUniqueName": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj",
-        "projectName": "ONE_Classics_Nexus.Application",
-        "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj",
-        "UsingMicrosoftNETSdk": false,
-=======
-    "R:\\Nexus_App\\ONE_Classics_Nexus.WinForms\\ONE_Classics_Nexus.WinForms.csproj": {}
-  },
-  "projects": {
-    "R:\\Nexus_App\\ONE_Classics_Nexus.API\\ONE_Classics_Nexus.API.csproj": {
+    "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.API\\ONE_Classics_Nexus.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "R:\\Nexus_App\\ONE_Classics_Nexus.API\\ONE_Classics_Nexus.API.csproj",
+        "projectUniqueName": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.API\\ONE_Classics_Nexus.API.csproj",
         "projectName": "ONE_Classics_Nexus.API",
-        "projectPath": "R:\\Nexus_App\\ONE_Classics_Nexus.API\\ONE_Classics_Nexus.API.csproj",
+        "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.API\\ONE_Classics_Nexus.API.csproj",
         "packagesPath": "C:\\Users\\kentk\\.nuget\\packages\\",
-        "outputPath": "R:\\Nexus_App\\ONE_Classics_Nexus.API\\obj\\",
+        "outputPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.API\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -40,22 +30,16 @@
           "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
->>>>>>> upgrade-to-NET8
         "frameworks": {
           "net8.0": {
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-<<<<<<< HEAD
-              "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj": {
-                "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj"
-=======
-              "R:\\Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj": {
-                "projectPath": "R:\\Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj"
+              "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj": {
+                "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj"
               },
-              "R:\\Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj": {
-                "projectPath": "R:\\Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj"
->>>>>>> upgrade-to-NET8
+              "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj"
               }
             }
           }
@@ -73,29 +57,10 @@
         "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
-<<<<<<< HEAD
-        "net48": {}
-      }
-    },
-    "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj": {
-      "restore": {
-        "projectUniqueName": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj",
-        "projectName": "ONE_Classics_Nexus.Domain",
-        "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj",
-        "UsingMicrosoftNETSdk": false,
-        "frameworks": {
-          "net48": {
-            "projectReferences": {}
-          }
-=======
         "net8.0": {
           "framework": "net8.0",
           "targetAlias": "net8.0",
           "dependencies": {
-            "FluentAssertions": {
-              "target": "Package",
-              "version": "[8.11.0, )"
-            },
             "FluentValidation": {
               "target": "Package",
               "version": "[11.11.0, )"
@@ -129,7 +94,309 @@
             }
           },
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj",
+        "projectName": "ONE_Classics_Nexus.Application",
+        "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj",
+<<<<<<< HEAD
+        "UsingMicrosoftNETSdk": false,
+=======
+    "R:\\Nexus_App\\ONE_Classics_Nexus.WinForms\\ONE_Classics_Nexus.WinForms.csproj": {}
+  },
+  "projects": {
+    "R:\\Nexus_App\\ONE_Classics_Nexus.API\\ONE_Classics_Nexus.API.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "R:\\Nexus_App\\ONE_Classics_Nexus.API\\ONE_Classics_Nexus.API.csproj",
+        "projectName": "ONE_Classics_Nexus.API",
+        "projectPath": "R:\\Nexus_App\\ONE_Classics_Nexus.API\\ONE_Classics_Nexus.API.csproj",
+        "packagesPath": "C:\\Users\\kentk\\.nuget\\packages\\",
+        "outputPath": "R:\\Nexus_App\\ONE_Classics_Nexus.API\\obj\\",
+=======
+        "packagesPath": "C:\\Users\\kentk\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\obj\\",
+>>>>>>> upgrade-to-NET8-1
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\kentk\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+<<<<<<< HEAD
 >>>>>>> upgrade-to-NET8
+=======
+>>>>>>> upgrade-to-NET8-1
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+<<<<<<< HEAD
+              "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj": {
+                "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj"
+=======
+              "R:\\Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj": {
+                "projectPath": "R:\\Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj"
+              },
+              "R:\\Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj": {
+                "projectPath": "R:\\Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj"
+>>>>>>> upgrade-to-NET8
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "11.0.100"
+      },
+      "frameworks": {
+<<<<<<< HEAD
+<<<<<<< HEAD
+        "net48": {}
+=======
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.8, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+>>>>>>> upgrade-to-NET8-1
+      }
+    },
+    "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj",
+        "projectName": "ONE_Classics_Nexus.Domain",
+        "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj",
+        "packagesPath": "C:\\Users\\kentk\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\kentk\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+<<<<<<< HEAD
+=======
+=======
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "11.0.100"
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj",
+        "projectName": "ONE_Classics_Nexus.Infrastructure",
+        "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Infrastructure\\ONE_Classics_Nexus.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\kentk\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Infrastructure\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\kentk\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj": {
+                "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj"
+              },
+              "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj": {
+                "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Domain\\ONE_Classics_Nexus.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "11.0.100"
+      },
+      "frameworks": {
+>>>>>>> upgrade-to-NET8-1
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+<<<<<<< HEAD
+            "FluentAssertions": {
+              "target": "Package",
+              "version": "[8.11.0, )"
+            },
+            "FluentValidation": {
+              "target": "Package",
+              "version": "[11.11.0, )"
+=======
+            "Dapper": {
+              "target": "Package",
+              "version": "[2.1.72, )"
+            },
+            "Microsoft.Extensions.Configuration.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.8, )"
+            },
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.8, )"
+>>>>>>> upgrade-to-NET8-1
+            },
+            "MySqlConnector": {
+              "target": "Package",
+              "version": "[2.6.2, )"
+<<<<<<< HEAD
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[6.6.2, )"
+=======
+>>>>>>> upgrade-to-NET8-1
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+<<<<<<< HEAD
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+=======
+>>>>>>> upgrade-to-NET8-1
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+<<<<<<< HEAD
+>>>>>>> upgrade-to-NET8
+=======
+>>>>>>> upgrade-to-NET8-1
         }
       }
     },
@@ -456,6 +723,12 @@
             "targetAlias": "net8.0-windows",
             "projectReferences": {
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+              "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.API\\ONE_Classics_Nexus.API.csproj": {
+                "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.API\\ONE_Classics_Nexus.API.csproj"
+              },
+>>>>>>> upgrade-to-NET8-1
               "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj": {
                 "projectPath": "C:\\Users\\kentk\\Documents\\ONE_Classics_Nexus_App\\ONE_Classics_Nexus.Application\\ONE_Classics_Nexus.Application.csproj"
 =======
@@ -490,6 +763,13 @@
               "target": "Package",
               "version": "[8.11.0, )"
             },
+<<<<<<< HEAD
+=======
+            "FluentValidation": {
+              "target": "Package",
+              "version": "[12.2.0, )"
+            },
+>>>>>>> upgrade-to-NET8-1
             "Microsoft.Extensions.DependencyInjection": {
               "target": "Package",
               "version": "[10.0.5, )"
@@ -515,10 +795,14 @@
             }
           },
 <<<<<<< HEAD
+<<<<<<< HEAD
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.321/PortableRuntimeIdentifierGraph.json"
 =======
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
 >>>>>>> upgrade-to-NET8
+=======
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
+>>>>>>> upgrade-to-NET8-1
         }
       }
     }

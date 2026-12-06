@@ -1,4 +1,4 @@
-﻿using ONE_Classics_Nexus.Application.DTOs;
+using ONE_Classics_Nexus.Application.DTOs;
 using ONE_Classics_Nexus.Domain.Entities;
 using System.Linq;
 
@@ -44,6 +44,16 @@ public static class DomainMappings
         UpdatedAtUtc = vehicle.UpdatedAtUtc
     };
 
+    public static VehicleSummaryDto ToSummaryDto(this Vehicle vehicle) => new(
+        vehicle.VehicleId,
+        vehicle.Vin,
+        vehicle.Year,
+        vehicle.Make,
+        vehicle.Model,
+        vehicle.Trim,
+        vehicle.BodyStyle,
+        vehicle.TitleStatus);
+
     public static AppraisalDto ToDto(this Appraisal appraisal) => new(
         appraisal.AppraisalId,
         appraisal.VehicleId,
@@ -54,6 +64,29 @@ public static class DomainMappings
     {
         AppraisalNumber = appraisal.AppraisalNumber
     };
+<<<<<<< HEAD
+=======
+
+    public static AppraisalDetailDto ToDetailDto(this Appraisal appraisal, Vehicle vehicle) => new(
+        appraisal.AppraisalId,
+        appraisal.VehicleId,
+        appraisal.AppraisalNumber,
+        appraisal.AppraisalRequestId,
+        appraisal.ClientId,
+        appraisal.AssignedAppraiserId,
+        appraisal.AssignedReviewerId,
+        appraisal.AppraisalType,
+        appraisal.Status,
+        appraisal.IntakeStatus,
+        appraisal.InspectionStatus,
+        appraisal.ValuationStatus,
+        appraisal.ReportStatus,
+        appraisal.EffectiveDateUtc,
+        appraisal.RowVersion,
+        appraisal.CreatedAtUtc,
+        appraisal.UpdatedAtUtc,
+        vehicle.ToDto());
+>>>>>>> upgrade-to-NET8-1
 
     public static ConditionScoreDto ToDto(this ConditionScore score) => new(
         score.ConditionScoreId,

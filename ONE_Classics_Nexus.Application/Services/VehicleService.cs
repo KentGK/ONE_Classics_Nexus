@@ -1,9 +1,12 @@
-﻿using ONE_Classics_Nexus.Application.Abstractions.Paging;
+using ONE_Classics_Nexus.Application.Abstractions.Paging;
 using ONE_Classics_Nexus.Application.Abstractions.Repositories;
 using ONE_Classics_Nexus.Application.Abstractions.Services;
 using ONE_Classics_Nexus.Application.Contracts.Vehicles;
+<<<<<<< HEAD
 using ONE_Classics_Nexus.Application.Exceptions;
 using ONE_Classics_Nexus.Application.Requests;
+=======
+>>>>>>> upgrade-to-NET8-1
 using ONE_Classics_Nexus.Domain.Constants;
 using ONE_Classics_Nexus.Domain.Entities;
 
@@ -187,6 +190,7 @@ namespace ONE_Classics_Nexus.Application.Services
         {
             ArgumentNullException.ThrowIfNull(query);
 
+<<<<<<< HEAD
             var page = query.PageNumber < 1 ? 1 : query.PageNumber;
             var pageSize = query.PageSize is < 1 or > 200 ? 20 : query.PageSize;
             var (items, totalCount) = await _vehicleRepository.SearchAsync(new SearchVehiclesRequest
@@ -200,14 +204,26 @@ namespace ONE_Classics_Nexus.Application.Services
 
             var dtoItems = items.Select(MapToListItemDto).ToList();
             return new PagedResult<VehicleListItemDto>(dtoItems, page, pageSize, totalCount);
+=======
+            var page = GetOptionalInt(query, defaultValue: 1, "Page", "PageNumber");
+            var pageSize = GetOptionalInt(query, defaultValue: 25, "PageSize");
+            var make = GetOptionalString(query, "Make") ?? string.Empty;
+            var model = GetOptionalString(query, "Model") ?? string.Empty;
+            var year = GetOptionalNullableInt(query, "Year");
+            var titleStatus = GetOptionalString(query, "TitleStatus") ?? string.Empty;
+
+            var (items, totalCount) = await _vehicleRepository.ListAsync(
+                page, pageSize, make, model, year, titleStatus, cancellationToken);
+            return CreatePagedResult(items.Select(MapToListItemDto).ToList(), totalCount, page, pageSize);
+>>>>>>> upgrade-to-NET8-1
         }
 
         private static VehicleListItemDto MapToListItemDto(Vehicle vehicle)
         {
             return new VehicleListItemDto(
                 vehicle.VehicleId,
-                vehicle.Make ?? string.Empty,
-                vehicle.Model ?? string.Empty,
+                vehicle.Make,
+                vehicle.Model,
                 vehicle.Year,
                 vehicle.Vin,
                 string.Equals(vehicle.VehicleStatus, VehicleStatuses.Archived, StringComparison.OrdinalIgnoreCase),

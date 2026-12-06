@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace ONE_Classics_Nexus.Domain.Entities;
 
@@ -11,7 +11,11 @@ public sealed class Appraisal
     public Guid? ClientId { get; set; }
     public Guid? AssignedAppraiserId { get; set; }
     public Guid? AssignedReviewerId { get; set; }
+<<<<<<< HEAD
     public string AppraisalType { get; set; } = "Standard";
+=======
+    public string AppraisalType { get; set; } = string.Empty;
+>>>>>>> upgrade-to-NET8-1
     public string Status { get; set; } = "Draft";
     public string? IntakeStatus { get; set; }
     public string? InspectionStatus { get; set; }
