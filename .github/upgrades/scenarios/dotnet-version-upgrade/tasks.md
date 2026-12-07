@@ -1,6 +1,6 @@
 # Migration Progress
 
-**Progress**: 7/11 tasks complete <progress value="64" max="100"></progress> 64%
+**Progress**: 8/11 tasks complete <progress value="73" max="100"></progress> 73%
 **Status**: In Progress - Task 05-shared-libraries
 
 ## Tasks
@@ -13,7 +13,7 @@
   - ✅ 04.02-api-tests-compatibility: Review test behavior findings and clear project warnings ([Content](tasks/04.02-api-tests-compatibility/task.md), [Progress](tasks/04.02-api-tests-compatibility/progress-details.md))
 - 🔄 05-shared-libraries: Consolidate shared libraries on .NET 10 ([Content](tasks/05-shared-libraries/task.md))
   - ✅ 05.01-domain: Retarget the Domain library to .NET 10 ([Content](tasks/05.01-domain/task.md), [Progress](tasks/05.01-domain/progress-details.md))
-  - 🔲 05.02-application: Retarget the Application library to .NET 10 ([Content](tasks/05.02-application/task.md))
+  - ✅ 05.02-application: Retarget the Application library to .NET 10 ([Content](tasks/05.02-application/task.md), [Progress](tasks/05.02-application/progress-details.md))
   - 🔲 05.03-infrastructure: Retarget Infrastructure and validate all consumers ([Content](tasks/05.03-infrastructure/task.md))
 - 🔲 06-final-validation: Validate the complete solution ([Content](tasks/06-final-validation/task.md))
 

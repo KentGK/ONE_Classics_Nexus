@@ -21,7 +21,7 @@ namespace ONE_Classics_Nexus.Domain.Entities
         public DateTime CreatedAtUtc { get; set; }
         public DateTime UpdatedAtUtc { get; set; }
         public List<ConditionScore> ConditionScores { get; set; } = new List<ConditionScore>();
-        public static Inspection Create(Guid appraisalId, string inspectionType = null)
+        public static Inspection Create(Guid appraisalId, string? inspectionType = null)
         {
             if (appraisalId == Guid.Empty)
                 throw new ArgumentException("AppraisalId is required.", nameof(appraisalId));
