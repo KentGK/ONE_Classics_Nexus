@@ -1,4 +1,6 @@
-﻿using System.Drawing;
+#nullable enable
+
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace ONE_Classics_Nexus.WinForms.Forms.AppraisalRequests;

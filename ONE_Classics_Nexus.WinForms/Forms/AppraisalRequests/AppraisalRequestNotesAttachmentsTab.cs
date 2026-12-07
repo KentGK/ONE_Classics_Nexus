@@ -15,7 +15,6 @@ public sealed class AppraisalRequestNotesAttachmentsTab : UserControl
     private readonly TextBox _txtModifications = new();
     private readonly TextBox _txtRestoration = new();
 
-    private bool _suppressDirtyTracking;
     private bool _isDirty;
 
     public AppraisalRequestNotesAttachmentsTab()
@@ -151,9 +150,6 @@ public sealed class AppraisalRequestNotesAttachmentsTab : UserControl
 
     private void MarkDirty()
     {
-        if (_suppressDirtyTracking)
-            return;
-
         SetDirty(true);
     }
 
