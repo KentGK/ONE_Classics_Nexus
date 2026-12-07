@@ -1,7 +1,7 @@
 # Migration Progress
 
-**Progress**: 6/8 tasks complete <progress value="75" max="100"></progress> 75%
-**Status**: Not Started
+**Progress**: 7/11 tasks complete <progress value="64" max="100"></progress> 64%
+**Status**: In Progress - Task 05-shared-libraries
 
 ## Tasks
 
@@ -11,7 +11,10 @@
 - ✅ 04-api-tests: Upgrade the API and its tests ([Content](tasks/04-api-tests/task.md), [Progress](tasks/04-api-tests/progress-details.md))
   - ✅ 04.01-api-tests-framework: Retarget API and tests with assessed packages ([Content](tasks/04.01-api-tests-framework/task.md), [Progress](tasks/04.01-api-tests-framework/progress-details.md))
   - ✅ 04.02-api-tests-compatibility: Review test behavior findings and clear project warnings ([Content](tasks/04.02-api-tests-compatibility/task.md), [Progress](tasks/04.02-api-tests-compatibility/progress-details.md))
-- 🔲 05-shared-libraries: Consolidate shared libraries on .NET 10 ([Content](tasks/05-shared-libraries/task.md))
+- 🔄 05-shared-libraries: Consolidate shared libraries on .NET 10 ([Content](tasks/05-shared-libraries/task.md))
+  - ✅ 05.01-domain: Retarget the Domain library to .NET 10 ([Content](tasks/05.01-domain/task.md), [Progress](tasks/05.01-domain/progress-details.md))
+  - 🔲 05.02-application: Retarget the Application library to .NET 10 ([Content](tasks/05.02-application/task.md))
+  - 🔲 05.03-infrastructure: Retarget Infrastructure and validate all consumers ([Content](tasks/05.03-infrastructure/task.md))
 - 🔲 06-final-validation: Validate the complete solution ([Content](tasks/06-final-validation/task.md))
 
 **Legend**: ✅ Complete | 🔄 In Progress | 🔲 Pending | ⚠️ Blocked | ❌ Failed
