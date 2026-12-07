@@ -27,11 +27,11 @@ public sealed class AppraisalRequestPartyIdentificationIntegrationTests
 
         using var client = factory.CreateClient();
 
-        var response = await client.GetAsync($"/api/appraisal-requests/{requestId}/party-identification");
+        var response = await client.GetAsync($"/api/appraisal-requests/{requestId}/party-identification", TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-        var body = await response.Content.ReadFromJsonAsync<PartyIdentificationResponse>();
+        var body = await response.Content.ReadFromJsonAsync<PartyIdentificationResponse>(cancellationToken: TestContext.Current.CancellationToken);
         body.Should().NotBeNull();
         body!.AppraisalRequestId.Should().Be(requestId);
         body.Validation.IsValid.Should().BeTrue();
@@ -49,17 +49,15 @@ public sealed class AppraisalRequestPartyIdentificationIntegrationTests
 
         using var client = factory.CreateClient();
 
-        var response = await client.PutAsJsonAsync(
-            $"/api/appraisal-requests/{requestId}/party-identification/client",
-            new SetAppraisalRequestClientRequest(Guid.Empty, 1UL));
+        var response = await client.PutAsJsonAsync($"/api/appraisal-requests/{requestId}/party-identification/client", new SetAppraisalRequestClientRequest(Guid.Empty, 1UL), cancellationToken: TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be((HttpStatusCode)422);
 
-        var problem = await response.Content.ReadFromJsonAsync<ProblemDetailsResponse>();
+        var problem = await response.Content.ReadFromJsonAsync<ProblemDetailsResponse>(cancellationToken: TestContext.Current.CancellationToken);
         problem.Should().NotBeNull();
         problem!.Status.Should().Be(422);
 
-        var payload = await response.Content.ReadAsStringAsync();
+        var payload = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         payload.Should().Contain("\"code\":\"CIU-001\"");
     }
 
@@ -84,11 +82,11 @@ public sealed class AppraisalRequestPartyIdentificationIntegrationTests
 
         using var client = factory.CreateClient();
 
-        var response = await client.PostAsync($"/api/appraisal-requests/{requestId}/party-identification/validate", null);
+        var response = await client.PostAsync($"/api/appraisal-requests/{requestId}/party-identification/validate", null, TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-        var body = await response.Content.ReadFromJsonAsync<ValidationSummary>();
+        var body = await response.Content.ReadFromJsonAsync<ValidationSummary>(cancellationToken: TestContext.Current.CancellationToken);
         body.Should().NotBeNull();
         body!.BlockingIssueCount.Should().Be(1);
         body.WarningCount.Should().Be(1);

@@ -59,12 +59,12 @@ public sealed class ClientContactIntegrationTests : IClassFixture<NexusApiFactor
             $"SELECT {ContactColumns} FROM client_contacts WHERE client_id = @ClientId ORDER BY is_primary DESC, created_at_utc;",
             new { ClientId = clientId.ToString() })).ToArray();
 
-        var response = await _client.GetAsync($"/api/clients/{clientId}/contacts");
+        var response = await _client.GetAsync($"/api/clients/{clientId}/contacts", TestContext.Current.CancellationToken);
 
-        response.StatusCode.Should().Be(HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
-        var contacts = await response.Content.ReadFromJsonAsync<ClientContactResponse[]>();
+        response.StatusCode.Should().Be(HttpStatusCode.OK, await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        var contacts = await response.Content.ReadFromJsonAsync<ClientContactResponse[]>(cancellationToken: TestContext.Current.CancellationToken);
         contacts.Should().BeEquivalentTo(expected, options => options.WithStrictOrdering());
-        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
         foreach (var contact in json.RootElement.EnumerateArray())
         {
             contact.EnumerateObject().Select(property => property.Name).Should().BeEquivalentTo(
@@ -77,10 +77,10 @@ public sealed class ClientContactIntegrationTests : IClassFixture<NexusApiFactor
     [Fact]
     public async Task GetContacts_UnknownClient_ReturnsEmptyArray()
     {
-        var response = await _client.GetAsync($"/api/clients/{Guid.NewGuid()}/contacts");
+        var response = await _client.GetAsync($"/api/clients/{Guid.NewGuid()}/contacts", TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
-        (await response.Content.ReadFromJsonAsync<ClientContactResponse[]>()).Should().BeEmpty();
+        (await response.Content.ReadFromJsonAsync<ClientContactResponse[]>(cancellationToken: TestContext.Current.CancellationToken)).Should().BeEmpty();
     }
 
     [Fact]
@@ -97,9 +97,9 @@ public sealed class ClientContactIntegrationTests : IClassFixture<NexusApiFactor
 
         try
         {
-            var response = await _client.PostAsJsonAsync($"/api/clients/{clientId}/contacts", request);
-            response.StatusCode.Should().Be(HttpStatusCode.Created, await response.Content.ReadAsStringAsync());
-            var created = await response.Content.ReadFromJsonAsync<ClientContactResponse>();
+            var response = await _client.PostAsJsonAsync($"/api/clients/{clientId}/contacts", request, cancellationToken: TestContext.Current.CancellationToken);
+            response.StatusCode.Should().Be(HttpStatusCode.Created, await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+            var created = await response.Content.ReadFromJsonAsync<ClientContactResponse>(cancellationToken: TestContext.Current.CancellationToken);
             created.Should().NotBeNull();
             contactId = created!.ClientContactId;
             contactId.Should().NotBe(Guid.Empty);
@@ -119,18 +119,18 @@ public sealed class ClientContactIntegrationTests : IClassFixture<NexusApiFactor
             created.CreatedAtUtc.Should().NotBe(default);
             created.UpdatedAtUtc.Should().Be(created.CreatedAtUtc);
 
-            var get = await _client.GetAsync(response.Headers.Location);
+            var get = await _client.GetAsync(response.Headers.Location, TestContext.Current.CancellationToken);
             get.StatusCode.Should().Be(HttpStatusCode.OK);
-            var read = await get.Content.ReadFromJsonAsync<ClientContactResponse>();
+            var read = await get.Content.ReadFromJsonAsync<ClientContactResponse>(cancellationToken: TestContext.Current.CancellationToken);
             read.Should().BeEquivalentTo(created, options => options
                 .Using<DateTime>(context => context.Subject.Should().BeCloseTo(context.Expectation, TimeSpan.FromMilliseconds(1)))
                 .WhenTypeIs<DateTime>());
 
             var update = new UpdateClientContactRequest("Mary Ann", "van der Berg", "updated@example.com", "555-0199",
                 created.RowVersion, DisplayName: marker, IsActive: false);
-            var put = await _client.PutAsJsonAsync($"/api/clients/contacts/{contactId}", update);
-            put.StatusCode.Should().Be(HttpStatusCode.OK, await put.Content.ReadAsStringAsync());
-            var updated = await put.Content.ReadFromJsonAsync<ClientContactResponse>();
+            var put = await _client.PutAsJsonAsync($"/api/clients/contacts/{contactId}", update, cancellationToken: TestContext.Current.CancellationToken);
+            put.StatusCode.Should().Be(HttpStatusCode.OK, await put.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+            var updated = await put.Content.ReadFromJsonAsync<ClientContactResponse>(cancellationToken: TestContext.Current.CancellationToken);
             updated.Should().NotBeNull();
             updated!.Title.Should().BeNull();
             updated.Email.Should().Be("updated@example.com");
@@ -148,20 +148,18 @@ public sealed class ClientContactIntegrationTests : IClassFixture<NexusApiFactor
                 new { Id = contactId.ToString() });
             stored.Should().BeEquivalentTo(updated);
 
-            var stale = await _client.PutAsJsonAsync($"/api/clients/contacts/{contactId}", update);
+            var stale = await _client.PutAsJsonAsync($"/api/clients/contacts/{contactId}", update, cancellationToken: TestContext.Current.CancellationToken);
             stale.StatusCode.Should().Be(HttpStatusCode.Conflict);
-            var invalidPrimary = await _client.PutAsJsonAsync($"/api/clients/contacts/{contactId}",
-                update with { RowVersion = updated.RowVersion, IsPrimary = true, IsActive = false });
+            var invalidPrimary = await _client.PutAsJsonAsync($"/api/clients/contacts/{contactId}", update with { RowVersion = updated.RowVersion, IsPrimary = true, IsActive = false }, cancellationToken: TestContext.Current.CancellationToken);
             invalidPrimary.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-            var overlongName = await _client.PutAsJsonAsync($"/api/clients/contacts/{contactId}",
-                update with { RowVersion = updated.RowVersion, FirstName = new string('a', 100), LastName = new string('b', 100), DisplayName = null });
+            var overlongName = await _client.PutAsJsonAsync($"/api/clients/contacts/{contactId}", update with { RowVersion = updated.RowVersion, FirstName = new string('a', 100), LastName = new string('b', 100), DisplayName = null }, cancellationToken: TestContext.Current.CancellationToken);
             overlongName.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
-            var delete = await _client.DeleteAsync($"/api/clients/contacts/{contactId}");
+            var delete = await _client.DeleteAsync($"/api/clients/contacts/{contactId}", TestContext.Current.CancellationToken);
             delete.StatusCode.Should().Be(HttpStatusCode.NoContent);
-            var missing = await _client.GetAsync($"/api/clients/contacts/{contactId}");
+            var missing = await _client.GetAsync($"/api/clients/contacts/{contactId}", TestContext.Current.CancellationToken);
             missing.StatusCode.Should().Be(HttpStatusCode.NotFound);
-            var missingUpdate = await _client.PutAsJsonAsync($"/api/clients/contacts/{contactId}", update);
+            var missingUpdate = await _client.PutAsJsonAsync($"/api/clients/contacts/{contactId}", update, cancellationToken: TestContext.Current.CancellationToken);
             missingUpdate.StatusCode.Should().Be(HttpStatusCode.NotFound);
             (await connection.ExecuteScalarAsync<int>(
                 "SELECT COUNT(*) FROM client_contacts WHERE client_contact_id = @Id;",
@@ -201,8 +199,8 @@ public sealed class ClientContactIntegrationTests : IClassFixture<NexusApiFactor
         };
         payload[field] = value is int length ? new string('x', length) : value;
 
-        var post = await _client.PostAsJsonAsync($"/api/clients/{Guid.NewGuid()}/contacts", payload);
-        var put = await _client.PutAsJsonAsync($"/api/clients/contacts/{Guid.NewGuid()}", payload);
+        var post = await _client.PostAsJsonAsync($"/api/clients/{Guid.NewGuid()}/contacts", payload, cancellationToken: TestContext.Current.CancellationToken);
+        var put = await _client.PutAsJsonAsync($"/api/clients/contacts/{Guid.NewGuid()}", payload, cancellationToken: TestContext.Current.CancellationToken);
 
         post.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         put.StatusCode.Should().Be(HttpStatusCode.BadRequest);
@@ -213,7 +211,7 @@ public sealed class ClientContactIntegrationTests : IClassFixture<NexusApiFactor
     {
         var payload = new CreateClientContactRequest("Ada", "Lovelace", "ada@example.com", "555-0100");
 
-        var response = await _anonymousClient.PostAsJsonAsync($"/api/clients/{Guid.NewGuid()}/contacts", payload);
+        var response = await _anonymousClient.PostAsJsonAsync($"/api/clients/{Guid.NewGuid()}/contacts", payload, cancellationToken: TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
     }

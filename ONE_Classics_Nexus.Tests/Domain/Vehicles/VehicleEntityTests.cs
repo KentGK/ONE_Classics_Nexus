@@ -102,8 +102,6 @@ public sealed class VehicleEntityTests
 
     [Theory]
     [InlineData("kilometers", OdometerUnits.Kilometers)]
-    [InlineData("kilometers", OdometerUnits.Kilometers)]
-    [InlineData("kilometers", OdometerUnits.Kilometers)]
     [InlineData("miles", OdometerUnits.Miles)]
     public void Vehicle_Rehydrate_LegacyOdometerUnit_Normalizes(string legacyUnit, string expectedUnit)
     {

@@ -79,7 +79,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             created.Notes.Should().Be(request.Notes);
             created.OwnershipNotes.Should().Be(request.OwnershipNotes);
 
-            var dbRow = await _db.GetVehicleRowAsync(created.VehicleId);
+            var dbRow = await _db.GetVehicleRowAsync(created.VehicleId, TestContext.Current.CancellationToken);
 
             dbRow.Should().NotBeNull("the API returned a vehicle ID, so the row should exist in the test database");
 
@@ -117,7 +117,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         {
             if (!string.IsNullOrEmpty(request.Vin))
             {
-                await _db.DeleteVehicleByVinAsync(request.Vin);
+                await _db.DeleteVehicleByVinAsync(request.Vin, TestContext.Current.CancellationToken);
             }
         }
     }
@@ -135,12 +135,12 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var response = await PostVehicleAsync(request);
             response.StatusCode.Should().Be(HttpStatusCode.Created);
 
-            var created = await response.Content.ReadAsAsync<VehicleResponse>();
+            var created = await response.Content.ReadAsAsync<VehicleResponse>(cancellationToken: TestContext.Current.CancellationToken);
             created.Should().NotBeNull();
             vehicleId = created!.VehicleId;
             created.Vin.Should().BeNull();
 
-            var dbRow = await _db.GetVehicleRowAsync(vehicleId);
+            var dbRow = await _db.GetVehicleRowAsync(vehicleId, TestContext.Current.CancellationToken);
             dbRow.Should().NotBeNull();
             dbRow!.Vin.Should().BeNull();
         }
@@ -148,7 +148,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         {
             if (vehicleId != Guid.Empty)
             {
-                await _db.DeleteVehicleAsync(vehicleId);
+                await _db.DeleteVehicleAsync(vehicleId, TestContext.Current.CancellationToken);
             }
         }
     }
@@ -178,7 +178,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         }
         finally
         {
-            await _db.DeleteVehicleByVinAsync(vin);
+            await _db.DeleteVehicleByVinAsync(vin, TestContext.Current.CancellationToken);
         }
     }
 
@@ -206,7 +206,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         }
         finally
         {
-            await _db.DeleteVehicleByVinAsync(vin);
+            await _db.DeleteVehicleByVinAsync(vin, TestContext.Current.CancellationToken);
         }
     }
 
@@ -223,7 +223,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
-        var count = await _db.CountByVinAsync(vin);
+        var count = await _db.CountByVinAsync(vin, TestContext.Current.CancellationToken);
         count.Should().Be(0);
     }
 
@@ -244,7 +244,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         }
         finally
         {
-            await _db.DeleteVehicleByVinAsync(vin);
+            await _db.DeleteVehicleByVinAsync(vin, TestContext.Current.CancellationToken);
         }
     }
 
@@ -261,7 +261,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
-        var count = await _db.CountByVinAsync(vin);
+        var count = await _db.CountByVinAsync(vin, TestContext.Current.CancellationToken);
         count.Should().Be(0);
     }
 
@@ -279,16 +279,16 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var response = await PostVehicleAsync(request);
 
             response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-            var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+            var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>(cancellationToken: TestContext.Current.CancellationToken);
             problem.Should().NotBeNull();
             problem!.Errors.Should().ContainKey(nameof(CreateVehicleRequest.RestorationLevel));
 
-            var count = await _db.CountByVinAsync(vin);
+            var count = await _db.CountByVinAsync(vin, TestContext.Current.CancellationToken);
             count.Should().Be(0);
         }
         finally
         {
-            await _db.DeleteVehicleByVinAsync(vin);
+            await _db.DeleteVehicleByVinAsync(vin, TestContext.Current.CancellationToken);
         }
     }
 
@@ -305,7 +305,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
-        var count = await _db.CountByVinAsync(vin);
+        var count = await _db.CountByVinAsync(vin, TestContext.Current.CancellationToken);
         count.Should().Be(0);
     }
 
@@ -322,7 +322,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
-        var count = await _db.CountByVinAsync(vin);
+        var count = await _db.CountByVinAsync(vin, TestContext.Current.CancellationToken);
         count.Should().Be(0);
     }
 
@@ -339,7 +339,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
-        var count = await _db.CountByVinAsync(vin);
+        var count = await _db.CountByVinAsync(vin, TestContext.Current.CancellationToken);
         count.Should().Be(0);
     }
 
@@ -357,16 +357,16 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var response = await PostVehicleAsync(request);
 
             response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-            var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+            var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>(cancellationToken: TestContext.Current.CancellationToken);
             problem.Should().NotBeNull();
             problem!.Errors.Should().ContainKey(nameof(CreateVehicleRequest.OdometerUnit));
 
-            var count = await _db.CountByVinAsync(vin);
+            var count = await _db.CountByVinAsync(vin, TestContext.Current.CancellationToken);
             count.Should().Be(0);
         }
         finally
         {
-            await _db.DeleteVehicleByVinAsync(vin);
+            await _db.DeleteVehicleByVinAsync(vin, TestContext.Current.CancellationToken);
         }
     }
 
@@ -379,10 +379,10 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         var request = VehicleTestData.CreateValidUpdate(VehicleTestData.GenerateVin());
         request.OdometerUnit = unit;
 
-        var response = await _client.PutAsJsonAsync($"/api/vehicles/{Guid.NewGuid()}", request);
+        var response = await _client.PutAsJsonAsync($"/api/vehicles/{Guid.NewGuid()}", request, cancellationToken: TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-        var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+        var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>(cancellationToken: TestContext.Current.CancellationToken);
         problem.Should().NotBeNull();
         problem!.Errors.Should().ContainKey(nameof(UpdateVehicleRequest.OdometerUnit));
     }
@@ -399,10 +399,10 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var request = VehicleTestData.CreateValidUpdate(vin, created.RowVersion);
             request.RestorationLevel = "Partial";
 
-            var response = await _client.PutAsJsonAsync($"/api/vehicles/{created.VehicleId}", request);
+            var response = await _client.PutAsJsonAsync($"/api/vehicles/{created.VehicleId}", request, cancellationToken: TestContext.Current.CancellationToken);
 
             response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-            var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+            var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>(cancellationToken: TestContext.Current.CancellationToken);
             problem.Should().NotBeNull();
             problem!.Errors.Should().ContainKey(nameof(UpdateVehicleRequest.RestorationLevel));
 
@@ -412,7 +412,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         }
         finally
         {
-            await _db.DeleteVehicleByVinAsync(vin);
+            await _db.DeleteVehicleByVinAsync(vin, TestContext.Current.CancellationToken);
         }
     }
 
@@ -430,7 +430,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             request.OdometerUnit = "KILOMETERS";
             request.RestorationLevel = "  preserved  ";
 
-            var response = await _client.PutAsJsonAsync($"/api/vehicles/{created.VehicleId}", request);
+            var response = await _client.PutAsJsonAsync($"/api/vehicles/{created.VehicleId}", request, cancellationToken: TestContext.Current.CancellationToken);
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
             var updated = await GetVehicleAsync(created.VehicleId);
@@ -439,7 +439,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         }
         finally
         {
-            await _db.DeleteVehicleByVinAsync(vin);
+            await _db.DeleteVehicleByVinAsync(vin, TestContext.Current.CancellationToken);
         }
     }
 
@@ -466,7 +466,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         {
             if (!string.IsNullOrEmpty(request.Vin))
             {
-                await _db.DeleteVehicleByVinAsync(request.Vin);
+                await _db.DeleteVehicleByVinAsync(request.Vin, TestContext.Current.CancellationToken);
             }
         }
     }
@@ -476,11 +476,11 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
     {
         var randomId = Guid.NewGuid();
 
-        var response = await _client.GetAsync($"/api/vehicles/{randomId}");
+        var response = await _client.GetAsync($"/api/vehicles/{randomId}", TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.NotFound);
 
-        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>();
+        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>(cancellationToken: TestContext.Current.CancellationToken);
         problem.Should().NotBeNull();
         problem!.Status.Should().Be((int)HttpStatusCode.NotFound);
     }
@@ -530,11 +530,11 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var additionalInspection = await CreateInspectionAsync(additionalAppraisalId);
             additionalInspectionId = additionalInspection.InspectionId;
 
-            var response = await _client.GetAsync($"/api/vehicles/{firstVehicleId}/inspections");
+            var response = await _client.GetAsync($"/api/vehicles/{firstVehicleId}/inspections", TestContext.Current.CancellationToken);
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            var payload = await response.Content.ReadAsAsync<InspectionListResponse>();
+            var payload = await response.Content.ReadAsAsync<InspectionListResponse>(cancellationToken: TestContext.Current.CancellationToken);
             payload.Should().NotBeNull();
             payload!.Items.Should().HaveCount(2);
             payload.Items.Should().Contain(item => item.InspectionId == firstInspectionId && item.AppraisalId == firstAppraisalId);
@@ -545,32 +545,32 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         {
             if (firstInspectionId != Guid.Empty)
             {
-                await _db.DeleteInspectionAsync(firstInspectionId);
+                await _db.DeleteInspectionAsync(firstInspectionId, TestContext.Current.CancellationToken);
             }
 
             if (secondInspectionId != Guid.Empty)
             {
-                await _db.DeleteInspectionAsync(secondInspectionId);
+                await _db.DeleteInspectionAsync(secondInspectionId, TestContext.Current.CancellationToken);
             }
 
             if (additionalInspectionId != Guid.Empty)
             {
-                await _db.DeleteInspectionAsync(additionalInspectionId);
+                await _db.DeleteInspectionAsync(additionalInspectionId, TestContext.Current.CancellationToken);
             }
 
             if (firstAppraisalId != Guid.Empty)
             {
-                await _db.DeleteAppraisalAsync(firstAppraisalId);
+                await _db.DeleteAppraisalAsync(firstAppraisalId, TestContext.Current.CancellationToken);
             }
 
             if (secondAppraisalId != Guid.Empty)
             {
-                await _db.DeleteAppraisalAsync(secondAppraisalId);
+                await _db.DeleteAppraisalAsync(secondAppraisalId, TestContext.Current.CancellationToken);
             }
 
             if (additionalAppraisalId != Guid.Empty)
             {
-                await _db.DeleteAppraisalAsync(additionalAppraisalId);
+                await _db.DeleteAppraisalAsync(additionalAppraisalId, TestContext.Current.CancellationToken);
             }
 
             await CleanupVehicleAsync(firstVehicleId, firstVin);
@@ -587,16 +587,16 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         try
         {
             var vehicle = await CreateVehicleAsync(request);
-            var response = await _client.GetAsync($"/api/vehicles/{vehicle.VehicleId}/inspections");
+            var response = await _client.GetAsync($"/api/vehicles/{vehicle.VehicleId}/inspections", TestContext.Current.CancellationToken);
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
-            var payload = await response.Content.ReadAsAsync<InspectionListResponse>();
+            var payload = await response.Content.ReadAsAsync<InspectionListResponse>(cancellationToken: TestContext.Current.CancellationToken);
             payload.Should().NotBeNull();
             payload!.Items.Should().BeEmpty();
         }
         finally
         {
-            await _db.DeleteVehicleByVinAsync(vin);
+            await _db.DeleteVehicleByVinAsync(vin, TestContext.Current.CancellationToken);
         }
     }
 
@@ -605,11 +605,11 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
     {
         var vehicleId = Guid.NewGuid();
 
-        var response = await _client.GetAsync($"/api/vehicles/{vehicleId}/inspections");
+        var response = await _client.GetAsync($"/api/vehicles/{vehicleId}/inspections", TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.NotFound);
 
-        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>();
+        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>(cancellationToken: TestContext.Current.CancellationToken);
         problem.Should().NotBeNull();
         problem!.Status.Should().Be((int)HttpStatusCode.NotFound);
     }
@@ -651,11 +651,11 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var secondInspection = await CreateInspectionAsync(secondAppraisalId);
             secondInspectionId = secondInspection.InspectionId;
 
-            var response = await _client.GetAsync($"/api/vehicles/{firstVehicleId}/history");
+            var response = await _client.GetAsync($"/api/vehicles/{firstVehicleId}/history", TestContext.Current.CancellationToken);
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            var payload = await response.Content.ReadAsAsync<VehicleHistoryResponse>();
+            var payload = await response.Content.ReadAsAsync<VehicleHistoryResponse>(cancellationToken: TestContext.Current.CancellationToken);
             payload.Should().NotBeNull();
             payload!.VehicleId.Should().Be(firstVehicleId);
 
@@ -669,22 +669,22 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         {
             if (firstInspectionId != Guid.Empty)
             {
-                await _db.DeleteInspectionAsync(firstInspectionId);
+                await _db.DeleteInspectionAsync(firstInspectionId, TestContext.Current.CancellationToken);
             }
 
             if (secondInspectionId != Guid.Empty)
             {
-                await _db.DeleteInspectionAsync(secondInspectionId);
+                await _db.DeleteInspectionAsync(secondInspectionId, TestContext.Current.CancellationToken);
             }
 
             if (firstAppraisalId != Guid.Empty)
             {
-                await _db.DeleteAppraisalAsync(firstAppraisalId);
+                await _db.DeleteAppraisalAsync(firstAppraisalId, TestContext.Current.CancellationToken);
             }
 
             if (secondAppraisalId != Guid.Empty)
             {
-                await _db.DeleteAppraisalAsync(secondAppraisalId);
+                await _db.DeleteAppraisalAsync(secondAppraisalId, TestContext.Current.CancellationToken);
             }
 
             await CleanupVehicleAsync(firstVehicleId, firstVin);
@@ -697,11 +697,11 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
     {
         var vehicleId = Guid.NewGuid();
 
-        var response = await _client.GetAsync($"/api/vehicles/{vehicleId}/history");
+        var response = await _client.GetAsync($"/api/vehicles/{vehicleId}/history", TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.NotFound);
 
-        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>();
+        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>(cancellationToken: TestContext.Current.CancellationToken);
         problem.Should().NotBeNull();
         problem!.Status.Should().Be((int)HttpStatusCode.NotFound);
     }
@@ -709,7 +709,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
     [Fact(DisplayName = "VC-R-003 Get invalid id format returns 404")]
     public async Task VC_R_003_GetVehicle_InvalidId_ShouldReturnNotFound()
     {
-        var response = await _client.GetAsync("/api/vehicles/not-a-guid");
+        var response = await _client.GetAsync("/api/vehicles/not-a-guid", TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.NotFound);
     }
@@ -733,7 +733,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var updateRequest = VehicleTestData.CreateValidUpdate(vin, current.RowVersion);
             updateRequest.VehicleTypeId = current.VehicleTypeId;
 
-            var updateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", updateRequest);
+            var updateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", updateRequest, cancellationToken: TestContext.Current.CancellationToken);
             updateResponse.StatusCode.Should().BeOneOf(HttpStatusCode.OK, HttpStatusCode.NoContent);
 
             var updated = await GetVehicleAsync(vehicleId);
@@ -750,7 +750,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             updated.Drivetrain.Should().Be(updateRequest.Drivetrain);
             updated.Mileage.Should().Be(updateRequest.Mileage);
 
-            var dbRow = await _db.GetVehicleRowAsync(vehicleId);
+            var dbRow = await _db.GetVehicleRowAsync(vehicleId, TestContext.Current.CancellationToken);
 
             dbRow.Should().NotBeNull("the updated vehicle row should exist in the test database");
 
@@ -776,7 +776,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         var request = VehicleTestData.CreateValidUpdate(VehicleTestData.GenerateVin());
         var randomId = Guid.NewGuid();
 
-        var response = await _client.PutAsJsonAsync($"/api/vehicles/{randomId}", request);
+        var response = await _client.PutAsJsonAsync($"/api/vehicles/{randomId}", request, cancellationToken: TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.NotFound);
     }
@@ -808,7 +808,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var duplicateUpdate = VehicleTestData.CreateValidUpdate(firstVin, second.RowVersion);
             duplicateUpdate.VehicleTypeId = second.VehicleTypeId;
 
-            var response = await _client.PutAsJsonAsync($"/api/vehicles/{secondId}", duplicateUpdate);
+            var response = await _client.PutAsJsonAsync($"/api/vehicles/{secondId}", duplicateUpdate, cancellationToken: TestContext.Current.CancellationToken);
 
             response.StatusCode.Should().BeOneOf(
                 HttpStatusCode.BadRequest,
@@ -838,10 +838,10 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var created = await CreateVehicleAsync(request);
             vehicleId = created.VehicleId;
 
-            var response = await _client.PostAsync($"/api/vehicles/{vehicleId}/archive", content: null);
+            var response = await _client.PostAsync($"/api/vehicles/{vehicleId}/archive", content: null, cancellationToken: TestContext.Current.CancellationToken);
             response.StatusCode.Should().Be(HttpStatusCode.NoContent);
 
-            var dbRow = await _db.GetVehicleRowAsync(vehicleId);
+            var dbRow = await _db.GetVehicleRowAsync(vehicleId, TestContext.Current.CancellationToken);
             dbRow.Should().NotBeNull();
             dbRow!.Vehicle_Status.Should().Be("Archived");
         }
@@ -856,11 +856,11 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
     {
         var vehicleId = Guid.NewGuid();
 
-        var response = await _client.PostAsync($"/api/vehicles/{vehicleId}/archive", content: null);
+        var response = await _client.PostAsync($"/api/vehicles/{vehicleId}/archive", content: null, cancellationToken: TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.NotFound);
 
-        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>();
+        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>(cancellationToken: TestContext.Current.CancellationToken);
         problem.Should().NotBeNull();
         problem!.Status.Should().Be((int)HttpStatusCode.NotFound);
     }
@@ -895,20 +895,20 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
                 TargetVehicleId = targetVehicleId
             };
 
-            var response = await _client.PostAsJsonAsync($"/api/vehicles/{sourceVehicleId}/merge", mergeRequest);
+            var response = await _client.PostAsJsonAsync($"/api/vehicles/{sourceVehicleId}/merge", mergeRequest, cancellationToken: TestContext.Current.CancellationToken);
             response.StatusCode.Should().Be(HttpStatusCode.NoContent);
 
-            var sourceDbRow = await _db.GetVehicleRowAsync(sourceVehicleId);
+            var sourceDbRow = await _db.GetVehicleRowAsync(sourceVehicleId, TestContext.Current.CancellationToken);
             sourceDbRow.Should().NotBeNull();
             sourceDbRow!.Vehicle_Status.Should().Be("Merged");
 
-            var sourceAppraisalCount = await _db.CountAppraisalsByVehicleAsync(sourceVehicleId);
+            var sourceAppraisalCount = await _db.CountAppraisalsByVehicleAsync(sourceVehicleId, TestContext.Current.CancellationToken);
             sourceAppraisalCount.Should().Be(0);
 
-            var targetAppraisalCount = await _db.CountAppraisalsByVehicleAsync(targetVehicleId);
+            var targetAppraisalCount = await _db.CountAppraisalsByVehicleAsync(targetVehicleId, TestContext.Current.CancellationToken);
             targetAppraisalCount.Should().BeGreaterThan(0);
 
-            var snapshot = await _db.GetSnapshotByAppraisalIdAsync(appraisalId);
+            var snapshot = await _db.GetSnapshotByAppraisalIdAsync(appraisalId, TestContext.Current.CancellationToken);
             snapshot.Should().NotBeNull();
             snapshot!.Vehicle_Id.Should().Be(sourceVehicleId.ToString());
         }
@@ -916,8 +916,8 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         {
             if (appraisalId != Guid.Empty)
             {
-                await _db.DeleteInspectionsByAppraisalAsync(appraisalId);
-                await _db.DeleteAppraisalAsync(appraisalId);
+                await _db.DeleteInspectionsByAppraisalAsync(appraisalId, TestContext.Current.CancellationToken);
+                await _db.DeleteAppraisalAsync(appraisalId, TestContext.Current.CancellationToken);
             }
 
             await CleanupVehicleAsync(sourceVehicleId, sourceVin);
@@ -943,10 +943,10 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
                 TargetVehicleId = Guid.NewGuid()
             };
 
-            var response = await _client.PostAsJsonAsync($"/api/vehicles/{sourceVehicleId}/merge", mergeRequest);
+            var response = await _client.PostAsJsonAsync($"/api/vehicles/{sourceVehicleId}/merge", mergeRequest, cancellationToken: TestContext.Current.CancellationToken);
             response.StatusCode.Should().Be(HttpStatusCode.NotFound);
 
-            var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>();
+            var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>(cancellationToken: TestContext.Current.CancellationToken);
             problem.Should().NotBeNull();
             problem!.Status.Should().Be((int)HttpStatusCode.NotFound);
         }
@@ -981,28 +981,28 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var appraisal = await CreateAppraisalAsync(sourceVehicleId);
             appraisalId = appraisal.AppraisalId;
 
-            await _db.SetAppraisalStatusAsync(appraisalId, "Issued");
+            await _db.SetAppraisalStatusAsync(appraisalId, "Issued", TestContext.Current.CancellationToken);
 
             var mergeRequest = new MergeVehicleRequest
             {
                 TargetVehicleId = targetVehicleId
             };
 
-            var response = await _client.PostAsJsonAsync($"/api/vehicles/{sourceVehicleId}/merge", mergeRequest);
+            var response = await _client.PostAsJsonAsync($"/api/vehicles/{sourceVehicleId}/merge", mergeRequest, cancellationToken: TestContext.Current.CancellationToken);
             response.StatusCode.Should().Be(HttpStatusCode.Conflict);
 
-            var sourceAppraisalCount = await _db.CountAppraisalsByVehicleAsync(sourceVehicleId);
+            var sourceAppraisalCount = await _db.CountAppraisalsByVehicleAsync(sourceVehicleId, TestContext.Current.CancellationToken);
             sourceAppraisalCount.Should().Be(1);
 
-            var targetAppraisalCount = await _db.CountAppraisalsByVehicleAsync(targetVehicleId);
+            var targetAppraisalCount = await _db.CountAppraisalsByVehicleAsync(targetVehicleId, TestContext.Current.CancellationToken);
             targetAppraisalCount.Should().Be(0);
         }
         finally
         {
             if (appraisalId != Guid.Empty)
             {
-                await _db.DeleteInspectionsByAppraisalAsync(appraisalId);
-                await _db.DeleteAppraisalAsync(appraisalId);
+                await _db.DeleteInspectionsByAppraisalAsync(appraisalId, TestContext.Current.CancellationToken);
+                await _db.DeleteAppraisalAsync(appraisalId, TestContext.Current.CancellationToken);
             }
 
             await CleanupVehicleAsync(sourceVehicleId, sourceVin);
@@ -1064,7 +1064,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var updateRequest = VehicleTestData.CreateValidUpdate(createVin, current.RowVersion);
             updateRequest.VehicleTypeId = current.VehicleTypeId;
 
-            var updateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", updateRequest);
+            var updateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", updateRequest, cancellationToken: TestContext.Current.CancellationToken);
             updateResponse.StatusCode.Should().BeOneOf(HttpStatusCode.OK, HttpStatusCode.NoContent);
 
             var updated = await GetVehicleAsync(vehicleId);
@@ -1086,10 +1086,10 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             staleUpdateRequest.VehicleTypeId = current.VehicleTypeId;
             staleUpdateRequest.Make = "StaleUpdate";
 
-            var staleUpdateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", staleUpdateRequest);
+            var staleUpdateResponse = await _client.PutAsJsonAsync($"/api/vehicles/{vehicleId}", staleUpdateRequest, cancellationToken: TestContext.Current.CancellationToken);
             staleUpdateResponse.StatusCode.Should().Be(HttpStatusCode.Conflict);
 
-            var staleProblem = await staleUpdateResponse.Content.ReadAsAsync<ProblemDetailsResponse>();
+            var staleProblem = await staleUpdateResponse.Content.ReadAsAsync<ProblemDetailsResponse>(cancellationToken: TestContext.Current.CancellationToken);
             staleProblem.Should().NotBeNull();
             staleProblem!.Status.Should().Be((int)HttpStatusCode.Conflict);
         }
@@ -1115,7 +1115,7 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
 
-        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>();
+        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>(cancellationToken: TestContext.Current.CancellationToken);
         problem.Should().NotBeNull();
         problem!.Title.Should().NotBeNullOrWhiteSpace();
         problem.Status.Should().Be((int)HttpStatusCode.BadRequest);
@@ -1146,10 +1146,10 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var secondVehicle = await CreateVehicleAsync(secondRequest);
             secondVehicleId = secondVehicle.VehicleId;
 
-            var response = await _client.GetAsync("/api/vehicles/search?search=Searchable&page=1&pageSize=20");
+            var response = await _client.GetAsync("/api/vehicles/search?search=Searchable&page=1&pageSize=20", TestContext.Current.CancellationToken);
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            var payload = await response.Content.ReadFromJsonAsync<PagedResult<VehicleSummaryDto>>();
+            var payload = await response.Content.ReadFromJsonAsync<PagedResult<VehicleSummaryDto>>(cancellationToken: TestContext.Current.CancellationToken);
             payload.Should().NotBeNull();
             payload!.Items.Should().Contain(item => item.VehicleId == firstVehicleId);
             payload.Items.Should().NotContain(item => item.VehicleId == secondVehicleId);
@@ -1188,10 +1188,10 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var secondVehicle = await CreateVehicleAsync(secondRequest);
             secondVehicleId = secondVehicle.VehicleId;
 
-            var response = await _client.GetAsync("/api/vehicles/search?make=RangeMake&yearFrom=1980&yearTo=1990&page=1&pageSize=20");
+            var response = await _client.GetAsync("/api/vehicles/search?make=RangeMake&yearFrom=1980&yearTo=1990&page=1&pageSize=20", TestContext.Current.CancellationToken);
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            var payload = await response.Content.ReadFromJsonAsync<PagedResult<VehicleSummaryDto>>();
+            var payload = await response.Content.ReadFromJsonAsync<PagedResult<VehicleSummaryDto>>(cancellationToken: TestContext.Current.CancellationToken);
             payload.Should().NotBeNull();
             payload!.Items.Should().Contain(item => item.VehicleId == secondVehicleId);
             payload.Items.Should().NotContain(item => item.VehicleId == firstVehicleId);
@@ -1232,11 +1232,11 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
             var secondAppraisal = await CreateAppraisalAsync(secondVehicleId);
             secondAppraisalId = secondAppraisal.AppraisalId;
 
-            var response = await _client.GetAsync($"/api/vehicles/{firstVehicleId}/appraisals?page=1&pageSize=20");
+            var response = await _client.GetAsync($"/api/vehicles/{firstVehicleId}/appraisals?page=1&pageSize=20", TestContext.Current.CancellationToken);
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            var payload = await response.Content.ReadAsAsync<AppraisalListResponse>();
+            var payload = await response.Content.ReadAsAsync<AppraisalListResponse>(cancellationToken: TestContext.Current.CancellationToken);
             payload.Should().NotBeNull();
             payload!.Items.Should().Contain(item => item.AppraisalId == firstAppraisalId);
             payload.Items.Should().NotContain(item => item.AppraisalId == secondAppraisalId);
@@ -1246,12 +1246,12 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
         {
             if (firstAppraisalId != Guid.Empty)
             {
-                await _db.DeleteAppraisalAsync(firstAppraisalId);
+                await _db.DeleteAppraisalAsync(firstAppraisalId, TestContext.Current.CancellationToken);
             }
 
             if (secondAppraisalId != Guid.Empty)
             {
-                await _db.DeleteAppraisalAsync(secondAppraisalId);
+                await _db.DeleteAppraisalAsync(secondAppraisalId, TestContext.Current.CancellationToken);
             }
 
             await CleanupVehicleAsync(firstVehicleId, firstVin);
@@ -1264,11 +1264,11 @@ public sealed class VehicleCrudIntegrationTests : IClassFixture<NexusApiFactory>
     {
         var vehicleId = Guid.NewGuid();
 
-        var response = await _client.GetAsync($"/api/vehicles/{vehicleId}/appraisals?page=1&pageSize=20");
+        var response = await _client.GetAsync($"/api/vehicles/{vehicleId}/appraisals?page=1&pageSize=20", TestContext.Current.CancellationToken);
 
         response.StatusCode.Should().Be(HttpStatusCode.NotFound);
 
-        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>();
+        var problem = await response.Content.ReadAsAsync<ProblemDetailsResponse>(cancellationToken: TestContext.Current.CancellationToken);
         problem.Should().NotBeNull();
         problem!.Status.Should().Be((int)HttpStatusCode.NotFound);
     }

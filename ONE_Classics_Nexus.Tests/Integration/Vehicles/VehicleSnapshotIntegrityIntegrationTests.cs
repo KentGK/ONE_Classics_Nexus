@@ -58,7 +58,7 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
             var appraisal = await CreateAppraisalAsync(vehicleId);
             appraisalId = appraisal.AppraisalId;
 
-            var snapshot = await _db.GetSnapshotByAppraisalIdAsync(appraisalId);
+            var snapshot = await _db.GetSnapshotByAppraisalIdAsync(appraisalId, TestContext.Current.CancellationToken);
 
             snapshot.Should().NotBeNull();
             snapshot!.Vehicle_Id.Should().Be(vehicleId.ToString());
@@ -78,8 +78,8 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
         {
             if (appraisalId != Guid.Empty)
             {
-                await _db.DeleteInspectionsByAppraisalAsync(appraisalId);
-                await _db.DeleteAppraisalAsync(appraisalId);
+                await _db.DeleteInspectionsByAppraisalAsync(appraisalId, TestContext.Current.CancellationToken);
+                await _db.DeleteAppraisalAsync(appraisalId, TestContext.Current.CancellationToken);
             }
 
             await CleanupVehicleAsync(vehicleId, vin);
@@ -121,7 +121,7 @@ public sealed class VehicleSnapshotIntegrityIntegrationTests : IClassFixture<Nex
         {
             if (appraisalId != Guid.Empty)
             {
-                await _db.DeleteAppraisalAsync(appraisalId);
+                await _db.DeleteAppraisalAsync(appraisalId, TestContext.Current.CancellationToken);
             }
 
             await CleanupVehicleAsync(vehicleId, vin);

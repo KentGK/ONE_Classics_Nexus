@@ -4,7 +4,6 @@ using ONE_Classics_Nexus.Application.Requests;
 using ONE_Classics_Nexus.Application.Services;
 using ONE_Classics_Nexus.Domain.Entities;
 using FluentAssertions;
-using ONE_Classics_Nexus.Application.Requests;
 
 namespace ONE_Classics_Nexus.Tests.Unit.Appraisals;
 
@@ -303,7 +302,7 @@ public sealed class AppraisalSubjectSnapshotServiceTests
         public Task<AppraisalSubjectSnapshot?> UpdateAsync(AppraisalSubjectSnapshot snapshot, CancellationToken cancellationToken)
         {
             _snapshot = snapshot;
-            return Task.FromResult(_snapshot);
+            return Task.FromResult<AppraisalSubjectSnapshot?>(_snapshot);
         }
 
         public Task<AppraisalSubjectSnapshot?> GetByIdAsync(Guid appraisalSubjectSnapshotId, CancellationToken cancellationToken)

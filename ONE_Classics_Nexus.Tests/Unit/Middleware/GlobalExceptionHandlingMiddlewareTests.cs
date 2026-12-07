@@ -46,7 +46,7 @@ public sealed class GlobalExceptionHandlingMiddlewareTests
 
         context.Response.Body.Seek(0, SeekOrigin.Begin);
         using var sr = new StreamReader(context.Response.Body);
-        var body = await sr.ReadToEndAsync();
+        var body = await sr.ReadToEndAsync(TestContext.Current.CancellationToken);
 
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
         var problem = JsonSerializer.Deserialize<ProblemDetails>(body, options);
