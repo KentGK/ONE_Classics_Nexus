@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "parameters": "",
+  "projects": [
+    {
+      "path": "R:/Nexus_App/ONE_Classics_Nexus.API/ONE_Classics_Nexus.API.csproj",
+      "frameworks": [
+        {
+          "framework": "net8.0",
+          "topLevelPackages": [
+            {
+              "id": "FluentAssertions",
+              "requestedVersion": "8.11.0",
+              "resolvedVersion": "8.11.0"
+            },
+            {
+              "id": "FluentValidation",
+              "requestedVersion": "11.11.0",
+              "resolvedVersion": "11.11.0"
+            },
+            {
+              "id": "MySqlConnector",
+              "requestedVersion": "2.6.2",
+              "resolvedVersion": "2.6.2"
+            },
+            {
+              "id": "Swashbuckle.AspNetCore",
+              "requestedVersion": "6.6.2",
+              "resolvedVersion": "6.6.2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "parameters": "",
+  "projects": [
+    {
+      "path": "R:/Nexus_App/ONE_Classics_Nexus.Tests/ONE_Classics_Nexus.Tests.csproj",
+      "frameworks": [
+        {
+          "framework": "net8.0",
+          "topLevelPackages": [
+            {
+              "id": "coverlet.collector",
+              "requestedVersion": "10.1.1",
+              "resolvedVersion": "10.1.1"
+            },
+            {
+              "id": "FluentAssertions",
+              "requestedVersion": "8.11.0",
+              "resolvedVersion": "8.11.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore",
+              "requestedVersion": "2.3.14",
+              "resolvedVersion": "2.3.14"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Authentication",
+              "requestedVersion": "2.3.14",
+              "resolvedVersion": "2.3.14"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Mvc.Testing",
+              "requestedVersion": "7.0.0",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "Microsoft.NET.Test.Sdk",
+              "requestedVersion": "18.12.0",
+              "resolvedVersion": "18.12.0"
+            },
+            {
+              "id": "xunit.runner.visualstudio",
+              "requestedVersion": "4.0.1",
+              "resolvedVersion": "4.0.1"
+            },
+            {
+              "id": "xunit.v3",
+              "requestedVersion": "4.0.3",
+              "resolvedVersion": "4.0.3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

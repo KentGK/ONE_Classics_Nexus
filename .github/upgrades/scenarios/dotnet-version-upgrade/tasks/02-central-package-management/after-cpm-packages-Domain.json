@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "parameters": "",
+  "projects": [
+    {
+      "path": "R:/Nexus_App/ONE_Classics_Nexus.Domain/ONE_Classics_Nexus.Domain.csproj",
+      "frameworks": [
+        {
+          "framework": "net8.0",
+          "topLevelPackages": [
+            {
+              "id": "FluentAssertions",
+              "requestedVersion": "8.11.0",
+              "resolvedVersion": "8.11.0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

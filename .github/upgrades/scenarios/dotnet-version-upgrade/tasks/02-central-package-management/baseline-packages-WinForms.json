@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "parameters": "",
+  "projects": [
+    {
+      "path": "R:/Nexus_App/ONE_Classics_Nexus.WinForms/ONE_Classics_Nexus.WinForms.csproj",
+      "frameworks": [
+        {
+          "framework": "net8.0-windows",
+          "topLevelPackages": [
+            {
+              "id": "FluentAssertions",
+              "requestedVersion": "8.11.0",
+              "resolvedVersion": "8.11.0"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "requestedVersion": "10.0.5",
+              "resolvedVersion": "10.0.5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

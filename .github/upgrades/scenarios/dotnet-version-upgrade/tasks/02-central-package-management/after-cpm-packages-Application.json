@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "parameters": "",
+  "projects": [
+    {
+      "path": "R:/Nexus_App/ONE_Classics_Nexus.Application/ONE_Classics_Nexus.Application.csproj",
+      "frameworks": [
+        {
+          "framework": "net8.0",
+          "topLevelPackages": [
+            {
+              "id": "FluentAssertions",
+              "requestedVersion": "8.11.0",
+              "resolvedVersion": "8.11.0"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+              "requestedVersion": "9.0.8",
+              "resolvedVersion": "9.0.8"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

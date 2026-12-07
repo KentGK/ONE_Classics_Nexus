@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "parameters": "",
+  "projects": [
+    {
+      "path": "R:/Nexus_App/ONE_Classics_Nexus.Infrastructure/ONE_Classics_Nexus.Infrastructure.csproj",
+      "frameworks": [
+        {
+          "framework": "net8.0",
+          "topLevelPackages": [
+            {
+              "id": "Dapper",
+              "requestedVersion": "2.1.72",
+              "resolvedVersion": "2.1.72"
+            },
+            {
+              "id": "FluentAssertions",
+              "requestedVersion": "8.11.0",
+              "resolvedVersion": "8.11.0"
+            },
+            {
+              "id": "Microsoft.Extensions.Configuration.Abstractions",
+              "requestedVersion": "9.0.8",
+              "resolvedVersion": "9.0.8"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+              "requestedVersion": "9.0.8",
+              "resolvedVersion": "9.0.8"
+            },
+            {
+              "id": "MySqlConnector",
+              "requestedVersion": "2.6.2",
+              "resolvedVersion": "2.6.2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
