@@ -15,6 +15,6 @@
   - ✅ 05.01-domain: Retarget the Domain library to .NET 10 ([Content](tasks/05.01-domain/task.md), [Progress](tasks/05.01-domain/progress-details.md))
   - ✅ 05.02-application: Retarget the Application library to .NET 10 ([Content](tasks/05.02-application/task.md), [Progress](tasks/05.02-application/progress-details.md))
   - ✅ 05.03-infrastructure: Retarget Infrastructure and validate all consumers ([Content](tasks/05.03-infrastructure/task.md), [Progress](tasks/05.03-infrastructure/progress-details.md))
-- 🔲 06-final-validation: Validate the complete solution ([Content](tasks/06-final-validation/task.md))
+- ❌ 06-final-validation: Validate the complete solution ([Content](tasks/06-final-validation/task.md), [Progress](tasks/06-final-validation/progress-details.md))
 
 **Legend**: ✅ Complete | 🔄 In Progress | 🔲 Pending | ⚠️ Blocked | ❌ Failed

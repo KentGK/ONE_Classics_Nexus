@@ -13,6 +13,7 @@
 - **Flow Mode**: Automatic
 - **Target Framework**: net10.0
 - **Commit Strategy**: After Each Task
+- **Final validation**: Defer the failed MySQL-dependent validation for now while publishing the upgrade to master.
 
 ## Source Control
 - **Source Branch**: master
